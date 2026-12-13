@@ -80,22 +80,33 @@ MIMAC-2026 规范了半导体制造运行的三个核心基准任务，覆盖机
 
 ---
 
-## 6. Baselines & Preliminary Results
+## 6. T1 Baselines and Formal Validation
 
-The benchmark provides baseline implementations of standard classical dispatching heuristics: First-In, First-Out (FIFO), Shortest Processing Time (SPT), Earliest Due Date (EDD), and Critical Ratio (CR). All four behavioral sanity gates specified in spec §6 passed: bottleneck scanner utilization was measured at 88.30% (strictly inside $[88\%, 93\%]$); fab WIP grew by +32.3% under a +8% arrival rate surge; due-date policy superiority was verified with Critical Ratio cycle time (11.69 d) outperforming FIFO (17.46 d); and the simulation completed without deadlocks. The table below lists baseline performance metrics, labeled as preliminary based on 5 replications; the formal evaluation protocol calls for 30 replications.
+The previous 78.65% lithography result reflected upstream starvation from overloaded etch and CVD groups. The corrected simulation includes the mean setup allowance once and uses the setup family count configured for each tool group.
 
-基准测试集内置了四种经典工业派工规则：先进先出（FIFO）、最短加工时间优先（SPT）、最早交期优先（EDD）以及关键比率优先（CR）。模拟器已全项通过规范第 6 节规定的 4 项行为合理性检验门禁：光刻瓶颈机台实测利用率为 88.30%（落在 $[88\%, 93\%]$ 理论区间内）；在投产流量提升 +8% 时在制品（WIP）增长 +32.3%；关键比率规则的周期时间（11.69 天）显著优于先进先出规则（17.46 天）；仿真在多随机种子下连续运行无死锁。下表列出各规则性能数据，需特别标明此为 5 次重复运行下的初步结果；完整评估协议要求进行 30 次独立重复。
+<!-- BEGIN FORMAL T1 RESULTS -->
+30 seeds (100–129), 60 days of warm-up and 365 days of evaluation. T1 dispatching with scheduled PM disabled. Lot KPIs include only lots released and completed in the evaluation window.
 
-### Table 2: T1 Dispatching Baseline Results (Preliminary — 5 Replications)
+FIFO mean available-time utilization was 79.79% for etch and 70.25% for CVD.
 
-| Baseline |      Reps       | Mean cycle time | 95% CI | Mean tardiness | Bottleneck util |   Throughput    |  Mean WIP  |
-| -------- | :-------------: | :-------------: | :----: | :------------: | :-------------: | :-------------: | :--------: |
-| FIFO     | 5 (Preliminary) |     17.46 d     | ±0.68  |    10.38 d     |   88.3% ±0.2%   | 964 wafers/day  | 969.6 lots |
-| SPT      | 5 (Preliminary) |     17.46 d     | ±0.68  |    10.38 d     |   88.3% ±0.2%   | 964 wafers/day  | 969.6 lots |
-| EDD      | 5 (Preliminary) |     12.52 d     | ±0.60  |     5.44 d     |   87.8% ±0.4%   | 1134 wafers/day | 722.3 lots |
-| CR       | 5 (Preliminary) |     11.69 d     | ±0.32  |     4.60 d     |   88.0% ±0.1%   | 1158 wafers/day | 669.6 lots |
+| SPEC §6 gate | Status | Observation |
+| --- | --- | --- |
+| 1. Lithography utilization | PASS | 88.70% (target 88%–93%) |
+| 2. WIP at +5% arrivals | FAIL | +8.35% (target ≥35%) |
+| 3. CR vs. FIFO tardiness | FAIL | FIFO − CR +1.19 s. Paired t-test p = 0.2504 (target &lt;0.01) |
+| 4. Stability and deadlocks | REVIEW REQUIRED | Peak queue 252 lots (TG01_LITHO). Longest sampled stall 4.1 min. Queue boundedness remains open. |
 
----
+First → last 30 days mean WIP was 182.5 → 183.9 lots for FIFO and 198.1 → 197.8 lots for FIFO at +5% arrivals.
+
+| Policy / 策略 | Cycle time (d) / 周期 | Tardiness (s) / 逾期 | Lithography (%) / 光刻利用率 | Throughput (wafers/d) / 产出 | WIP (lots) / 在制品 |
+| --- | --- | --- | --- | --- | --- |
+| FIFO | 3.24 [3.23–3.24] | 7.16 [4.62–9.70] | 88.70 [88.44–88.96] | 1,365 [1,361–1,368] | 183.0 [182.2–183.7] |
+| SPT | 3.24 [3.23–3.24] | 7.16 [4.62–9.70] | 88.70 [88.44–88.96] | 1,365 [1,361–1,368] | 183.0 [182.2–183.7] |
+| EDD | 3.26 [3.25–3.26] | 5.15 [3.11–7.18] | 88.69 [88.43–88.96] | 1,365 [1,361–1,368] | 184.1 [183.2–185.0] |
+| CR | 3.38 [3.36–3.41] | 5.97 [3.89–8.05] | 88.71 [88.45–88.97] | 1,365 [1,361–1,368] | 191.1 [189.1–193.0] |
+
+[Protocol and all replications](benchmark/simulator/results/formal-t1/validation.json) · [Baseline metrics CSV](benchmark/simulator/results/formal-t1/metrics.csv)
+<!-- END FORMAL T1 RESULTS -->
 
 ## 7. Evaluation Protocol
 
@@ -107,17 +118,17 @@ To guarantee scientific reproducibility when evaluating novel scheduling or rein
 
 ## 8. Run It Yourself
 
-Researchers can execute the benchmark locally using standard Python tools. Install the core simulation engine via `pip install simpy` and launch a 365-day experiment by executing `python run_benchmark.py --policy fifo --days 365`. For reinforcement learning studies, the package provides a standard Gymnasium API via `FabEnv` (spec §7), supporting state-space observation vectors and action spaces for neural network training. Download artifacts are accessible via the simulator package (`/downloads/mimac2026-simulator.zip`), the technical specification (`/MIMAC-2026-SPEC-v1.0.md`), and the process route data (`/benchmark/routes.json`).
+Researchers can execute the benchmark locally using standard Python tools. Install the core simulation engine via `pip install simpy numpy` and launch a 365-day experiment by executing `python run_benchmark.py --replications 30 --warmup-days 60 --run-days 365 --jobs 8`. For reinforcement learning studies, the package provides a standard Gymnasium API via `FabEnv` (spec §7), supporting state-space observation vectors and action spaces for neural network training. Download artifacts are accessible via the simulator package (`/downloads/mimac2026-simulator.zip`), the technical specification (`/MIMAC-2026-SPEC-v1.0.md`), and the process route data (`/benchmark/routes.json`).
 
-研究人员可通过标准 Python 环境在本地快速运行该基准。通过 `pip install simpy` 安装依赖后，执行 `python run_benchmark.py --policy fifo --days 365` 即可启动为期 365 天的基准实验。对于强化学习领域的探索，代码包在 `FabEnv` 类中提供了符合 Gymnasium 规范的标准交互接口（参考规范第 7 节），提供结构化的状态向量与动作空间供智能体训练。测试集核心资源链接包括仿真器源码包（`/downloads/mimac2026-simulator.zip`）、技术规范正文（`/MIMAC-2026-SPEC-v1.0.md`）以及完整工艺路线文件（`/benchmark/routes.json`）。
+研究人员可通过标准 Python 环境在本地快速运行该基准。通过 `pip install simpy numpy` 安装依赖后，执行 `python run_benchmark.py --replications 30 --warmup-days 60 --run-days 365 --jobs 8` 即可启动为期 365 天的基准实验。对于强化学习领域的探索，代码包在 `FabEnv` 类中提供了符合 Gymnasium 规范的标准交互接口（参考规范第 7 节），提供结构化的状态向量与动作空间供智能体训练。测试集核心资源链接包括仿真器源码包（`/downloads/mimac2026-simulator.zip`）、技术规范正文（`/MIMAC-2026-SPEC-v1.0.md`）以及完整工艺路线文件（`/benchmark/routes.json`）。
 
 ---
 
 ## 9. Limitations
 
-Academic and industrial users should consider three explicit limitations: First, all parameters are synthetic engineering approximations calibrated to represent modern 300mm manufacturing dynamics rather than measured field data from an active foundry (see spec §9 parameter provenance registry). Second, while simulator architecture supports T2 (AMHS routing) and T3 (opportunistic PM), published baseline tables are currently limited to Task 1 dispatching rules; multi-task benchmarks will be released in future updates. Third, the numerical results shown in Section 6 reflect a 5-replication preliminary evaluation rather than the 30-replication protocol required for definitive publication.
+The simulation uses synthetic parameters. The formal results cover T1 with scheduled maintenance disabled. Tool transfers are instantaneous and batches are grouped by tool group. The results do not establish long-run queue boundedness or validate T2 routing and T3 maintenance policies.
 
-使用本基准测试集的学术界与工业界同仁须注意以下三点明确限制：第一，所有模型参数均为经过系统化标定的合成工程近似值，用以模拟 300mm 晶圆厂的真实动态，并不直接对应任何实际代工厂的实测遥测数据（详见规范第 9 节参数出处注册表）。第二，虽然仿真器底层架构已支持 T2（天车调度）与 T3（机会性维护）任务，但目前公开发布的基线结果表仅覆盖 T1 派工规则，多任务基线数据将在后续版本发布。第三，第 6 节中展示的数值结果仅为 5 次重复运行的初步数据，尚未达到正式科学出版所需的 30 次完整评估要求。
+模型使用合成参数。正式结果覆盖 T1 派工，关闭计划维护。设备组间瞬时转运，组批以设备组为单位。有限时长结果无法证明长期队列有界性，也不覆盖 T2 和 T3。
 
 ---
 

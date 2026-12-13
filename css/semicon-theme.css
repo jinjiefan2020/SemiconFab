@@ -1159,3 +1159,24 @@ html.dark .industrial-gradient-text,
   -webkit-text-fill-color: transparent;
 }
 
+
+@media (max-width: 600px) {
+  .sc-header-inner {
+    gap: 6px;
+  }
+
+  .sc-header-actions > .sc-btn-guide,
+  .sc-header-actions > .sc-btn-theme-toggle {
+    display: none;
+  }
+
+  .sc-header-actions > .sc-btn-lang {
+    white-space: nowrap;
+  }
+
+  .sc-header-actions > .sc-btn-lang,
+  .sc-header-actions > .sc-hamburger-btn {
+    flex-shrink: 0;
+    min-height: 40px;
+  }
+}

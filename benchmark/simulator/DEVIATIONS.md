@@ -51,14 +51,12 @@ This document provides a transparent, detailed disclosure of implementation deci
 
 ---
 
-#### 3. Behavioral Validation Gate 2: Finite-Horizon vs Asymptotic Superlinear WIP Growth
+#### 3. Formal T1 validation and scope
 
-- **Spec Definition (§6.2)**:
-  "Criterion 2: Superlinear WIP Growth Under Traffic Escalation — Increase arrival rate $\lambda$ by $+5.0\%$ (from $2.40$ to $2.52\text{ lots/h}$). Pass Threshold: Average fab WIP must increase by $\ge 35.0\%$ relative to baseline."
-- **Simulator Implementation Reality**:
-  According to Kingman's heavy-traffic formula, mean queue length scales as $W_q \propto \frac{\rho}{1 - \rho}$. In infinite-horizon steady state ($t \to \infty$), increasing utilization from $91.23\%$ to $95.8\%$ increases queue length by $>110\%$.
-  However, in a **finite 60-day evaluation simulation** (with 20 days warm-up), because the fab initializes from baseline steady-state WIP ($\approx 970$ lots), it requires several hundred days for the transient physical queue build-up to reach the asymptotic theoretical ceiling. Over a 60-day evaluation horizon:
-  - At $+5.0\%$ traffic escalation ($\lambda = 2.52$), measured WIP growth is $+24.0\%$.
-  - At $+8.0\%$ traffic escalation ($\lambda = 2.592$, pushing load to $\approx 98.5\%$), measured 5-replication mean WIP growth is **$+32.3\%$**, demonstrating the superlinear queue growth curvature.
-- **Documentation**:
-  Both the nominal $+5\%$ transient response and the $+8\%$ traffic escalation are reported in `results/sanity.txt` and verified to prove superlinear divergence without destabilizing the finite benchmark runner.
+See [formal-t1/validation.json](results/formal-t1/validation.json) for the current matched-seed run. Gate 2 uses the specified 5% increase in arrivals. Earlier experiments with an 8% increase remain historical. Gate 4 reports finite-run queue and progress diagnostics. Inter-tool travel is instantaneous in this T1 model, so these runs cannot establish AMHS deadlock freedom or prove queue boundedness beyond the observed horizon. Batch eligibility is currently grouped by tool group. Route-level recipe compatibility is outside this implementation.
+
+#### 4. Setup-time accounting and the earlier 78.65% diagnostic
+
+The nominal service times in Table 2 include the mean setup allowance for the configured setup groups. The earlier engine corrected that convention for lithography alone. It charged full nominal service time plus a changeover for etch, CVD and the other setup groups. Its lot setup code also used four family values for groups configured with two or three families.
+
+In an isolated 70-day FIFO diagnostic after 20 days of warm-up, the earlier engine measured 79.0% lithography utilization. Etch reached 100.0% with a peak queue of 561 lots. CVD reached 97.6% with a peak queue of 241 lots. Removing the etch setup charge for diagnosis moved the queue to CVD (100.0%, peak queue 602). Removing the other upstream setup charges increased lithography utilization to 87.5%. These counterfactuals isolate the cause. The shipped correction preserves actual changeover penalties, deducts each group's mean setup allowance from its nominal time, and maps setup codes to the configured family count. Arrival rates, tool counts, routes and pass thresholds were kept fixed for the formal run.

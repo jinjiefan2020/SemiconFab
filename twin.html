@@ -137,6 +137,10 @@
     <!-- 9-Language i18n Engine -->
     <script src="js/translations.js"></script>
     <script src="js/i18n.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/semicon-theme.css" />
     <style>
       * {
         box-sizing: border-box;
@@ -396,6 +400,30 @@
           50px 50px,
           10px 10px,
           10px 10px;
+      }
+
+      .fab-mobile-controls { display: none; }
+      @media (max-width: 900px) {
+        .fab-mobile-controls {
+          display: flex; gap: 8px; position: fixed; z-index: 25; left: 10px; bottom: 12px;
+        }
+        .fab-mobile-controls button {
+          min-height: 40px; padding: 6px 12px; border: 1px solid var(--line);
+          border-radius: 8px; background: var(--surface); color: var(--accent-ink);
+          font-weight: 800; font-size: .82rem; box-shadow: var(--shadow);
+        }
+        #fab-mobile-tour { background: var(--accent); color: var(--surface); }
+        #left-sidebar {
+          display: none;
+          left: 0; right: 0; top: auto !important; bottom: 58px !important;
+          width: 100% !important; height: 48dvh !important; max-height: 48dvh !important;
+        }
+        #left-sidebar.is-open { display: flex; z-index: 24; }
+        #inspector-panel { max-width: calc(100vw - 20px); }
+        #tour-status-subbar { max-width: calc(100vw - 16px); overflow-x: auto; }
+        #bottom-center-hud-stack { max-width: calc(100vw - 20px); }
+        #master-spatial-hud { max-width: 100%; }
+        #twin-materials-legend { display: none; }
       }
     </style>
   </head>
@@ -2076,6 +2104,10 @@
     </div>
 
     <!-- LEFT SIDEBAR: Equipment Explorer & Filter -->
+    <div class="fab-mobile-controls">
+      <button id="fab-directory-toggle" type="button" aria-controls="left-sidebar" aria-expanded="false" data-i18n="home_catalog">Equipment</button>
+      <button id="fab-mobile-tour" type="button" data-i18n="home_enter">3D tour</button>
+    </div>
     <aside
       id="left-sidebar"
       class="fixed top-12 left-2.5 bottom-2.5 glass-panel rounded-xl z-20 flex flex-col shadow-lg border border-slate-200/90 overflow-hidden"
@@ -8015,6 +8047,8 @@
             600,
           );
           camera.position.set(0, 58, 68);
+          camera.zoom = Math.min(1, camera.aspect);
+          camera.updateProjectionMatrix();
 
           // 3. Renderer
           renderer = new THREE.WebGLRenderer({
@@ -21529,6 +21563,7 @@
 
         if (camera && renderer) {
           camera.aspect = width / height;
+          camera.zoom = Math.min(1, camera.aspect);
           camera.updateProjectionMatrix();
           renderer.setSize(width, height);
         }
@@ -24839,5 +24874,16 @@
         class="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-slate-900 border-t border-l border-slate-700/80 rotate-45"
       ></span>
     </div>
+    <script>
+      const fabDirectoryToggle = document.getElementById("fab-directory-toggle");
+      const fabDirectory = document.getElementById("left-sidebar");
+      document.getElementById("fab-mobile-tour").addEventListener("click", () => {
+        document.getElementById("btn-cinematic-tour").click();
+      });
+      fabDirectoryToggle.addEventListener("click", () => {
+        const opened = fabDirectory.classList.toggle("is-open");
+        fabDirectoryToggle.setAttribute("aria-expanded", String(opened));
+      });
+    </script>
   </body>
 </html>

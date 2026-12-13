@@ -16,13 +16,9 @@ This document records the architectural decisions, pedagogical trade-offs, engin
 
 ---
 
-### Judgment Call 2: Phrasing and Prominence of the Preliminary Results Caveat (AC5, AC6, AC9)
+### Validation reporting
 
-- **Context**: The preliminary T1 baseline results table was generated from 5 simulation replications, whereas the formal MIMAC-2026 evaluation protocol specified in §4 requires 30 replications with Common Random Numbers (CRN).
-- **Decision**: The baseline results table prominently embeds the word `(Preliminary)` in the table title, in the surrounding English and Chinese narrative, and in the `Reps` column for all four rows. Section 9 (_Limitations_) bluntly reiterates that these numbers are 5-replication preliminary data.
-- **Rationale**:
-  1. _Academic Integrity_: In semiconductor manufacturing operations research, comparing novel dispatching or reinforcement learning policies against under-replicated baselines risks Type I statistical errors. Labeling preliminary data explicitly prevents authors from citing 5-run figures as definitive 30-run baselines.
-  2. _Immediate Directional Utility_: Despite being preliminary, publishing 5-run figures confirms that the 4 behavioral sanity gates pass (e.g., bottleneck utilization at 88.30% inside the $[88\%, 93\%]$ band; Critical Ratio at 11.69 days directional superiority over FIFO at 17.46 days), giving researchers a tangible sanity check for their own local test runs.
+The five-replication preliminary report is archived. The Benchmark page is generated from the 30-seed T1 report and displays each gate's outcome, including failed and unresolved gates.
 
 ---
 

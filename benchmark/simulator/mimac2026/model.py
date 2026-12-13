@@ -22,6 +22,7 @@ class ToolGroupSpec:
     cv: float
     setup_families: int = 1
     setup_time_h: float = 0.0
+    t_proc_includes_mean_setup: bool = False
     pm_interval_h: Optional[float] = None
     pm_duration_h: Optional[float] = None
 
@@ -36,6 +37,9 @@ class Machine:
     total_busy_time: float = 0.0
     total_down_time: float = 0.0
     is_down: bool = False
+    breakdown: Any = None
+    repaired: Any = None
+    failure_rng: Any = None
 
 
 @dataclass
@@ -68,9 +72,16 @@ class Lot:
     queue_enter_time: float = 0.0
     setup_family: int = 0
     rework_count: int = 0
+    pending_rework: List[str] = field(default_factory=list)
     scrapped: bool = False
     completed: bool = False
     completion_time: Optional[float] = None
+    process_noise: Any = None
+    quality_draws: Any = None
+    visit_index: int = 0
+
+    def family_for(self, spec: ToolGroupSpec) -> int:
+        return self.setup_family % spec.setup_families
 
 
 class FabConfig:
@@ -107,6 +118,7 @@ class FabConfig:
                 cv=float(info["cv"]),
                 setup_families=int(setup_info.get("families", 1)),
                 setup_time_h=float(setup_info.get("time_h", 0.0)),
+                t_proc_includes_mean_setup=bool(info.get("t_proc_includes_mean_setup", False)),
                 pm_interval_h=float(pm_info["interval_h"]) if pm_info else None,
                 pm_duration_h=float(pm_info["duration_h"]) if pm_info else None,
             )

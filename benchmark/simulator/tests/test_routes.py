@@ -41,10 +41,13 @@ def test_routes_constraints():
     with open(routes_file, "r", encoding="utf-8") as f:
         data = json.load(f)
     prods = data["products"]
+    config_path = Path(__file__).resolve().parents[1] / "fab_config.json"
+    config_routes = json.loads(config_path.read_text())["product_mix"]
     
     # C1 & C2
     for p_id, exp_len in [("A", 120), ("B", 104), ("C", 92)]:
         route = prods[p_id]["route"]
+        assert [step["tool_group"] for step in route] == config_routes[p_id]["route"]
         assert len(route) == exp_len, f"C1 violation on {p_id}"
         counts = Counter(s["tool_group"] for s in route)
         assert counts == TABLE2[p_id], f"C2 violation on {p_id}"

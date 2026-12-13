@@ -3,9 +3,9 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
+from simpy import Resource
 
-from .events import EventEmitter
-from .model import FabConfig, Lot, ToolGroupSpec
+from .model import FabConfig, Lot, Machine
 from .sim import FabSimulator
 
 
@@ -44,7 +44,7 @@ class DictSpace(Space):
 class FabEnv:
     """
     MIMAC-2026 Gymnasium-compatible Reinforcement Learning Environment for Task 1 (Dispatching).
-    Conforms strictly to SPEC §7.
+    Serial tools take agent actions. Batch tools use the standard batch policy.
     """
 
     metadata = {"render_modes": ["json_stream"], "version": "1.0.0"}
@@ -76,6 +76,29 @@ class FabEnv:
         self.current_decision_tg: Optional[str] = None
         self.current_queue: List[Lot] = []
 
+    def _select_lot(self, machine: Machine, queue: List[Lot]):
+        with self.decision_lock.request() as request:
+            yield request
+            if machine.is_down or not queue:
+                return None
+            self.current_decision_tg = machine.group_id
+            self.current_machine = machine
+            self.current_queue = sorted(queue, key=lambda lot: (lot.queue_enter_time, lot.lot_id))
+            choice = self.simulator.env.event()
+            self.pending_choice = choice
+            self.next_decision.succeed()
+            return [(yield choice)]
+
+    def _advance(self) -> None:
+        # Stop as soon as a machine asks for a decision, including when several
+        # machines become idle at the same timestamp.
+        while not self.next_decision.triggered and not self.horizon.processed:
+            self.simulator.env.step()
+        if self.horizon.processed:
+            self.current_machine = None
+            self.current_decision_tg = None
+            self.current_queue = []
+
     def _get_obs(self) -> Dict[str, Any]:
         tg_keys = list(self.config.tool_groups.keys())
         tg_idx = tg_keys.index(self.current_decision_tg) if self.current_decision_tg else 0
@@ -90,7 +113,7 @@ class FabEnv:
             rem_ops = float(route_len - lot.current_step)
             slack = float(lot.due_date - now)
             wait_t = float(now - lot.queue_enter_time)
-            setup_match = 1.0  # default
+            setup_match = float(lot.family_for(self.current_machine.spec) == self.current_machine.current_setup_family)
             matrix[i] = [rem_ops, slack, wait_t, setup_match]
 
         return {
@@ -108,23 +131,39 @@ class FabEnv:
             warmup_days=options.get("warmup_days", 1.0) if options else 1.0,
             run_length_days=options.get("run_length_days", 7.0) if options else 7.0,
         )
-        self.current_decision_tg = "TG01_LITHO"
-        self.current_queue = self.simulator.queues.get("TG01_LITHO", [])
-        obs = self._get_obs()
-        info = {"status": "initialized", "seed": seed_val}
-        return obs, info
+        simulator = self.simulator
+        self.decision_lock = Resource(simulator.env, capacity=1)
+        simulator.start()
+        self.horizon = simulator.env.timeout(simulator.total_sim_h)
+        # Dispatch FIFO during warm-up, then yield at the first agent decision.
+        if simulator.warmup_h:
+            simulator.env.run(until=simulator.warmup_h)
+        simulator.dispatch_decision = self._select_lot
+        self.next_decision = simulator.env.event()
+        self._advance()
+        return self._get_obs(), {"status": "initialized", "seed": seed_val}
 
     def step(self, action: int) -> Tuple[Dict[str, Any], float, bool, bool, Dict[str, Any]]:
-        # Map discrete action index to lot selection
-        reward = -1.0  # default step penalty
-        terminated = False
-        truncated = False
+        if self.simulator is None or self.horizon.processed:
+            raise RuntimeError("Call reset() before stepping a new episode.")
 
-        if self.simulator:
-            now = self.simulator.env.now
-            if now >= self.simulator.total_sim_h:
-                terminated = True
-
-        obs = self._get_obs()
-        info = {"decision_tool_group": self.current_decision_tg}
-        return obs, reward, terminated, truncated, info
+        simulator = self.simulator
+        start = simulator.env.now
+        completed = len(simulator.completed_lots)
+        queue_length = min(self.max_queue_len, len(self.current_queue))
+        valid = self.action_space.contains(action) and action < queue_length
+        selected = self.current_queue[int(action) if valid else 0]
+        self.next_decision = simulator.env.event()
+        self.pending_choice.succeed(selected)
+        self._advance()
+        tardiness = sum(
+            max(0.0, lot.completion_time - max(start, lot.due_date))
+            for lot in simulator.completed_lots[completed:]
+        )
+        reward = -float((simulator.env.now - start + 2 * tardiness) / 24)
+        info = {
+            "decision_tool_group": self.current_decision_tg,
+            "selected_lot_id": selected.lot_id,
+            "used_fifo_fallback": not valid,
+        }
+        return self._get_obs(), reward, self.horizon.processed, False, info

@@ -145,7 +145,7 @@ $$\lambda = \mathbf{2.40}\text{ lots/hour} \quad (= 57.6\text{ lots/day} = 1,440
 Substituting into the utilization formula:
 $$U_{\text{litho}} = \frac{2.40 \times 13.00}{34.20} = \frac{31.20}{34.20} = \mathbf{91.23\%}$$
 
-$91.23\%$ falls strictly within the required $[88.0\%, 93.0\%]$ utilization band.
+The analytical estimate of $91.23\%$ falls within the $[88.0\%, 93.0\%]$ target band. It is a nominal calculation before scrap, rework, queue interactions and realized changeover frequencies. The simulator treats the Table 2 nominal times for configured setup groups as inclusive of mean changeover time. With $F$ equally likely families and a fixed changeover penalty $s$, it samples processing around $\bar{t}_g - s(1-1/F)$ and adds $s$ only on a family change. Lithography, for example, uses a 0.3125 h processing mean plus a 0.25 h penalty on changeover to match the inclusive 0.50 h reference. The same convention applies to etch, CVD, PVD, both implanter groups and both CMP groups. Lot sequencing can change realized setup time.
 
 #### Table 3: Complete Fab Utilization Spectrum
 
@@ -170,7 +170,7 @@ $91.23\%$ falls strictly within the required $[88.0\%, 93.0\%]$ utilization band
 | `TG17_MET_THICK`          |        4         |        0.950         |          0.60          |           3.80           |          **37.89%**          |
 | `TG18_INSPECT`            |        5         |        0.950         |          0.84          |           4.75           |          **42.44%**          |
 
-All non-bottleneck groups operate between 33% and 86% utilization, ensuring physical stability under steady-state operation.
+These are nominal load estimates. Measure queue stability and utilization in the implemented simulator.
 
 ### 2.7 Equipment Downtimes & Preventive Maintenance (PM)
 
@@ -229,7 +229,7 @@ To ensure reproducible scientific comparisons across dispatching algorithms, mac
 1. **Warm-up Period**: **60.0 simulated days** (1,440.0 hours). All lots started during warm-up are tracked for system stabilization but excluded from performance metric accumulation.
 2. **Run Length**: **365.0 simulated days** (8,760.0 hours) post warm-up.
 3. **Replication Strategy**: **30 independent replications** ($R = 30$) initialized with distinct master pseudo-random seeds ($S_1, \dots, S_{30}$).
-4. **Variance Reduction**: Evaluation across competing policies **must employ Common Random Numbers (CRN)**. The exact sequence of lot arrivals, processing time draws, failure occurrences, and rework determinations must be identical across comparisons.
+4. **Variance Reduction**: Evaluation across competing policies **must employ Common Random Numbers (CRN)**. Use the same arrival inputs, per-machine failure streams, and per-lot processing and quality draws at matching visits. Dispatch order and rework outcomes may change which inputs are consumed. A batch uses the processing draw of its first dispatched lot.
 5. **Statistical Reporting**:
    - Report mean metric value $\hat{\mu} = \frac{1}{R}\sum_{r=1}^R X_r$ with 95% Confidence Intervals:
      $$\text{CI}_{95\%} = \left[ \hat{\mu} - 2.045 \frac{S}{\sqrt{R}}, \; \hat{\mu} + 2.045 \frac{S}{\sqrt{R}} \right]$$

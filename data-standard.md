@@ -58,8 +58,8 @@ To lower the barrier to entry while maintaining rigorous standards for advanced 
 - **Level 1 — Minimum Listing (`L1` 最低上架级)**:
   - **Required Layers**: `meta` + `identity` + `physical`.
   - **Intent & Target Audience**: Verifies that the tool physically exists, has an established vendor model designation, and can fit into cleanroom floorplan envelopes. Intended for rapid tool indexing and equipment discovery.
-  - **Real Catalog Benchmark**: In the SemiconFab equipment catalog, 7 equipment models (including the Canon FPA-5550iZ2 i-line stepper, Ebara F-REX300 CMP polisher, Besi Datacon 2200 evo, and ACM Research Ultra ECP 3D) satisfy full L1 criteria with verified footprint dimensions, while 109 challenger tools currently reside in the pre-L1 `needs_footprint` pipeline awaiting physical dimensions.
-  - **适用场景与对象**: 验证设备真实存在、具备公开型号标识，且物理尺寸可放入洁净室机台间距中。主要用于设备目录快速收录与基础产品发现。在现有目录中，包括佳能 FPA-5550iZ2 光刻机、荏原 F-REX300 CMP 抛光机、Besi Datacon 2200 evo 固晶机及盛美半导体 Ultra ECP 3D 镀铜设备在内的 7 款机型已完整达成 L1 标准，其余 109 款设备暂存于待补全占地管线（`needs_footprint`）中等待尺寸补充。
+  - **Catalog status**: The equipment catalog reports live L1 and draft counts. L1 records satisfy the minimum listing criteria. Each field carries its own provenance, and inferred dimensions may meet the required-field criteria.
+  - **目录状态**：设备库实时汇总 L1 和草稿数量。L1 表示达到最低收录要求，各字段分别标示来源，推断尺寸也可以满足必填要求。
 - **Level 2 — Fab Planning (`L2` 厂务规划级)**:
   - **Required Layers**: `L1` requirements + `facilities`.
   - **Intent & Target Audience**: Provides complete cleanroom utility consumption data (electrical load, UPW, PCW, CDA, exhaust). Intended for fab layout planners and facility hookup engineers budgeting utility capacities.

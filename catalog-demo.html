@@ -1089,6 +1089,33 @@
           font-size: 1.25rem;
         }
       }
+
+      .catalog-filters summary, .legend-card summary {
+        cursor: pointer;
+        color: var(--ink-2);
+        font-weight: 700;
+        width: fit-content;
+        padding-block: 4px;
+      }
+      .catalog-filters .category-chips, .legend-card[open] .legend-items { margin-top: 12px; }
+      .card-details[hidden] { display: none; }
+      .card-details { font-size: .875rem; margin-block: 14px; }
+      .detail-row { padding: 7px 0; border-top: 1px solid var(--line); }
+      .card-vendor { color: var(--ink-2); font-size: .78rem; }
+      .card-model { font-size: 1.08rem; font-weight: 800; overflow-wrap: anywhere; }
+      .card-compare-label { display: inline-flex; align-items: center; gap: 5px; font-size: .78rem; margin-inline-start: 7px; }
+      .card-provenance, .card-completeness { font-size: .8rem; color: var(--ink-2); }
+      .draft-missing-banner { overflow-wrap: anywhere; }
+      .search-input { font-size: 1rem; }
+      @media (max-width: 600px) {
+        .domain-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+        .domain-tab { min-width: 0; padding: 6px 3px; font-size: .75rem; gap: 3px; flex-direction: column; }
+        .stats-bar { gap: 6px; }
+        .stat-pill { padding: 4px 7px; font-size: .74rem; }
+        .legend-card, .controls-panel { padding: 10px 12px; margin-bottom: 10px; }
+        .search-row { gap: 8px; }
+        .draft-missing-banner { margin-top: 8px; }
+      }
     </style>
   </head>
   <body class="sc-themed">
@@ -1153,7 +1180,7 @@
           <strong id="stat-total">167</strong>
         </div>
         <div class="stat-pill l1">
-          <span id="ui-stat-l1-label">L1 Verified:</span>
+          <span id="ui-stat-l1-label">L1 Complete:</span>
           <strong id="stat-l1">8</strong>
         </div>
         <div class="stat-pill draft">
@@ -1162,9 +1189,33 @@
         </div>
       </div>
 
+      <!-- Controls Panel -->
+      <section class="controls-panel">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="search-box"
+              class="search-input"
+              placeholder="Search vendor or model... (e.g. ASML, Canon, Kiyo)"
+            />
+          </div>
+          <label class="toggle-wrap">
+            <input type="checkbox" id="toggle-hide-drafts" />
+            <span id="ui-hide-drafts">Hide incomplete records (Drafts)</span>
+          </label>
+        </div>
+
+        <details class="catalog-filters">
+          <summary id="ui-category-filter">Process filters</summary>
+          <div class="category-chips" id="category-chips-bar"></div>
+        </details>
+      </section>
+
       <!-- Tier Legend -->
-      <div class="legend-card">
-        <div class="legend-title" id="ui-legend-title">Provenance Tiers:</div>
+      <details class="legend-card">
+        <summary class="legend-title" id="ui-legend-title">Provenance Tiers</summary>
         <div class="legend-items">
           <div class="legend-item" title="#16a34a">
             <span class="dot vendor"></span>
@@ -1187,30 +1238,7 @@
             <span id="ui-leg-synthetic">Synthetic</span>
           </div>
         </div>
-      </div>
-
-      <!-- Controls Panel -->
-      <section class="controls-panel">
-        <div class="search-row">
-          <div class="search-input-wrap">
-            <span class="search-icon">🔍</span>
-            <input
-              type="text"
-              id="search-box"
-              class="search-input"
-              placeholder="Search vendor or model... (e.g. ASML, Canon, Kiyo)"
-            />
-          </div>
-          <label class="toggle-wrap">
-            <input type="checkbox" id="toggle-hide-drafts" />
-            <span id="ui-hide-drafts">Hide incomplete records (Drafts)</span>
-          </label>
-        </div>
-
-        <div class="category-chips" id="category-chips-bar">
-          <!-- Rendered by JS -->
-        </div>
-      </section>
+      </details>
 
       <!-- Catalog Grid -->
       <section class="catalog-grid" id="equipment-grid">
@@ -21932,7 +21960,7 @@
           domainFab: "Front-end FAB",
           domainOsat: "Back-end OSAT",
           statTotal: "Total Listings:",
-          statL1: "L1 Verified:",
+          statL1: "L1 Complete:",
           statDraft: "Draft / Incomplete:",
           legendTitle: "Provenance Tiers:",
           legVendor: "Vendor Confirmed",
@@ -21944,7 +21972,7 @@
             "Search vendor or model... (e.g. ASML, Canon, DISCO, Besi, Advantest)",
           hideDrafts: "Hide incomplete records (Drafts)",
           allCategory: "All",
-          badgeL1: "L1 Verified",
+          badgeL1: "L1 Complete",
           badgeDraft: "Draft · Incomplete",
           completeness: "Completeness",
           requiredFields: "required fields",
@@ -22017,7 +22045,7 @@
           domainFab: "前道晶圆制造 (FAB)",
           domainOsat: "后道先进封测 (OSAT)",
           statTotal: "收录机台总数:",
-          statL1: "L1 完整认证:",
+          statL1: "L1 字段齐全:",
           statDraft: "待补充草稿:",
           legendTitle: "数据来源置信度等级:",
           legVendor: "原厂确认",
@@ -22028,7 +22056,7 @@
           searchPlaceholder: "搜索厂商或机型... (例: ASML, Canon, DISCO, Besi, Advantest)",
           hideDrafts: "隐藏未完善机台 (Drafts)",
           allCategory: "全部类别",
-          badgeL1: "L1 完整验证",
+          badgeL1: "L1 字段齐全",
           badgeDraft: "数据待补充",
           completeness: "核心完整度",
           requiredFields: "核心字段",
@@ -22265,9 +22293,12 @@
         const tabFab = document.getElementById("tab-domain-fab");
         const tabOsat = document.getElementById("tab-domain-osat");
 
-        if (tabAll) tabAll.classList.toggle("active", currentDomain === "all");
-        if (tabFab) tabFab.classList.toggle("active", currentDomain === "fab");
-        if (tabOsat) tabOsat.classList.toggle("active", currentDomain === "osat");
+        for (const tab of [tabAll, tabFab, tabOsat]) {
+          if (!tab) continue;
+          const selected = tab.dataset.domain === currentDomain;
+          tab.classList.toggle("active", selected);
+          tab.setAttribute("aria-selected", String(selected));
+        }
 
         const elAll = document.getElementById("ui-domain-all");
         const elFab = document.getElementById("ui-domain-fab");
@@ -22300,6 +22331,8 @@
         document.getElementById("ui-stat-total-label").textContent =
           t.statTotal;
         document.getElementById("ui-stat-l1-label").textContent = t.statL1;
+        document.getElementById("ui-category-filter").textContent =
+          currentLang === "zh" ? "工艺筛选" : "Process filters";
         document.getElementById("ui-stat-draft-label").textContent =
           t.statDraft;
         document.getElementById("ui-legend-title").textContent = t.legendTitle;
@@ -22568,62 +22601,45 @@
             `;
           }
 
-          // Provenance dots
-          const dots = renderTierDots(item.provenance_summary || {});
-
-          // Formatted specs
-          const specs = item.process_specs || {};
-          let specsHtml = "";
-          const specKeys = Object.keys(specs);
-          if (specKeys.length > 0) {
-            specsHtml =
-              '<ul class="specs-list" style="margin: 0; padding-left: 18px; font-size: 0.8125rem;">' +
-              specKeys
-                .slice(0, 6)
-                .map(
-                  (k) =>
-                    `<li><strong>${escapeHtml(k)}:</strong> ${escapeHtml(String(specs[k]))}</li>`,
-                )
-                .join("") +
-              "</ul>";
-          } else {
-            specsHtml = `<span style="color: var(--text-dim); font-size: 0.8125rem;">${t.fields.notAvailable}</span>`;
-          }
-
-          // Dimensions
+          const record = item.record || {};
+          const identity = record.identity || {};
+          const physical = record.physical || {};
+          const dots = renderTierDots(item.tier_summary || item.provenance_summary || {});
+          const specs = record.process_capability?.capabilities?.map(({ process, detail }) => [process, detail?.value])
+            ?? Object.entries(item.process_specs || {});
+          const specsHtml = specs.length
+            ? '<ul class="specs-list">' + specs.slice(0, 6).map(([name, value]) =>
+                `<li><strong>${escapeHtml(name)}:</strong> ${escapeHtml(value)}</li>`
+              ).join("") + "</ul>"
+            : t.fields.notAvailable;
+          const sizes = identity.wafer_sizes_mm?.value ?? item.wafer_sizes_mm;
+          const wSizes = Array.isArray(sizes) && sizes.length
+            ? escapeHtml(sizes.join(", ")) + " mm"
+            : t.fields.notAvailable;
+          const node = escapeHtml(identity.node_applicability?.value ?? item.target_process_node) || t.fields.notAvailable;
+          const dimensionFields = ["width_mm", "depth_mm", "height_mm"];
+          const dimensions = dimensionFields.map((key) => physical[key]?.value);
+          const dimensionTiers = dimensionFields.map((key) => physical[key]?.provenance?.tier).filter(Boolean);
           let dims = t.fields.notAvailable;
-          if (
-            item.footprint &&
-            item.footprint.width_m &&
-            item.footprint.depth_m
-          ) {
-            dims = `${item.footprint.width_m}m × ${item.footprint.depth_m}m`;
-            if (item.footprint.height_m) dims += ` × ${item.footprint.height_m}m`;
+          if (dimensions[0] > 0 && dimensions[1] > 0) {
+            dims = dimensions.filter((value) => value > 0).map((value) => value / 1000).join(" × ") + " m";
+            dims += " " + renderTierDots(Object.fromEntries(
+              [...new Set(dimensionTiers)].map((tier) => [tier, dimensionTiers.filter((value) => value === tier).length])
+            ));
+          } else if (item.footprint?.width_m && item.footprint?.depth_m) {
+            dims = escapeHtml([item.footprint.width_m, item.footprint.depth_m, item.footprint.height_m].filter(Boolean).join(" × ")) + " m";
           }
-
-          // Weight
-          let wt = t.fields.notAvailable;
-          if (item.footprint && item.footprint.weight_kg) {
-            wt = `${item.footprint.weight_kg.toLocaleString()} kg`;
-          }
-
-          // Wafer sizes
-          let wSizes = t.fields.notAvailable;
-          if (item.wafer_sizes_mm && item.wafer_sizes_mm.length > 0) {
-            wSizes = item.wafer_sizes_mm.map((s) => s + "mm").join(", ");
-          }
-
-          // Node
-          let node = t.fields.notAvailable;
-          if (item.target_process_node) {
-            node = item.target_process_node;
-          }
+          const weight = physical.weight_kg?.value ?? item.footprint?.weight_kg;
+          const wt = typeof weight === "number" ? weight.toLocaleString() + " kg" : t.fields.notAvailable;
+          const missing = item.missing_fields ?? item.validation_errors?.map((error) => error.field) ?? [];
+          const total = item.required_fields_total ?? (item.record ? 8 : null);
+          const present = item.required_fields_present ?? (item.record ? total - missing.length : null);
 
           // Missing fields banner for Draft
           let draftBannerHtml = "";
-          if (!isL1 && item.validation_errors && item.validation_errors.length > 0) {
-            const missingList = item.validation_errors
-              .map((e) => `<code>${escapeHtml(e.field)}</code>`)
+          if (!isL1 && missing.length > 0) {
+            const missingList = missing
+              .map((field) => `<code>${escapeHtml(field)}</code>`)
               .join(", ");
             draftBannerHtml = `
             <div class="draft-missing-banner">
@@ -22665,7 +22681,7 @@
               </div>
               <div class="completeness-label">
                 <span>${t.completeness}: ${item.completeness_pct || 0}%</span>
-                <span>${item.required_fields_present || 0}/${item.required_fields_total || 6} ${t.requiredFields}</span>
+                ${present !== null && total !== null ? `<span>${present}/${total} ${t.requiredFields}</span>` : ""}
               </div>
             </div>
 
@@ -22676,7 +22692,7 @@
 
             ${draftBannerHtml}
 
-            <div class="card-details" id="details-${item.record_id}">
+            <div class="card-details" id="details-${item.record_id}" hidden>
               <div class="detail-row">
                 <span class="detail-label">${t.fields.waferSizes}</span>
                 <span class="detail-val">${wSizes}</span>
@@ -22702,14 +22718,14 @@
                   ? `
               <div class="detail-row" style="flex-direction: column; align-items: flex-start; gap: 4px;">
                 <span class="detail-label">${t.fields.notes}</span>
-                <span class="detail-val" style="font-size: 0.8125rem; font-style: italic; color: var(--text-dim); text-align: left;">${escapeHtml(item.notes)}</span>
+                <span class="detail-val" style="font-size: 0.8125rem; font-style: italic; color: var(--text-dim); text-align: left;">${escapeHtml(record.notes ?? item.notes)}</span>
               </div>
               `
                   : ""
               }
             </div>
 
-            <button class="expand-btn" onclick="toggleDetails('${item.record_id}', this)">
+            <button class="expand-btn" type="button" aria-expanded="false" aria-controls="details-${item.record_id}" onclick="toggleDetails('${item.record_id}', this)">
               <span class="btn-text">${t.viewDetails}</span>
               <span class="arrow">▼</span>
             </button>
@@ -22726,15 +22742,11 @@
         const textEl = btn.querySelector(".btn-text");
         const arrowEl = btn.querySelector(".arrow");
 
-        if (detailsEl.classList.contains("expanded")) {
-          detailsEl.classList.remove("expanded");
-          textEl.textContent = t.viewDetails;
-          arrowEl.textContent = "▼";
-        } else {
-          detailsEl.classList.add("expanded");
-          textEl.textContent = t.hideDetails;
-          arrowEl.textContent = "▲";
-        }
+        const expanded = detailsEl.hidden;
+        detailsEl.hidden = !expanded;
+        btn.setAttribute("aria-expanded", String(expanded));
+        textEl.textContent = expanded ? t.hideDetails : t.viewDetails;
+        arrowEl.textContent = expanded ? "▲" : "▼";
       }
 
       function escapeHtml(str) {

@@ -12,7 +12,9 @@
     />
     <link rel="canonical" href="https://semiconfab.org/fab-capex" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="stylesheet" href="fonts.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/semicon-theme.css" />
 
     <style>
@@ -742,6 +744,16 @@
           flex-wrap: wrap;
         }
       }
+
+      .kpi-grid { margin-bottom: 24px; }
+      @media (max-width: 600px) {
+        .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+        .kpi-card { min-width: 0; padding: 9px 7px; }
+        .kpi-price { font-size: clamp(.94rem, 4.25vw, 1.25rem); white-space: nowrap; }
+        .kpi-badge { font-size: .64rem; }
+        .kpi-sub-breakdown, #ui-recommended-pill { display: none; }
+        .control-value, .control-label { overflow-wrap: anywhere; }
+      }
     </style>
   </head>
   <body>
@@ -769,6 +781,70 @@
         <p class="hero-subtitle" id="ui-subtitle">
           Bottom-up · 自底向上：从 121 台设备 BOM 逐台计价加总
         </p>
+      </div>
+
+      <!-- Top 3 Scenario Cards -->
+      <div class="kpi-grid">
+        <!-- Low -->
+        <div class="kpi-card">
+          <div class="kpi-badge low" id="ui-kpi-low-title">
+            <span>● Low Scenario (Conservative Minimum)</span>
+          </div>
+          <div class="kpi-price" id="kpi-total-low">$2.24 B</div>
+          <div class="kpi-sub-breakdown">
+            <div class="kpi-sub-row">
+              <span id="ui-kpi-low-wfe">Tool Equipment (WFE):</span>
+              <strong id="kpi-wfe-low">$1.68 B</strong>
+            </div>
+            <div class="kpi-sub-row">
+              <span id="ui-kpi-low-fac">Facility & Infrastructure:</span>
+              <strong id="kpi-fac-low">$559 M</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Median -->
+        <div class="kpi-card recommended">
+          <div class="kpi-badge median">
+            <span id="ui-kpi-med-title"
+              >★ Midpoint Estimate</span
+            >
+            <span class="recommended-pill" id="ui-recommended-pill"
+              >Range midpoint</span
+            >
+          </div>
+          <div class="kpi-price" id="kpi-total-med" style="color: #38bdf8">
+            $2.78 B
+          </div>
+          <div class="kpi-sub-breakdown">
+            <div class="kpi-sub-row">
+              <span id="ui-kpi-med-wfe">Tool Equipment (WFE):</span>
+              <strong id="kpi-wfe-med" style="color: #38bdf8">$2.09 B</strong>
+            </div>
+            <div class="kpi-sub-row">
+              <span id="ui-kpi-med-fac">Facility & Infrastructure:</span>
+              <strong id="kpi-fac-med" style="color: #60a5fa">$695 M</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- High -->
+        <div class="kpi-card">
+          <div class="kpi-badge high" id="ui-kpi-high-title">
+            <span>▲ High Scenario (Maximum Full-Spec)</span>
+          </div>
+          <div class="kpi-price" id="kpi-total-high">$3.32 B</div>
+          <div class="kpi-sub-breakdown">
+            <div class="kpi-sub-row">
+              <span id="ui-kpi-high-wfe">Tool Equipment (WFE):</span>
+              <strong id="kpi-wfe-high">$2.49 B</strong>
+            </div>
+            <div class="kpi-sub-row">
+              <span id="ui-kpi-high-fac">Facility & Infrastructure:</span>
+              <strong id="kpi-fac-high">$831 M</strong>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Parameter Controllers -->
@@ -912,75 +988,11 @@
         </div>
       </div>
 
-      <!-- Top 3 Scenario Cards -->
-      <div class="kpi-grid">
-        <!-- Low -->
-        <div class="kpi-card">
-          <div class="kpi-badge low" id="ui-kpi-low-title">
-            <span>● Low Scenario (Conservative Minimum)</span>
-          </div>
-          <div class="kpi-price" id="kpi-total-low">$2.24 B</div>
-          <div class="kpi-sub-breakdown">
-            <div class="kpi-sub-row">
-              <span id="ui-kpi-low-wfe">Tool Equipment (WFE):</span>
-              <strong id="kpi-wfe-low">$1.68 B</strong>
-            </div>
-            <div class="kpi-sub-row">
-              <span id="ui-kpi-low-fac">Facility & Infrastructure:</span>
-              <strong id="kpi-fac-low">$559 M</strong>
-            </div>
-          </div>
-        </div>
-
-        <!-- Median -->
-        <div class="kpi-card recommended">
-          <div class="kpi-badge median">
-            <span id="ui-kpi-med-title"
-              >★ Median Scenario (Recommended Baseline)</span
-            >
-            <span class="recommended-pill" id="ui-recommended-pill"
-              >Industry Standard</span
-            >
-          </div>
-          <div class="kpi-price" id="kpi-total-med" style="color: #38bdf8">
-            $2.78 B
-          </div>
-          <div class="kpi-sub-breakdown">
-            <div class="kpi-sub-row">
-              <span id="ui-kpi-med-wfe">Tool Equipment (WFE):</span>
-              <strong id="kpi-wfe-med" style="color: #38bdf8">$2.09 B</strong>
-            </div>
-            <div class="kpi-sub-row">
-              <span id="ui-kpi-med-fac">Facility & Infrastructure:</span>
-              <strong id="kpi-fac-med" style="color: #60a5fa">$695 M</strong>
-            </div>
-          </div>
-        </div>
-
-        <!-- High -->
-        <div class="kpi-card">
-          <div class="kpi-badge high" id="ui-kpi-high-title">
-            <span>▲ High Scenario (Maximum Full-Spec)</span>
-          </div>
-          <div class="kpi-price" id="kpi-total-high">$3.32 B</div>
-          <div class="kpi-sub-breakdown">
-            <div class="kpi-sub-row">
-              <span id="ui-kpi-high-wfe">Tool Equipment (WFE):</span>
-              <strong id="kpi-wfe-high">$2.49 B</strong>
-            </div>
-            <div class="kpi-sub-row">
-              <span id="ui-kpi-high-fac">Facility & Infrastructure:</span>
-              <strong id="kpi-fac-high">$831 M</strong>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <!-- Macro Stack Bar -->
       <div class="stack-bar-wrap">
         <div class="stack-bar-title">
           <span id="ui-stack-title"
-            >Capital Allocation Breakdown (Median Scenario)</span
+            >Capital Allocation Breakdown (Midpoint Scenario)</span
           >
           <span style="font-size: 0.8125rem; color: #94a3b8" id="ui-stack-sub"
             >Cleanroom WFE Equipment vs Facility Systems</span
@@ -1109,7 +1121,7 @@
                 <th id="th-unit">Unit Price (Low – High)</th>
                 <th id="th-basis">Basis</th>
                 <th id="th-subtotal" style="text-align: right">
-                  Subtotal (Low / Median / High)
+                  Subtotal (Low / Midpoint / High)
                 </th>
                 <th id="th-actions" style="text-align: center">Action</th>
               </tr>
@@ -1139,8 +1151,7 @@
             <strong>Statistical Extreme Stacking:</strong> Summing all minimums
             (Low) and all maximums (High) assumes correlated extremes across
             100+ separate procurement negotiations. The
-            <strong>Median Scenario</strong> represents the most mathematically
-            robust baseline for engineering budget feasibility.
+            <strong>Midpoint Scenario</strong> uses the arithmetic midpoint of the low and high estimates.
           </li>
           <li>
             <strong>Infrastructure & Subfab Boundary:</strong> Facility shares
@@ -3418,12 +3429,12 @@
           descRegion:
             "Accounts for regional labor, regulatory compliance, engineering timelines, and local supply chains.",
           kpiLowTitle: "● Low Scenario (Conservative Minimum)",
-          kpiMedTitle: "★ Median Scenario (Recommended Baseline)",
-          recommendedPill: "Industry Standard",
+          kpiMedTitle: "★ Midpoint Estimate",
+          recommendedPill: "Range midpoint",
           kpiHighTitle: "▲ High Scenario (Maximum Full-Spec)",
           kpiWfe: "Tool Equipment (WFE):",
           kpiFac: "Facility & Infrastructure:",
-          stackTitle: "Capital Allocation Breakdown (Median Scenario)",
+          stackTitle: "Capital Allocation Breakdown (Midpoint Scenario)",
           stackSub: "Cleanroom WFE Equipment vs Facility Systems",
           legWfe: "Process Tools (WFE):",
           legShell: "Building & Cleanroom Shell:",
@@ -3441,7 +3452,7 @@
           thCount: "Count",
           thUnit: "Unit Price (Low – High)",
           thBasis: "Basis",
-          thSubtotal: "Subtotal (Low / Median / High)",
+          thSubtotal: "Subtotal (Low / Midpoint / High)",
           thActions: "Action",
           compareBtn: "Compare →",
           notesTitle: "⚠️ Engineering Assumptions & Methodology Caveats",
@@ -3467,9 +3478,9 @@
           modelHvmTitle:
             "HVM Production-Balanced Model Active (Realistic Volume Allocation)",
           modelHvmDesc:
-            "Rebalanced to high-volume manufacturing (HVM) industry benchmarks: lithography normalized to 22%–25% WFE (~17%–19% Total Capex), while bottleneck process tools (deposition 23%–24%, etch 23%, metrology/inspection 14%) scale to meet volume throughput.",
+            "Rebalanced to high-volume manufacturing (HVM) industry benchmarks: lithography normalized to around 22%–26% of WFE in these presets, while bottleneck process tools (deposition 23%–24%, etch 23%, metrology/inspection 14%) scale to meet volume throughput.",
           notesListHtml:
-            `<li><strong>Pilot Baseline vs. MegaFab & GIGAFAB® Campus:</strong> The 3D Digital Twin cleanroom layout represents a balanced modular prototype line (121 tools across all 18 bays). In commercial high-volume manufacturing (HVM), dry etch, thin-film deposition, wet clean, and metrology scale significantly faster than EUV scanners to resolve process throughput bottlenecks. A standard single-phase cleanroom operates at ~20k–25k WSPM with ~1,460 main tools, while a full GIGAFAB® campus (such as TSMC Fab 18 Phase 1–8 in Tainan, or Fab 20/22) connects 4 to 8 phases into a massive contiguous cleanroom, reaching 100k–150k+ WSPM and operating 8,000 to 12,000+ main process and inspection tools.</li><li><strong>Statistical Extreme Stacking:</strong> Summing all minimums (Low) and all maximums (High) assumes correlated extremes across 100+ separate procurement negotiations. The <strong>Median Scenario</strong> represents the most mathematically robust baseline for engineering budget feasibility.</li><li><strong>Infrastructure & Subfab Boundary:</strong> Facility shares (20%–35%) are anchored to verified industrial data from TSMC Arizona, Kumamoto Fab 1, and Samsung Taylor disclosures, covering civil shell, UPW, gases, high-voltage power, HVAC FFU, and AMHS monorails.</li>`,
+            `<li><strong>Pilot Baseline vs. MegaFab & GIGAFAB® Campus:</strong> The 3D Digital Twin cleanroom layout represents a balanced modular prototype line (121 tools across all 18 bays). In commercial high-volume manufacturing (HVM), dry etch, thin-film deposition, wet clean, and metrology scale significantly faster than EUV scanners to resolve process throughput bottlenecks. A standard single-phase cleanroom operates at ~20k–25k WSPM with ~1,460 main tools, while a full GIGAFAB® campus (such as TSMC Fab 18 Phase 1–8 in Tainan, or Fab 20/22) connects 4 to 8 phases into a massive contiguous cleanroom, reaching 100k–150k+ WSPM and operating 8,000 to 12,000+ main process and inspection tools.</li><li><strong>Statistical Extreme Stacking:</strong> Summing all minimums (Low) and all maximums (High) assumes correlated extremes across 100+ separate procurement negotiations. The <strong>Midpoint Scenario</strong> uses the arithmetic midpoint of the low and high estimates.</li><li><strong>Infrastructure & Subfab Boundary:</strong> Facility shares (20%–35%) are anchored to verified industrial data from TSMC Arizona, Kumamoto Fab 1, and Samsung Taylor disclosures, covering civil shell, UPW, gases, high-voltage power, HVAC FFU, and AMHS monorails.</li>`,
         },
         zh: {
           heroTag: "Alpha Version · 洁净室 BOM 与总造价模型",
@@ -3489,8 +3500,8 @@
           descRegion:
             "反映不同地区的建筑劳工、法规许可合规周期与本土半导体供应链溢价。",
           kpiLowTitle: "● 最低投资场景 (保守极值方案)",
-          kpiMedTitle: "★ 基准推荐场景 (工业中位基准)",
-          recommendedPill: "工业推荐基准",
+          kpiMedTitle: "★ 区间中点估算",
+          recommendedPill: "区间中点",
           kpiHighTitle: "▲ 最高投资场景 (先进制程顶配)",
           kpiWfe: "工艺设备支出 (WFE):",
           kpiFac: "厂务与洁净室基建:",
@@ -3512,7 +3523,7 @@
           thCount: "台数",
           thUnit: "单台估价区间 (Low – High)",
           thBasis: "估价依据",
-          thSubtotal: "机型投资小计 (最低 / 中位 / 最高)",
+          thSubtotal: "机型投资小计 (最低 / 区间中点 / 最高)",
           thActions: "操作",
           compareBtn: "横向对比 →",
           notesTitle: "⚠️ 关键工程假设与方法论声明",
@@ -3825,6 +3836,17 @@
           document.getElementById("ui-notes-list").innerHTML = t.notesListHtml;
         }
 
+        // The preset labels and result summary must describe the selected model.
+        if (scalingMode === "linear") {
+          for (const [scale, option] of [[5, opt5], [10, opt10], [20, opt20], [60, opt60], [80, opt80]]) {
+            if (!option) continue;
+            const count = bomData.reduce((sum, item) => sum + getToolCount(item, scale), 0);
+            option.textContent = currentLang === "zh"
+              ? `${scale}x · 线性复制 · ${count.toLocaleString()} 台`
+              : `${scale}x · Linear replication · ${count.toLocaleString()} tools`;
+          }
+        }
+
         // Sliders & inputs
         const scaleVal = parseFloat(document.getElementById("sel-scale").value);
         const shareVal = parseFloat(
@@ -3937,6 +3959,16 @@
             currentLang === "zh"
               ? `光刻占比: ${lithoWfePct.toFixed(1)}% WFE / ${lithoCapexPct.toFixed(1)}% 总Capex (密集试验机)`
               : `Litho Share: ${lithoWfePct.toFixed(1)}% WFE / ${lithoCapexPct.toFixed(1)}% Total Capex (Dense R&D Scanners)`;
+        } else if (scalingMode === "linear") {
+          bannerEl.className = "model-indicator-box pilot-mode";
+          pillEl.className = "model-badge-pill pilot";
+          pillEl.textContent = currentLang === "zh" ? "线性复制" : "Linear replication";
+          titleEl.textContent = currentLang === "zh" ? "按比例复制试验线设备" : "Proportional replication of the pilot line";
+          descEl.textContent = currentLang === "zh" ? "保持试验线的设备构成和成本占比。" : "Preserves the pilot line equipment mix and cost shares.";
+          ratioEl.style.color = "";
+          ratioEl.textContent = currentLang === "zh"
+            ? `光刻占比 ${lithoWfePct.toFixed(1)}% 设备投资 / ${lithoCapexPct.toFixed(1)}% 总投资`
+            : `Lithography share ${lithoWfePct.toFixed(1)}% WFE / ${lithoCapexPct.toFixed(1)}% total capex`;
         } else {
           bannerEl.className = "model-indicator-box hvm-mode";
           pillEl.className = "model-badge-pill hvm";

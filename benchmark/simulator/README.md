@@ -34,10 +34,16 @@ pip install -e .
 python run_benchmark.py
 ```
 
-This runs FIFO, SPT, EDD, and CR dispatching baselines, validates all 4 behavioral gates, and writes:
+The quick run exercises the dispatching policies and marks its gate results preliminary. For the 30-seed T1 protocol:
 
-- `results/metrics.csv` — Mean ± 95% Confidence Intervals for cycle time, tardiness, throughput, and utilization.
-- `results/sanity.txt` — Sanity audit verification.
+```bash
+python run_benchmark.py --replications 30 --warmup-days 60 --run-days 365 --jobs 8 --output-dir results/formal-t1
+```
+
+- `results/formal-t1/validation.json` records the protocol, engine and configuration hashes, both control and stress inputs, validation decisions, and each replication.
+- `results/formal-t1/metrics.csv` reports baseline means and 95% confidence intervals. Under equal group-level expected processing times, SPT uses FIFO tie breaking and shares its results.
+- `results/sanity.txt` and `results/metrics.csv` are archived output from an earlier engine.
+- From the repository root, run `python scripts/sync_benchmark_results.py` to refresh the Benchmark pages from the checked-in formal report.
 
 ### Run Single Smoke Test / Pytest Suite
 

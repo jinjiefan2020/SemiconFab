@@ -26,8 +26,23 @@ class FabSimulator:
     ):
         self.config = config
         self.seed = seed
+        self.dispatch_decision = None
         self.enable_pm = enable_pm
-        self.rng = np.random.default_rng(seed)
+        arrivals, lot_inputs, failures = np.random.SeedSequence(seed).spawn(3)
+        self.arrival_rng = np.random.default_rng(arrivals)
+        self.lot_rng = np.random.default_rng(lot_inputs)
+        self.setup_family_span = math.lcm(*(spec.setup_families for spec in config.tool_groups.values()))
+        max_rework_visits = 2 * max((len(rule.loop_ops) for rule in config.rework_rules), default=0)
+        self.max_visits = max(len(product.route) for product in config.products.values()) + max_rework_visits
+        self.processing_distribution = {}
+        for group, spec in config.tool_groups.items():
+            mean = spec.t_proc_h
+            if spec.t_proc_includes_mean_setup:
+                mean -= spec.setup_time_h * (1 - 1 / spec.setup_families)
+            if mean <= 0:
+                raise ValueError(f"{group}: mean setup must be below nominal service time.")
+            sigma = math.sqrt(math.log1p(spec.cv ** 2))
+            self.processing_distribution[group] = math.log(mean) - 0.5 * sigma ** 2, sigma
         self.events = event_emitter or EventEmitter(enabled=False)
 
         if isinstance(dispatcher, str):
@@ -55,31 +70,40 @@ class FabSimulator:
             self.queues[tg_id] = []
             self.tg_wake_events[tg_id] = self.env.event()
 
+        machines = [machine for pool in self.machines.values() for machine in pool]
+        for machine, sequence in zip(machines, failures.spawn(len(machines))):
+            machine.failure_rng = np.random.default_rng(sequence)
+        self.remaining_work = {}
+        for product_id, product in config.products.items():
+            suffix = [0.0]
+            for group in reversed(product.route):
+                spec = config.tool_groups[group]
+                batch_size = 3 if spec.tool_type == "batch" else 1
+                suffix.append(suffix[-1] + spec.t_proc_h / batch_size)
+            self.remaining_work[product_id] = suffix[::-1]
+
         # Metrics collection
         self.started_lots = 0
         self.completed_lots: List[Lot] = []
         self.scrapped_lots = 0
         self.wip_samples: List[Tuple[float, int]] = []
         self.active_lots: Dict[str, Lot] = {}
+        self.max_queue_lengths = dict.fromkeys(self.queues, 0)
+        self.last_step_completion = 0.0
+        self.longest_wip_stall_h = 0.0
 
-    def _sample_proc_time(self, spec: ToolGroupSpec) -> float:
-        """Lognormal processing time sample (SPEC §2.5)."""
-        mean_t = spec.t_proc_h
-        cv = spec.cv
-        sigma_log = math.sqrt(math.log(1.0 + cv * cv))
-        mu_log = math.log(mean_t) - 0.5 * sigma_log * sigma_log
-        val = self.rng.lognormal(mu_log, sigma_log)
-        return max(0.01, float(val))
+    def _evaluation_overlap(self, start: float, end: float) -> float:
+        return max(0.0, min(end, self.total_sim_h) - max(start, self.warmup_h))
+
+    def _enqueue(self, group: str, lot: Lot):
+        queue = self.queues[group]
+        queue.append(lot)
+        if self.env.now >= self.warmup_h:
+            self.max_queue_lengths[group] = max(self.max_queue_lengths[group], len(queue))
+        self._trigger_wake(group)
 
     def _calc_remaining_workload(self, product_id: str, from_step: int) -> float:
-        route = self.config.products[product_id].route
-        total_w = 0.0
-        for s in range(from_step, len(route)):
-            tg_id = route[s]
-            spec = self.config.tool_groups[tg_id]
-            batch_factor = spec.batch_max if spec.tool_type == "batch" else 1.0
-            total_w += spec.t_proc_h / batch_factor
-        return total_w
+        return self.remaining_work[product_id][from_step]
 
     def _arrival_process(self):
         """Poisson lot arrivals (SPEC §2.6)."""
@@ -89,11 +113,11 @@ class FabSimulator:
 
         while True:
             # Inter-arrival time
-            dt = self.rng.exponential(1.0 / rate)
+            dt = self.arrival_rng.exponential(1.0 / rate)
             yield self.env.timeout(dt)
 
             self.started_lots += 1
-            prod = self.rng.choice(products, p=mix_probs)
+            prod = products[self.lot_rng.choice(len(products), p=mix_probs)]
             now = self.env.now
 
             total_workload = self._calc_remaining_workload(prod.id, 0)
@@ -108,20 +132,22 @@ class FabSimulator:
                 current_step=0,
                 remaining_workload_h=total_workload,
                 queue_enter_time=now,
-                setup_family=self.rng.integers(0, 4),
+                setup_family=int(self.lot_rng.integers(self.setup_family_span)),
+                process_noise=self.lot_rng.standard_normal(self.max_visits).tolist(),
+                quality_draws=self.lot_rng.random((self.max_visits, 2)).tolist(),
             )
             self.active_lots[lot.lot_id] = lot
 
-            self.events.emit(
-                "lot_spawned",
-                now * 3600,
-                {"lot_id": lot.lot_id, "product": prod.id, "due_date": due_date},
-            )
+            if self.events.enabled:
+                self.events.emit(
+                    "lot_spawned",
+                    now * 3600,
+                    {"lot_id": lot.lot_id, "product": prod.id, "due_date": due_date},
+                )
 
             # Route to first step
             first_tg = prod.route[0]
-            self.queues[first_tg].append(lot)
-            self._trigger_wake(first_tg)
+            self._enqueue(first_tg, lot)
 
     def _trigger_wake(self, tg_id: str):
         if not self.tg_wake_events[tg_id].triggered:
@@ -135,7 +161,7 @@ class FabSimulator:
 
         while True:
             if machine.is_down:
-                yield self.env.timeout(0.5)
+                yield machine.repaired
                 continue
 
             q = self.queues[tg_id]
@@ -147,6 +173,11 @@ class FabSimulator:
 
             # Dispatch selection
             selected_lots = self.dispatch_fn(q, self.env.now, spec)
+            if selected_lots and self.dispatch_decision and spec.tool_type == "serial":
+                selected_lots = yield from self.dispatch_decision(machine, q)
+                # A failure at this same simulation time can invalidate the dispatch.
+                if machine.is_down:
+                    continue
             if not selected_lots:
                 # E.g. waiting for batch timeout
                 machine.state = "SBY_standby"
@@ -161,91 +192,116 @@ class FabSimulator:
             # Setup check
             setup_duration = 0.0
             primary_lot = selected_lots[0]
-            if spec.setup_families > 1 and primary_lot.setup_family != machine.current_setup_family:
+            setup_family = primary_lot.family_for(spec)
+            if setup_family != machine.current_setup_family:
                 setup_duration = spec.setup_time_h
-                machine.current_setup_family = primary_lot.setup_family
+                machine.current_setup_family = setup_family
 
             # Sample processing time
-            proc_duration = self._sample_proc_time(spec)
+            mu, sigma = self.processing_distribution[tg_id]
+            proc_duration = max(0.01, math.exp(mu + sigma * primary_lot.process_noise[primary_lot.visit_index]))
             total_duration = setup_duration + proc_duration
 
             # Transition to Productive
             machine.state = "PR_productive"
             start_t = self.env.now
-            self.events.emit(
-                "tool_state_change",
-                start_t * 3600,
-                {
-                    "machine_id": machine.machine_id,
-                    "tool_group_id": tg_id,
-                    "semi_e10_state": "PR_productive",
-                },
-            )
-
-            for l in selected_lots:
+            if self.events.enabled:
                 self.events.emit(
-                    "lot_step_start",
+                    "tool_state_change",
                     start_t * 3600,
                     {
-                        "lot_id": l.lot_id,
-                        "tool_group_id": tg_id,
                         "machine_id": machine.machine_id,
-                        "step_index": l.current_step,
+                        "tool_group_id": tg_id,
+                        "semi_e10_state": "PR_productive",
                     },
                 )
 
+            for l in selected_lots:
+                if self.events.enabled:
+                    self.events.emit(
+                        "lot_step_start",
+                        start_t * 3600,
+                        {
+                            "lot_id": l.lot_id,
+                            "tool_group_id": tg_id,
+                            "machine_id": machine.machine_id,
+                            "step_index": l.current_step,
+                        },
+                    )
+
             # Execute run
-            yield self.env.timeout(total_duration)
+            remaining = total_duration
+            while remaining > 0:
+                work_start = self.env.now
+                machine.total_busy_time += self._evaluation_overlap(work_start, work_start + remaining)
+                completed = self.env.timeout(remaining)
+                result = yield completed | machine.breakdown
+                if completed in result:
+                    break
+                machine.total_busy_time -= self._evaluation_overlap(self.env.now, work_start + remaining)
+                remaining -= self.env.now - work_start
+                yield machine.repaired
 
             finish_t = self.env.now
-            machine.total_busy_time += total_duration
+            self.last_step_completion = finish_t
             machine.state = "SBY_standby"
-            self.events.emit(
-                "tool_state_change",
-                finish_t * 3600,
-                {
-                    "machine_id": machine.machine_id,
-                    "tool_group_id": tg_id,
-                    "semi_e10_state": "SBY_standby",
-                },
-            )
+            if self.events.enabled:
+                self.events.emit(
+                    "tool_state_change",
+                    finish_t * 3600,
+                    {
+                        "machine_id": machine.machine_id,
+                        "tool_group_id": tg_id,
+                        "semi_e10_state": "SBY_standby",
+                    },
+                )
 
             # Complete step for all lots in batch
             for l in selected_lots:
-                l.remaining_workload_h = self._calc_remaining_workload(l.product_id, l.current_step + 1)
-                self.events.emit(
-                    "lot_step_complete",
-                    finish_t * 3600,
-                    {
-                        "lot_id": l.lot_id,
-                        "tool_group_id": tg_id,
-                        "machine_id": machine.machine_id,
-                        "step_index": l.current_step,
-                    },
-                )
+                base_workload = self._calc_remaining_workload(l.product_id, l.current_step + 1)
+                l.remaining_workload_h = base_workload
+                if self.events.enabled:
+                    self.events.emit(
+                        "lot_step_complete",
+                        finish_t * 3600,
+                        {
+                            "lot_id": l.lot_id,
+                            "tool_group_id": tg_id,
+                            "machine_id": machine.machine_id,
+                            "step_index": l.current_step,
+                        },
+                    )
 
+                scrap_draw, rework_draw = l.quality_draws[l.visit_index]
+                l.visit_index += 1
                 # Check Scrap (SPEC §2.8)
-                if self.rng.random() < self.config.scrap_prob_per_step:
+                if scrap_draw < self.config.scrap_prob_per_step:
                     l.scrapped = True
                     self.scrapped_lots += 1
                     if l.lot_id in self.active_lots:
                         del self.active_lots[l.lot_id]
                     continue
 
-                # Check Rework (SPEC §2.8)
-                rework_triggered = False
-                for rw in self.config.rework_rules:
-                    if tg_id == rw.trigger_op and l.current_step == rw.trigger_step_index:
-                        if self.rng.random() < rw.probability and l.rework_count < 2:
-                            rework_triggered = True
+                if l.pending_rework:
+                    l.pending_rework.pop(0)
+                elif l.rework_count < 2:
+                    for rule in self.config.rework_rules:
+                        if (
+                            tg_id == rule.trigger_op
+                            and l.current_step + 1 == rule.trigger_step_index
+                            and rework_draw < rule.probability
+                        ):
                             l.rework_count += 1
-                            # Move lot to first rework op
-                            first_rw_op = rw.loop_ops[0]
-                            l.queue_enter_time = finish_t
-                            self.queues[first_rw_op].append(l)
-                            self._trigger_wake(first_rw_op)
+                            l.pending_rework = list(rule.loop_ops)
                             break
-                if rework_triggered:
+
+                if l.pending_rework:
+                    next_group = l.pending_rework[0]
+                    l.remaining_workload_h += sum(
+                        self.config.tool_groups[group].t_proc_h for group in l.pending_rework
+                    )
+                    l.queue_enter_time = finish_t
+                    self._enqueue(next_group, l)
                     continue
 
                 # Normal step advance
@@ -263,8 +319,7 @@ class FabSimulator:
                 else:
                     next_tg = route[l.current_step]
                     l.queue_enter_time = finish_t
-                    self.queues[next_tg].append(l)
-                    self._trigger_wake(next_tg)
+                    self._enqueue(next_tg, l)
 
     def _downtime_process(self, machine: Machine):
         """Exponential MTBF / MTTR equipment failures (SPEC §2.7)."""
@@ -273,37 +328,45 @@ class FabSimulator:
             return
 
         while True:
-            up_time = self.rng.exponential(spec.mtbf_h)
+            up_time = machine.failure_rng.exponential(spec.mtbf_h)
             yield self.env.timeout(up_time)
 
-            down_time = self.rng.exponential(spec.mttr_h)
+            down_time = machine.failure_rng.exponential(spec.mttr_h)
+            while machine.state == "SDT_scheduled_down":
+                yield self.env.timeout(0.1)
+            was_running = machine.state == "PR_productive"
             machine.is_down = True
-            old_state = machine.state
+            machine.repaired = self.env.event()
+            machine.breakdown.succeed()
             machine.state = "UDT_unscheduled_down"
-            machine.total_down_time += down_time
+            machine.total_down_time += self._evaluation_overlap(self.env.now, self.env.now + down_time)
 
-            self.events.emit(
-                "tool_state_change",
-                self.env.now * 3600,
-                {
-                    "machine_id": machine.machine_id,
-                    "tool_group_id": machine.group_id,
-                    "semi_e10_state": machine.state,
-                },
-            )
+            if self.events.enabled:
+                self.events.emit(
+                    "tool_state_change",
+                    self.env.now * 3600,
+                    {
+                        "machine_id": machine.machine_id,
+                        "tool_group_id": machine.group_id,
+                        "semi_e10_state": machine.state,
+                    },
+                )
 
             yield self.env.timeout(down_time)
             machine.is_down = False
-            machine.state = "SBY_standby"
-            self.events.emit(
-                "tool_state_change",
-                self.env.now * 3600,
-                {
-                    "machine_id": machine.machine_id,
-                    "tool_group_id": machine.group_id,
-                    "semi_e10_state": machine.state,
-                },
-            )
+            machine.breakdown = self.env.event()
+            machine.state = "PR_productive" if was_running else "SBY_standby"
+            machine.repaired.succeed()
+            if self.events.enabled:
+                self.events.emit(
+                    "tool_state_change",
+                    self.env.now * 3600,
+                    {
+                        "machine_id": machine.machine_id,
+                        "tool_group_id": machine.group_id,
+                        "semi_e10_state": machine.state,
+                    },
+                )
             self._trigger_wake(machine.group_id)
 
     def _pm_process(self, machine: Machine, machine_index: int, total_machines: int):
@@ -329,33 +392,37 @@ class FabSimulator:
                 yield self.env.timeout(0.1)
 
             machine.is_down = True
+            machine.repaired = self.env.event()
             machine.state = "SDT_scheduled_down"
-            machine.total_down_time += duration
+            machine.total_down_time += self._evaluation_overlap(self.env.now, self.env.now + duration)
 
-            self.events.emit(
-                "tool_state_change",
-                self.env.now * 3600,
-                {
-                    "machine_id": machine.machine_id,
-                    "tool_group_id": machine.group_id,
-                    "semi_e10_state": machine.state,
-                },
-            )
+            if self.events.enabled:
+                self.events.emit(
+                    "tool_state_change",
+                    self.env.now * 3600,
+                    {
+                        "machine_id": machine.machine_id,
+                        "tool_group_id": machine.group_id,
+                        "semi_e10_state": machine.state,
+                    },
+                )
 
             yield self.env.timeout(duration)
             machine.is_down = False
             machine.state = "SBY_standby"
+            machine.repaired.succeed()
             self._trigger_wake(machine.group_id)
 
-            self.events.emit(
-                "tool_state_change",
-                self.env.now * 3600,
-                {
-                    "machine_id": machine.machine_id,
-                    "tool_group_id": machine.group_id,
-                    "semi_e10_state": machine.state,
-                },
-            )
+            if self.events.enabled:
+                self.events.emit(
+                    "tool_state_change",
+                    self.env.now * 3600,
+                    {
+                        "machine_id": machine.machine_id,
+                        "tool_group_id": machine.group_id,
+                        "semi_e10_state": machine.state,
+                    },
+                )
 
     def _wip_sampler_process(self):
         """Sample fab WIP every hour."""
@@ -365,27 +432,34 @@ class FabSimulator:
             wip = len(self.active_lots)
             if now >= self.warmup_h:
                 self.wip_samples.append((now, wip))
-            self.events.emit("wip_sample", now * 3600, {"wip_count": wip})
+                if wip:
+                    stall = now - max(self.last_step_completion, self.warmup_h)
+                    self.longest_wip_stall_h = max(self.longest_wip_stall_h, stall)
+                for group, queue in self.queues.items():
+                    self.max_queue_lengths[group] = max(self.max_queue_lengths[group], len(queue))
+            if self.events.enabled:
+                self.events.emit("wip_sample", now * 3600, {"wip_count": wip})
 
-    def run(self) -> ReplicationMetrics:
-        """Run simulation end-to-end and compute performance metrics."""
-        import time
-
-        t_start = time.time()
-
-        # Start background processes
+    def start(self):
+        """Schedule background processes before advancing the simulation clock."""
         self.env.process(self._arrival_process())
         self.env.process(self._wip_sampler_process())
 
         for tg_id, m_list in self.machines.items():
             tot_m = len(m_list)
             for idx, m in enumerate(m_list):
+                m.breakdown = self.env.event()
                 self.env.process(self._machine_loop(m))
                 self.env.process(self._downtime_process(m))
                 if self.enable_pm and m.spec.pm_interval_h:
                     self.env.process(self._pm_process(m, idx, tot_m))
 
-        # Execute SimPy environment
+    def run(self) -> ReplicationMetrics:
+        """Run simulation end-to-end and compute performance metrics."""
+        import time
+
+        t_start = time.time()
+        self.start()
         self.env.run(until=self.total_sim_h)
         t_elapsed = time.time() - t_start
 
@@ -412,8 +486,7 @@ class FabSimulator:
         utilizations = {}
         for tg_id, m_list in self.machines.items():
             tot_busy = sum(m.total_busy_time for m in m_list)
-            # Total potential operating hours over simulation
-            tot_avail = len(m_list) * self.total_sim_h
+            tot_avail = len(m_list) * self.run_length_h - sum(m.total_down_time for m in m_list)
             utilizations[tg_id] = tot_busy / tot_avail if tot_avail > 0 else 0.0
 
         bottleneck_u = utilizations.get("TG01_LITHO", 0.0)
@@ -428,6 +501,8 @@ class FabSimulator:
             throughput_lots_per_day=tput_lots,
             throughput_wafers_per_day=tput_wafers,
             mean_wip=mean_wip,
+            max_queue_lengths=self.max_queue_lengths.copy(),
+            longest_wip_stall_h=self.longest_wip_stall_h,
             bottleneck_utilization=bottleneck_u,
             tool_utilizations=utilizations,
             runtime_sec=t_elapsed,

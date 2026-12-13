@@ -360,6 +360,7 @@
       "mtbf_h": 90.0,
       "mttr_h": 10.0,
       "t_proc_h": 0.5,
+      "t_proc_includes_mean_setup": true,
       "cv": 0.15,
       "setup": {
         "families": 4,
@@ -390,6 +391,7 @@
       "mtbf_h": 91.0,
       "mttr_h": 9.0,
       "t_proc_h": 0.62,
+      "t_proc_includes_mean_setup": true,
       "cv": 0.15,
       "setup": {
         "families": 2,
@@ -420,6 +422,7 @@
       "mtbf_h": 91.0,
       "mttr_h": 9.0,
       "t_proc_h": 0.72,
+      "t_proc_includes_mean_setup": true,
       "cv": 0.15,
       "setup": {
         "families": 3,
@@ -439,6 +442,7 @@
       "mtbf_h": 115.0,
       "mttr_h": 10.0,
       "t_proc_h": 0.55,
+      "t_proc_includes_mean_setup": true,
       "cv": 0.15,
       "setup": {
         "families": 3,
@@ -478,6 +482,7 @@
       "mtbf_h": 90.0,
       "mttr_h": 10.0,
       "t_proc_h": 0.6,
+      "t_proc_includes_mean_setup": true,
       "cv": 0.15,
       "setup": {
         "families": 3,
@@ -493,6 +498,7 @@
       "mtbf_h": 90.0,
       "mttr_h": 10.0,
       "t_proc_h": 0.75,
+      "t_proc_includes_mean_setup": true,
       "cv": 0.15,
       "setup": {
         "families": 3,
@@ -508,6 +514,7 @@
       "mtbf_h": 133.0,
       "mttr_h": 10.0,
       "t_proc_h": 0.45,
+      "t_proc_includes_mean_setup": true,
       "cv": 0.15,
       "setup": {
         "families": 2,
@@ -523,6 +530,7 @@
       "mtbf_h": 133.0,
       "mttr_h": 10.0,
       "t_proc_h": 0.5,
+      "t_proc_includes_mean_setup": true,
       "cv": 0.15,
       "setup": {
         "families": 2,

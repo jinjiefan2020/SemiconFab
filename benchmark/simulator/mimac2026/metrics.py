@@ -19,6 +19,8 @@ class ReplicationMetrics:
     bottleneck_utilization: float = 0.0
     tool_utilizations: Dict[str, float] = field(default_factory=dict)
     runtime_sec: float = 0.0
+    max_queue_lengths: Dict[str, int] = field(default_factory=dict)
+    longest_wip_stall_h: float = 0.0
 
 
 @dataclass

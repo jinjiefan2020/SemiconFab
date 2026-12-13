@@ -88,6 +88,50 @@
       .cat-pill.active .cat-dot {
         box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.6);
       }
+
+      #osat-directory-toggle { display: none; }
+      @media (max-width: 900px) {
+        header { width: 100%; gap: 5px; overflow: hidden; }
+        #header-subtitle, header a svg, #btn-toggle-roof { display: none; }
+        header a { white-space: nowrap; }
+        header a .leading-none > span + span { display: none; }
+        header > div { gap: 4px !important; }
+        #equipment-sidebar {
+          display: none;
+          position: absolute;
+          z-index: 35;
+          inset: auto 0 0;
+          width: 100%;
+          height: min(54%, 430px);
+          border-top: 1px solid var(--line);
+        }
+        #equipment-sidebar.is-open { display: flex; padding-bottom: 46px; }
+        #inspector-panel { max-width: 100%; }
+        #osat-directory-toggle {
+          position: absolute;
+          bottom: 8px;
+          left: 10px;
+          z-index: 38;
+          display: inline-flex;
+          align-items: center;
+          min-height: 40px;
+          border: 1px solid var(--line);
+          border-radius: 8px;
+          background: var(--surface);
+          color: var(--accent-ink);
+          padding: 6px 12px;
+          font-size: .82rem;
+          font-weight: 800;
+        }
+        #three-canvas ~ .bottom-3 { bottom: 55px; }
+      }
+      @media (max-width: 600px) {
+        header { display: grid !important; height: auto !important; grid-template-columns: 1fr auto; padding-block: 5px; }
+        header > div:nth-child(2) { grid-row: 2; grid-column: 1 / -1; justify-self: start; }
+      }
+      #osat-directory-toggle .zh-only { display: none; }
+      html[data-lang="zh"] #osat-directory-toggle .en-only { display: none; }
+      html[data-lang="zh"] #osat-directory-toggle .zh-only { display: inline; }
     </style>
   </head>
   <body class="flex flex-col h-screen select-none">
@@ -108,7 +152,7 @@
           <div class="flex flex-col">
             <div class="flex items-center gap-1.5 leading-none">
               <span class="text-sm font-bold tracking-tight text-[var(--ink)]">SemiconFab<span class="text-[var(--accent)]">.org</span></span>
-              <span class="px-1.5 py-0.5 text-[9px] font-mono font-semibold rounded bg-[var(--surface-2)] text-[var(--ink-2)]">v1.8.0</span>
+              <span class="px-1.5 py-0.5 text-[9px] font-mono font-semibold rounded bg-[var(--surface-2)] text-[var(--ink-2)]">v1.7</span>
             </div>
             <span class="text-[10px] text-[var(--ink-3)] font-medium leading-tight mt-0.5" id="header-subtitle">OSAT Packaging & Test Facility · From Wafer to Shipment</span>
           </div>
@@ -280,6 +324,9 @@
 
     <!-- MAIN INTERACTIVE WORKSPACE -->
     <div class="relative flex-1 w-full overflow-hidden flex">
+      <button id="osat-directory-toggle" class="twin-directory-toggle" type="button" aria-controls="equipment-sidebar" aria-expanded="false">
+        <span class="en-only">Equipment</span><span class="zh-only">设备列表</span>
+      </button>
       <!-- LEFT EQUIPMENT DIRECTORY DRAWER -->
       <aside
         id="equipment-sidebar"
@@ -664,6 +711,8 @@
 
         camera = new THREE.PerspectiveCamera(45, width / height, 0.5, 400);
         camera.position.set(0, 48, 62);
+        camera.zoom = Math.min(1, camera.aspect);
+        camera.updateProjectionMatrix();
 
         renderer = new THREE.WebGLRenderer({
           canvas: container,
@@ -1986,6 +2035,7 @@
 
       function updateLanguageUI() {
         const isZh = currentLang.startsWith("zh");
+        document.documentElement.dataset.lang = isZh ? "zh" : "en";
         document.title = isZh ? "OSAT 后道封测数字孪生工厂 | SemiconFab" : "OSAT Packaging & Testing 3D Digital Twin | SemiconFab";
         const btnToggleLang = document.getElementById("btn-toggle-lang");
         if (btnToggleLang) btnToggleLang.textContent = "EN / 中文";
@@ -2125,6 +2175,7 @@
         const width = container.clientWidth;
         const height = container.clientHeight;
         camera.aspect = width / height;
+        camera.zoom = Math.min(1, camera.aspect);
         camera.updateProjectionMatrix();
         renderer.setSize(width, height);
       }
@@ -2190,6 +2241,18 @@
       } else {
         initApp();
       }
+    </script>
+    <script>
+      const directoryToggle = document.getElementById("osat-directory-toggle");
+      const directory = document.getElementById("equipment-sidebar");
+      directoryToggle.addEventListener("click", () => {
+        const opened = directory.classList.toggle("is-open");
+        directoryToggle.setAttribute("aria-expanded", String(opened));
+      });
+      document.getElementById("equipment-list-container").addEventListener("click", () => {
+        directory.classList.remove("is-open");
+        directoryToggle.setAttribute("aria-expanded", "false");
+      });
     </script>
   </body>
 </html>

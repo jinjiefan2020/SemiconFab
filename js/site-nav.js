@@ -16,8 +16,8 @@
       navCost: "Cost",
       navLearn: "Learn",
       navResearch: "Research",
-      langBtn: "EN / 中文",
-      themeLight: "Light",
+      langBtn: "En/中文",
+      themeLight: "Day",
       themeDark: "Dark",
       themeTitle: "Switch Light / Dark Theme",
       navGuide: "Guide",
@@ -90,7 +90,7 @@
       navCost: "成本",
       navLearn: "学习",
       navResearch: "研究",
-      langBtn: "EN / 中文",
+      langBtn: "En/中文",
       themeLight: "亮色",
       themeDark: "暗色",
       themeTitle: "切换明暗主题 (亮色 / 暗色)",
@@ -295,7 +295,7 @@
             </div>
             <div class="sc-brand-title">
               <span>SemiconFab<span class="sc-brand-tld">.org</span></span>
-              <span class="sc-brand-tag">v1.9</span>
+              <span class="sc-brand-tag">v1.7</span>
             </div>
           </a>
 
@@ -446,7 +446,7 @@
           <!-- Right Action Controls -->
           <div class="sc-header-actions">
             <!-- Guide Button -->
-            <a href="/guide" class="sc-btn-guide ${cur === "guide" ? "active" : ""}" title="${t.navGuideTitle || "User Guide"}">
+            <a href="/guide.html" class="sc-btn-guide ${cur === "guide" ? "active" : ""}" title="${t.navGuideTitle || "User Guide"}">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
                 <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
@@ -462,7 +462,7 @@
 
             <!-- Language Switcher Button -->
             <button type="button" id="sc-btn-lang-toggle" class="sc-btn-lang" title="${lang === "zh" ? "Switch to English" : "切换为中文"}">
-              <span>EN / 中文</span>
+              <span>En/中文</span>
             </button>
 
             <!-- Mobile Hamburger Button -->
@@ -582,9 +582,9 @@
         <!-- 6. Guide -->
         <div class="sc-drawer-section">
           <div class="sc-drawer-heading">${lang === "zh" ? "使用指南" : "Documentation"}</div>
-          <a href="/guide" class="sc-drawer-link ${cur === "guide" ? "active" : ""}">
+          <a href="/guide.html" class="sc-drawer-link ${cur === "guide" ? "active" : ""}">
             <span style="font-weight: 700; color: var(--sc-accent-cyan);">${lang === "zh" ? "使用指南 (Guide)" : "User Guide"}</span>
-            <span class="sc-drawer-badge">v1.9</span>
+            <span class="sc-drawer-badge">v1.7</span>
           </a>
         </div>
 
@@ -595,7 +595,7 @@
             <span class="sc-theme-label">${theme === "dark" ? t.themeDark : t.themeLight}</span>
           </button>
           <button type="button" id="sc-drawer-btn-lang-toggle" class="sc-btn-lang" style="flex: 1;" title="${lang === "zh" ? "Switch to English" : "切换为中文"}">
-            <span>EN / 中文</span>
+            <span>En/中文</span>
           </button>
         </div>
       </aside>
@@ -615,7 +615,7 @@
           <div class="sc-footer-col">
             <h5>${t.footerQuickLinks}</h5>
             <ul>
-              <li><a href="/guide" style="font-weight: 700; color: var(--sc-accent-cyan);">${lang === "zh" ? "使用指南 (Guide)" : "User Guide"}</a></li>
+              <li><a href="/guide.html" style="font-weight: 700; color: var(--sc-accent-cyan);">${lang === "zh" ? "使用指南 (Guide)" : "User Guide"}</a></li>
               <li><a href="/twin">${t.twinFab}</a></li>
               <li><a href="/twin-mega" style="font-weight: 700; color: var(--sc-accent-cyan);">${t.twinMega} (3,000)</a></li>
               <li><a href="/twin-osat">${t.twinOsat}</a></li>
