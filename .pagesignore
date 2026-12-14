@@ -1,4 +1,5 @@
-# Static-site policy. Verify the actual Pages preview before merging.
+# Offline exclusion inventory. Pages Git integration does not enforce this file.
+# Build only the reviewed list in scripts/pages-public.txt for an isolated preview.
 # This does not hide files from the public Git repository or Git history.
 .git/
 .github/
@@ -40,6 +41,7 @@ SUBMISSION.md
 CONTRIBUTING.md
 CHANGELOG.md
 benchmark/README.md
+benchmark/routes-v1.1.json
 diagrams/README.md
 downloads/README.md
 js/README.md

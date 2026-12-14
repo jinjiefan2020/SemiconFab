@@ -47,21 +47,21 @@ For major releases or infrastructure migrations, a blue-green deployment strateg
 
 ---
 
-## 3. Manual CLI Deployment (Alternative)
+## 3. Isolated preview only
 
-For emergency deployments or direct testing, deployments can also be executed via Wrangler CLI:
+The live Git preview served files matching `.pagesignore`. That file is an **offline inventory**, not an access control. The root-output settings above describe the inherited production configuration, not a safe upload procedure. Do **not** upload this checkout or use its unfiltered Git preview as release evidence. Do not merge until an approved production workflow also passes the exclusion checks.
 
-```bash
-# 1. Install dependencies
-npm install
+Build from a clean, reviewed checkout with Git and Python 3.12. The two destination paths must not exist. No credentials, network or Cloudflare configuration are needed to build.
 
-# 2. Verify formatting and linting
-npm run format:check
-npm run lint
-
-# 3. Deploy directory to Cloudflare Pages
-npx wrangler pages deploy . --project-name=semiconfab
+```sh
+python3 -B scripts/check_site.py
+python3 -B scripts/build_pages.py --output ../semiconfab-preview --zip ../semiconfab-preview.zip
 ```
+
+- `scripts/pages-public.txt` is a sorted, literal list of approved paths, including the Pages controls `_headers` and `_redirects`. Review additions individually. Never regenerate this list from a directory scan. Classify everything else in `.pagesignore`. Git history and the public repository remain visible independently of these choices.
+- The builder takes only tracked, matching Git blobs. Missing files, unsafe paths, symlinks, policy disagreement or existing destinations stop the build. The archive has fixed metadata and no top-level directory. The CI check builds temporary files only, without uploading or publishing them.
+- Use only the generated folder or ZIP for a separately authorized static preview. Do not place the ZIP, QA evidence, scripts or config in the upload. No Workers, Functions, production domain changes or dashboard edits are required for the build itself.
+- Before accepting a preview, compare decoded responses to the approved bytes. Check the home page, benchmark and Twin, schema, routes, local wheel, vendor, all six public data files and redirects; verify revalidation headers. Every excluded route and a missing control must return **HTTP 404**, not a successful HTML fallback. The root 404 page must also work at nested URLs. Local checks do not establish deployed behavior.
 
 ---
 

@@ -1,0 +1,124 @@
+"""The static builder may export only reviewed, tracked, regular Git files."""
+from hashlib import sha256
+from pathlib import Path
+import subprocess
+import sys
+from zipfile import ZipFile
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_pages as pages  # noqa: E402
+
+POLICY = (ROOT / pages.ALLOWLIST).read_text(encoding="ascii")
+
+
+def test_public_output_and_zip_are_exact_and_reproducible(tmp_path):
+    files = pages.collect()
+    assert list(files) == POLICY.splitlines()
+    assert {p for p in files if p.startswith("data/")} == pages.PUBLIC_DATA
+    assert not any(p.startswith(("tests/", "tools/", "scripts/", "output/")) for p in files)
+    assert "benchmark/routes-v1.1.json" not in files
+    assert b'href="/css/semicon-theme.css"' in files["404.html"]
+    assert b'src="/js/site-nav.js"' in files["404.html"]
+    assert not any(line.startswith(b"/*") for line in files["_redirects"].splitlines())
+    digests = set()
+    for name in ("first", "second"):
+        out, archive = tmp_path / name, tmp_path / (name + ".zip")
+        pages.build(files, out, archive)
+        actual = {p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()}
+        assert actual == set(files)
+        with ZipFile(archive) as z:
+            assert z.namelist() == list(files)
+            for path in files:
+                assert z.read(path) == (out / path).read_bytes() == (ROOT / path).read_bytes()
+        digests.add(sha256(archive.read_bytes()).digest())
+    assert len(digests) == 1
+
+
+@pytest.mark.parametrize("bad", [
+    "../x", "/x", "js/../x", "js//x", "js\\x", "js/%2e%2e/a", "js/*.js",
+    ".env", "js/.draft", "index.html", "INDEX.html", "_worker.js", "scripts/x.py",
+    "data/unreviewed.json", "package.json", "docs/page.html", "CONTRIBUTING.md",
+])
+def test_reject_unsafe_paths_and_collisions(bad):
+    with pytest.raises(ValueError):
+        pages.reviewed_paths("\n".join(sorted(POLICY.splitlines() + [bad])))
+
+
+@pytest.mark.parametrize("required", ["404.html", "_headers", "_redirects", "schema.json"])
+def test_public_controls_mandatory(required):
+    with pytest.raises(ValueError):
+        pages.reviewed_paths("\n".join(x for x in POLICY.splitlines() if x != required))
+
+
+def stage(root, *args):
+    subprocess.run(["git", *args], cwd=root, check=True)
+
+
+@pytest.fixture
+def fixture_root(tmp_path):
+    root = tmp_path / "fixture"
+    root.mkdir()
+    stage(root, "init", "-q")
+    for path in POLICY.splitlines() + [".pagesignore", pages.ALLOWLIST]:
+        dest = root / path
+        dest.parent.mkdir(exist_ok=True, parents=True)
+        dest.write_bytes((ROOT / path).read_bytes() if path in {".pagesignore", pages.ALLOWLIST} else b"fixture")
+    stage(root, "add", "-f", ".")
+    return root
+
+
+def test_unknown_assets_are_not_silently_published(fixture_root):
+    root = fixture_root
+    extra = "unexpected.html"
+    (root / extra).write_text("fixture")
+    assert extra not in pages.collect(root)
+    stage(root, "add", extra)
+    with pytest.raises(ValueError, match="unclassified"):
+        pages.collect(root)
+
+
+def test_modified_or_missing_inputs_fail_closed(fixture_root):
+    home = fixture_root / "404.html"
+    home.write_text("changed")
+    with pytest.raises(ValueError, match="Unstaged"):
+        pages.collect(fixture_root)
+    home.unlink()
+    with pytest.raises(FileNotFoundError):
+        pages.collect(fixture_root)
+
+
+def test_disallow_source_links_even_if_indexed(fixture_root, tmp_path):
+    path = fixture_root / "404.html"
+    path.unlink()
+    target = tmp_path / "external"
+    target.write_bytes(b"fixture")
+    path.symlink_to(target)
+    with pytest.raises(ValueError, match="Unsafe source"):
+        pages.collect(fixture_root)
+    stage(fixture_root, "add", "404.html")
+    with pytest.raises(ValueError, match="symlink"):
+        pages.collect(fixture_root)
+
+
+def test_disallow_directory_links(fixture_root, tmp_path):
+    path = fixture_root / "assets"
+    path.rename(tmp_path / "other")
+    path.symlink_to(tmp_path / "other", target_is_directory=True)
+    with pytest.raises(ValueError, match="Unsafe source"):
+        pages.collect(fixture_root)
+
+
+def test_output_is_fresh_and_never_overlaid(tmp_path):
+    old = tmp_path / "existing"
+    old.mkdir()
+    (old / "extra").write_bytes(b"keep")
+    link = tmp_path / "link"
+    link.symlink_to(old, target_is_directory=True)
+    for out, archive in [(old, None), (link / "new", None), (tmp_path / "new", old / "extra")]:
+        with pytest.raises(ValueError):
+            pages.build(dict.fromkeys(POLICY.splitlines(), b"ok"), out, archive)
+    assert (old / "extra").read_bytes() == b"keep"
+    assert not (tmp_path / "new").exists()

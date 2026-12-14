@@ -44,5 +44,9 @@ jobs:
           node tests/test_g2_prices.mjs
       - name: Verify site links and intended Pages exposure
         run: python scripts/check_site.py
+      - name: Verify the filtered static preview without deploying
+        run: |
+          python -m pytest -q tests/test_pages_build.py
+          python scripts/build_pages.py --output "$RUNNER_TEMP/site-preview" --zip "$RUNNER_TEMP/site-preview.zip"
       - name: Confirm no tracked files changed
         run: git diff --exit-code --quiet HEAD --
