@@ -2,7 +2,7 @@
  * SemiconFab.org - Unified Site Navigation & Responsive Mobile Controller
  * Offline Compatible · Zero External Network Dependencies · Pure Vanilla JS
  * Architecture: Global Dual-Theme (Light/Dark) Engine + Multilingual Controller
- * Version: 1.9.0
+ * Version: 2.0.0
  */
 
 (function () {
@@ -77,7 +77,7 @@
       footerTagline:
         "Open-access digital twin and equipment engineering repository for 300mm semiconductor fabs.",
       footerLicense:
-        "Source-available under PolyForm Noncommercial 1.0.0. Free for education, academic research, and personal use.",
+        "Website: PolyForm Noncommercial 1.0.0. View software licenses and data terms.",
       footerQuickLinks: "Navigation",
       footerModels: "3D Models",
       footerLegal: "Project Info",
@@ -151,7 +151,7 @@
       footerTagline:
         "面向 300mm 晶圆制造的开放数字孪生、设备工程学与总造价建模平台。",
       footerLicense:
-        "源码遵循 PolyForm Noncommercial 1.0.0 协议公开发布，教育、科研与个人使用完全免费。",
+        "平台源码公开，遵循 PolyForm Noncommercial 1.0.0。查看软件许可与数据使用条款。",
       footerQuickLinks: "核心导航",
       footerModels: "3D数字化模型",
       footerLegal: "项目信息",
@@ -295,7 +295,7 @@
             </div>
             <div class="sc-brand-title">
               <span>SemiconFab<span class="sc-brand-tld">.org</span></span>
-              <span class="sc-brand-tag">v1.7</span>
+              <span class="sc-brand-tag">v2.0</span>
             </div>
           </a>
 
@@ -584,7 +584,7 @@
           <div class="sc-drawer-heading">${lang === "zh" ? "使用指南" : "Documentation"}</div>
           <a href="/guide.html" class="sc-drawer-link ${cur === "guide" ? "active" : ""}">
             <span style="font-weight: 700; color: var(--sc-accent-cyan);">${lang === "zh" ? "使用指南 (Guide)" : "User Guide"}</span>
-            <span class="sc-drawer-badge">v1.7</span>
+            <span class="sc-drawer-badge">v2.0</span>
           </a>
         </div>
 
@@ -610,7 +610,7 @@
           <div class="sc-footer-col">
             <h5>SemiconFab.org</h5>
             <p style="margin: 0 0 12px 0; max-width: 320px; line-height: 1.6;">${t.footerTagline}</p>
-            <p style="margin: 0; font-size: 0.75rem; color: var(--sc-text-dim); line-height: 1.5;">${t.footerLicense}</p>
+            <p style="margin: 0; font-size: 0.75rem; color: var(--sc-text-dim); line-height: 1.5;"><a href="/licensing">${t.footerLicense}</a></p>
           </div>
           <div class="sc-footer-col">
             <h5>${t.footerQuickLinks}</h5>
@@ -643,12 +643,14 @@
               <li><a href="/vision">${t.vision}</a></li>
               <li><a href="/data-standard">${t.dataStandard}</a></li>
               <li><a href="/verification">${t.verification}</a></li>
+              <li><a href="https://github.com/jinjiefan2020/mimac2026">MIMAC-2026 · GitHub</a></li>
+              <li><a href="https://github.com/jinjiefan2020/semiconfab-equipment-schema">${lang === "zh" ? "设备规范" : "Equipment Schema"} · GitHub</a></li>
             </ul>
           </div>
         </div>
         <div class="sc-footer-bottom">
           <div>© 2026 ${t.footerRights}</div>
-          <div>PolyForm Noncommercial 1.0.0 · Source-Available · v1.9.0</div>
+          <div><a href="/licensing">${lang === "zh" ? "许可与数据使用" : "Licensing and data use"}</a> · v2.0</div>
         </div>
       </footer>
     `;

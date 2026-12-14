@@ -18,3 +18,6 @@
 # Canonical redirects for equipment submission
 /submit-equipment       /add-equipment           301
 /submit-equipment.html  /add-equipment           301
+
+# Versioned source distribution; the retired site's archive had different bytes.
+/downloads/mimac2026-simulator.zip  https://github.com/jinjiefan2020/mimac2026/releases/download/v1.0.1/mimac2026-1.0.1-source.zip  302

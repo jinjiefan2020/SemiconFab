@@ -228,6 +228,16 @@
         border-color: var(--primary);
       }
     </style>
+  <style>
+      .release-links { display: flex; flex-wrap: wrap; gap: .65rem; }
+      .release-links a, .release-notes b { display: inline-block; padding: .35rem .65rem;
+        border: 1px solid var(--sc-border); border-radius: 5px; line-height: 1.6;
+        color: var(--sc-text-link); background: var(--sc-bg-panel); font-size: .89rem; }
+      .release-links a:hover, .release-links a:focus-visible { text-decoration: underline; }
+      .release-cite { overflow-wrap: anywhere; }
+      .release-notes b { font-family: monospace; font-weight: 600; margin-block: .2rem; }
+      .card { scroll-margin-top: calc(var(--sc-header-height) + 14px); }
+    </style>
   </head>
   <body class="sc-themed">
     <!-- Unified Header Mount -->
@@ -583,14 +593,9 @@
           ><span class="zh-only">4. 合规等级 (L1 / L2 / L3)</span>
         </h2>
         <p class="en-pair">
-          To lower the barrier to entry while maintaining rigorous standards for
-          advanced industrial engineering, records are certified across three
-          conformance levels matching SPEC.md §7:
+          The schema defines three levels of required fields. Passing validation checks structure, not the accuracy of the data or the existence of a product.
         </p>
-        <p class="zh">
-          为降低数据提交门槛，同时保障工业工程严谨性，规范设立了三个向后兼容的合规分级（严格对标
-          SPEC.md §7）：
-        </p>
+        <p class="zh">规范按必填字段划分三级。校验只判断记录结构，不证明数据真实或产品存在。</p>
 
         <ul>
           <li>
@@ -608,37 +613,11 @@
                   ><span class="zh-only">必选数据层</span></strong
                 >:
                 <span class="en-only"
-                  ><code>meta</code> + <code>identity</code> +
-                  <code>physical</code>.</span
-                ><span class="zh-only"
-                  ><code>meta</code> + <code>identity</code> +
-                  <code>physical</code>。</span
-                >
+                  >Top-level metadata fields, <code>identity</code> and <code>physical</code>.</span>
+                <span class="zh-only">顶层元数据字段、<code>identity</code> 与 <code>physical</code>。</span>
               </li>
-              <li class="en-only">
-                <strong>Intent &amp; Target Audience</strong>: Verifies that the
-                tool physically exists, has an established vendor model
-                designation, and can fit into cleanroom floorplan envelopes.
-                Intended for rapid tool indexing and equipment discovery.
-              </li>
-              <li class="en-only">
-                <strong>Real Catalog Benchmark</strong>: In the SemiconFab
-                equipment catalog, 7 equipment models (including the Canon
-                FPA-5550iZ2 i-line stepper, Ebara F-REX300 CMP polisher, Besi
-                Datacon 2200 evo, and ACM Research Ultra ECP 3D) satisfy full L1
-                criteria with verified footprint dimensions, while 114 draft
-                tools currently reside in the pre-L1
-                <code>needs_footprint</code> pipeline awaiting physical
-                dimensions.
-              </li>
-              <li class="zh">
-                适用场景与对象:
-                验证设备真实存在、具备公开型号标识，且物理尺寸可放入洁净室机台间距中。主要用于设备目录快速收录与基础产品发现。在现有目录中，包括佳能
-                FPA-5550iZ2 光刻机、荏原 F-REX300 CMP 抛光机、Besi Datacon 2200
-                evo 固晶机及盛美半导体 Ultra ECP 3D 镀铜设备在内的 7
-                款机型已完整达成 L1 标准，其余 114
-                款设备暂存于待补全占地管线（<code>needs_footprint</code>）中等待尺寸补充。
-              </li>
+              <li class="en-only">Use dimensions for preliminary planning. Check the provenance of each field before relying on it.</li>
+              <li class="zh">尺寸可用于初步规划。实际使用前，请核实每个字段的取值依据。</li>
             </ul>
           </li>
           <li style="margin-top: 14px">
@@ -720,17 +699,9 @@
           ><span class="zh-only">5. 字段级出处分级</span>
         </h2>
         <p class="en-pair">
-          Trust in the SemiconFab catalog is established at the field level
-          rather than the record level. Every quantitative and qualitative value
-          is wrapped in a <code>FieldValue</code> object carrying an explicit
-          provenance tier from SPEC.md §5:
+          For fields with a <code>FieldValue</code> wrapper, <code>provenance.tier</code> describes the basis of the value, not the entire record.
         </p>
-        <p class="zh">
-          SemiconFab
-          目录的信任建立在字段级而非整条记录级。每个数值或枚举值均被封装在
-          <code>FieldValue</code>
-          对象中，携带规范定义的五个出处等级之一（严格对标 SPEC.md §5）：
-        </p>
+        <p class="zh">对于采用 <code>FieldValue</code> 结构的字段，<code>provenance.tier</code> 标明单个字段的取值依据，而不是整条记录的认证。</p>
 
         <ul>
           <li>
@@ -855,64 +826,28 @@
         </p>
       </section>
 
-      <!-- Section 7: Resources & Links -->
       <section class="card" id="resources">
-        <h2>
-          <span class="en-only">7. Resources &amp; Links</span
-          ><span class="zh-only">7. 相关资源与工具</span>
-        </h2>
-        <p class="en-pair">
-          Access the canonical specification documents, validation tools, and
-          submission interfaces below:
-        </p>
-        <p class="zh">
-          您可以通过以下公开链接下载规范文档、调用校验工具或提交新设备规格：
-        </p>
+        <h2><span class="en-only">7. Source and citation</span><span class="zh-only">7. 源码与引用</span></h2>
+        <p><a href="/schema.json"><span class="en-only">Equipment Schema 1.0 (JSON)</span><span class="zh-only">设备 Schema 1.0（JSON）</span></a> · <a href="https://github.com/jinjiefan2020/semiconfab-equipment-schema/blob/v1.0.1/schema/schema.json"><span class="en-only">Source JSON</span><span class="zh-only">上游 JSON</span></a> · <a href="https://github.com/jinjiefan2020/semiconfab-equipment-schema/blob/v1.0.1/docs/SPEC.md"><span class="en-only">Specification</span><span class="zh-only">规范正文</span></a></p>
 
-        <ul>
-          <li>
-            <strong
-              ><span class="en-only">JSON Schema Document</span
-              ><span class="zh-only">模式规范文件</span></strong
-            >: Download the formal machine-readable schema definition:
-            <a href="/schema.json"><code>/schema.json</code></a>
-          </li>
-          <li>
-            <strong
-              ><span class="en-only">Raw Markdown Specification</span
-              ><span class="zh-only">原始 Markdown 文档</span></strong
-            >: View canonical Markdown source:
-            <a href="/data-standard.md"><code>/data-standard.md</code></a>
-          </li>
-          <li>
-            <strong
-              ><span class="en-only">Data Verification Policy</span
-              ><span class="zh-only">数据核验体系指南</span></strong
-            >: Read the end-to-end verification and dispute workflow:
-            <a href="/verification"><code>verification.html</code></a>
-          </li>
-          <li>
-            <strong
-              ><span class="en-only">Equipment Submission Form</span
-              ><span class="zh-only">在线设备规格提报表单</span></strong
-            >: Submit equipment specifications via our schema-driven form:
-            <a href="/add-equipment"><code>/add-equipment.html</code></a>
-          </li>
-          <li>
-            <strong
-              ><span class="en-only">Schema Source Code on GitHub</span
-              ><span class="zh-only">模式规范源码</span></strong
-            >: View formal JSON Schema specification in the source repository:
-            <a
-              href="https://github.com/jinjiefan2020/SemiconFab/blob/main/schema.json"
-              target="_blank"
-              rel="noopener noreferrer"
-              style="color: var(--primary); font-weight: 600"
-            >
-              Schema source on GitHub &rarr; / 在 GitHub 查看模式规范源码 &rarr;
-            </a>
-          </li>
-        </ul>
+        <div class="release-links">
+          <a href="https://github.com/jinjiefan2020/semiconfab-equipment-schema"><span class="en-only">Source repository</span><span class="zh-only">源码仓库</span></a>
+          <a href="https://github.com/jinjiefan2020/semiconfab-equipment-schema/releases/tag/v1.0.1"><span class="en-only">Release v1.0.1</span><span class="zh-only">正式版 v1.0.1</span></a>
+          <a href="https://github.com/jinjiefan2020/semiconfab-equipment-schema/blob/v1.0.1/CITATION.cff">CITATION.cff</a>
+        </div>
+        <p class="release-cite">SemiconFab.org. <cite>SemiconFab Equipment Schema Validator</cite>, v1.0.1.</p>
+        <p class="release-cite">
+          <span class="en-only">Cite this version:</span><span class="zh-only">引用此版本：</span>
+          <a href="https://doi.org/10.5281/zenodo.25171179">10.5281/zenodo.25171179</a><br />
+          <span class="en-only">All versions:</span><span class="zh-only">全部版本：</span>
+          <a href="https://doi.org/10.5281/zenodo.25171178">10.5281/zenodo.25171178</a>
+        </p>
+        <p class="release-notes"><b>MIT</b> <span class="en-only">Validator</span><span class="zh-only">验证器</span> · <b>Apache-2.0</b> JSON Schema · <b>CC BY 4.0</b> <span class="en-only">Specification and diagram</span><span class="zh-only">规范与分层图</span></p>
+        <p><a href="https://github.com/jinjiefan2020/semiconfab-equipment-schema/blob/v1.0.1/LICENSING.md"><span class="en-only">File licenses</span><span class="zh-only">逐文件许可</span></a> · <a href="/licensing"><span class="en-only">Website and data terms</span><span class="zh-only">平台与数据条款</span></a></p>
+
+        <p class="en-pair">Cite Equipment Schema 1.0 separately from validator 1.0.1. The wheel and sdist declare <code>MIT AND Apache-2.0</code>.</p>
+        <p class="zh">引用时请分别注明设备 Schema 1.0 和验证器 1.0.1。wheel 与 sdist 的许可均为 <code>MIT AND Apache-2.0</code>。</p>
+        <p><a href="/verification"><span class="en-only">Verification policy</span><span class="zh-only">数据核验政策</span></a> · <a href="/add-equipment"><span class="en-only">Submit a record</span><span class="zh-only">提交设备记录</span></a></p>
       </section>
 
       <!-- Site Footer -->
@@ -939,7 +874,7 @@
           <span>&copy; 2026 SemiconFab.org</span>
           <span>&middot;</span>
           <a
-            href="https://github.com/jinjiefan2020/SemiconFab"
+            href="https://github.com/jinjiefan2020/semiconfab-equipment-schema"
             target="_blank"
             rel="noopener noreferrer"
             style="
@@ -962,7 +897,7 @@
                 d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
               ></path>
             </svg>
-            <span>GitHub (Source code)</span>
+            <span>GitHub (Schema)</span>
           </a>
           <span>&middot;</span>
           <a
@@ -972,13 +907,10 @@
           >
         </div>
         <p class="en-only" style="margin: 0; font-size: 12px; line-height: 1.5">
-          Source-available &middot; PolyForm Noncommercial 1.0.0 &middot; Free
-          for education and personal use &middot; Commercial licensing funds
-          ongoing development.
+          <a href="/licensing">Platform: PolyForm Noncommercial 1.0.0 · Licensing and data use</a>
         </p>
         <p class="zh-only" style="margin: 0; font-size: 12px; line-height: 1.5">
-          源码公开 &middot; PolyForm Noncommercial 1.0.0 &middot;
-          教育与个人使用免费 &middot; 商业授权支持持续开发。
+          <a href="/licensing">平台：PolyForm Noncommercial 1.0.0 · 许可与数据使用</a>
         </p>
       </footer>
     </div>

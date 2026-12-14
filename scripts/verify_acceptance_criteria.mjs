@@ -1,13 +1,13 @@
 import { spawn } from "node:child_process";
 
 // Start static file server
-const server = spawn("python3", ["-m", "http.server", "8089"], {
+const server = spawn("python3", ["-m", "http.server", "8089", "--bind", "127.0.0.1"], {
   stdio: "ignore",
 });
 await new Promise((r) => setTimeout(r, 1000));
 
 const chromeBin =
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+  process.env.CHROME_BIN || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const testDir = `/tmp/chrome-test-profile-${Date.now()}`;
 const chrome = spawn(
   chromeBin,
@@ -126,10 +126,10 @@ async function main() {
 
   // Check download links intact
   const downloadLinks = await evaluate(`
-    Array.from(document.querySelectorAll('a[href*="downloads/mimac2026-simulator.zip"]')).map(a => a.getAttribute('href'))
+    Array.from(document.querySelectorAll('a[href^="https://github.com/jinjiefan2020/mimac2026/releases/download/v1.0.1/"][href$=".zip"]')).map(a => a.getAttribute('href'))
   `);
   console.log(
-    "✓ Preserved simulator download links count:",
+    "✓ Pinned simulator release ZIP links count:",
     downloadLinks.length,
   );
   if (downloadLinks.length === 0)

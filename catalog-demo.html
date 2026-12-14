@@ -1302,14 +1302,12 @@
             >info@semiconfab.org</a
           >
         </div>
-        <p
+        <a href="/licensing"
           id="ui-footer-license"
-          style="margin: 0; font-size: 12px; line-height: 1.5"
+          style="margin:0;font-size:12px;line-height:1.5;color:inherit;text-decoration:underline;text-underline-offset:3px"
         >
-          Source-available &middot; PolyForm Noncommercial 1.0.0 &middot; Free
-          for education and personal use &middot; Commercial licensing funds
-          ongoing development.
-        </p>
+          Platform: PolyForm Noncommercial 1.0.0 · Licensing and data use
+        </a>
         <p id="ui-disclaimer-note" class="disclaimer-note">
           Prices are curated from public reports and engineering estimates for
           reference only, not official commercial quotes. Actual transaction
@@ -21947,6 +21945,7 @@
 ]
     </script>
 
+    <script src="js/price-rules.js"></script>
     <script src="js/price-estimates-fallback.js"></script>
     <script>
 
@@ -21985,7 +21984,7 @@
           emptyTitle: "No equipment found",
           emptyDesc: "Try adjusting your search query, domain, or category filters.",
           footerLicense:
-            "Source-available · PolyForm Noncommercial 1.0.0 · Free for education and personal use · Commercial licensing funds ongoing development.",
+            "Platform: PolyForm Noncommercial 1.0.0 · Licensing and data use",
           disclaimer:
             "Prices are curated from public reports and engineering estimates for reference only, not official commercial quotes. Actual transaction prices vary widely by configuration, region, and procurement negotiations.",
           compareCheckbox: "Compare",
@@ -22069,7 +22068,7 @@
           emptyTitle: "未找到匹配的设备记录",
           emptyDesc: "请尝试清除搜索关键词或切换不同的领域与分类筛选。",
           footerLicense:
-            "源码公开 · PolyForm Noncommercial 1.0.0 · 教育与个人使用免费 · 商业授权支持持续开发。",
+            "平台：PolyForm Noncommercial 1.0.0 · 许可与数据使用",
           disclaimer:
             "价格为公开信息整理与估算区间，不构成报价；实际成交价因配置、地区、谈判而异。",
           compareCheckbox: "对比",
@@ -22173,7 +22172,7 @@
       }
 
       function formatPriceUSD(amount) {
-        if (!amount) return "$0";
+        if (!Number.isFinite(amount) || amount < 0) return missingPrice(currentLang);
         if (amount >= 1000000) {
           const m = amount / 1000000;
           return "$" + (m % 1 === 0 ? m.toFixed(0) : m.toFixed(1)) + "M";
@@ -22230,9 +22229,9 @@
           .catch(() => {});
 
         fetch("data/price_estimates.json")
-          .then((res) => res.json())
+          .then((res) => res.ok ? res.json() : null)
           .then((data) => {
-            if (data && typeof data === "object") {
+            if (data && typeof data === "object" && !Array.isArray(data) && Object.keys(data).length) {
               priceEstimatesData = data;
               renderGrid();
             }
@@ -22574,8 +22573,8 @@
 
           // Price estimate
           const est = priceEstimatesData[item.record_id];
-          let priceBlockHtml = "";
-          if (est && est.basis !== "unknown" && est.low_usd) {
+          let priceBlockHtml = `<div class="card-price-row">${missingPrice(currentLang)}</div>`;
+          if (hasPriceRange(est)) {
             const lowStr = formatPriceUSD(est.low_usd);
             const highStr = formatPriceUSD(est.high_usd);
             const basisKey = est.basis || "category_estimate";
@@ -22595,7 +22594,11 @@
                 <div class="card-price-val">${lowStr} – ${highStr} USD</div>
                 <div class="card-price-tags">
                   <span class="card-price-tag ${condKey}">${condLabel}</span>
-                  <span class="card-price-tag basis" title="${est.note || ""}">${basisLabel}</span>
+                  <span class="card-price-tag basis" title="${escapeHtml(est.note || "")}">${basisLabel}</span>
+                  <span class="card-price-tag">${priceContext(est, currentLang)}</span>
+                  ${est.basis === "reported" && est.source_url
+                    ? `<a href="${escapeHtml(est.source_url)}" target="_blank" rel="noopener noreferrer">${currentLang === "zh" ? "来源" : "Source"}</a>`
+                    : ""}
                 </div>
               </div>
             `;

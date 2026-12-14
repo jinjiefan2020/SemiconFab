@@ -1983,7 +1983,7 @@
 
         // Embedded Default Teaching Data for offline / local file protocol resilience
         const DEFAULT_FAB_DATA = {
-          version: "1.9.0",
+          version: "2.0.0",
           disclaimer_en:
             "Representative vendors for teaching only, in alphabetical order; not a ranking, not exhaustive, not an endorsement.",
           disclaimer_zh:
@@ -3123,7 +3123,7 @@
                   ${layer.vendors_commercial.map((v) => `<span class="fd-vendor-item">${v}</span>`).join("")}
                 </div>
                 <div style="font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; margin-top: 12px;">
-                  ${isZh ? "开源 / 教学级仿真 (Teaching Grade)" : "Open-Access Teaching-Grade Simulation"}
+                  ${isZh ? "公开访问 / 教学级仿真 (Teaching Grade)" : "Open-Access Teaching-Grade Simulation"}
                 </div>
                 <div class="fd-vendor-list">
                   ${((isZh ? layer.vendors_teaching_zh : layer.vendors_teaching_en) || layer.vendors_teaching || []).map((v) => `<span class="fd-vendor-item" style="border-color: var(--accent);">${v}</span>`).join("")}

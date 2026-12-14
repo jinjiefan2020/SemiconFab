@@ -2,6 +2,13 @@
 
 All notable changes to the SemiconFab source-available repository will be documented in this file.
 
+## [2.0.0] - Unreleased
+
+- Link the website to the MIMAC-2026 and validator v1.0.1 releases and their Zenodo DOIs. Equipment Schema remains at 1.0. Link to formal T1 results upstream instead of copying them.
+- Pin upstream snapshots and generate the browser routes and schema mirrors. Preserve the existing JSON URLs.
+- Document software, data and trademark boundaries on the bilingual licensing page. Keep the 167 published estimates under their existing terms.
+- Require separate review of platform changes and permission to verify and display new data submissions.
+
 ## [Unreleased]
 
 ### Physics, Standards, Capex & Catalog Synchronization (物理修正、标准、Capex 与目录同步)

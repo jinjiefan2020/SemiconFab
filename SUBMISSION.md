@@ -38,7 +38,7 @@ The SemiconFab Equipment Catalog operates on **static hosting with zero backend 
 |          |                                                                  |
 |          v                                                                  |
 |  [Step 1: Automated Validation]                                             |
-|  `PYTHONPATH=tools/validator python3 -m schemavalidator validate <file>`    |
+|  `schemavalidator validate <file>`    |
 |  `jsonschema -i <file> schema.json`                                         |
 |          |                                                                  |
 |          v                                                                  |
@@ -99,6 +99,10 @@ The SemiconFab Equipment Catalog operates on **static hosting with zero backend 
 
 ### Step 4: Submission & Transport Options
 
+For a GitHub or email submission, confirm you have the right to submit the record and authorize verification and public display. These actions open an editor or a mail draft; review it and send it yourself. A local JSON download or copy is not a submission. Commercial database rights require separate explicit permission and are not granted through this form.
+
+For data sent separately, include the [submission statement](CONTRIBUTING.md#equipment-records) outside the JSON. Do not add authorization fields to a schema record. Maintainers should hold records without this statement for clarification.
+
 Contributors choose one of four delivery transports in the sticky action bar:
 
 | Transport             | Prominence          | Behavior                                                                                                                             | Degraded State (Empty Config)                          |
@@ -112,7 +116,7 @@ Contributors choose one of four delivery transports in the sticky action bar:
 
 Upon successful validation and export, the form smoothly transitions to the **Success State**:
 
-- **Title**: `提交成功 · Submitted`
+- **Title**: `记录已生成 · Record prepared`
 - **Record ID Display**: Displays immutable UUID (e.g., `9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d`) with a one-click copy button.
 - **Three-Step Next Process Explanation** (Bilingual):
   1. _Maintainer Review_: Maintainers review specifications for authenticity and source integrity.
@@ -138,6 +142,7 @@ Python virtual environment with dependencies (`jsonschema >= 4.18.0`):
 
 ```bash
 source .venv/bin/activate
+python -m pip install https://github.com/jinjiefan2020/semiconfab-equipment-schema/releases/download/v1.0.1/schemavalidator-1.0.1-py3-none-any.whl
 ```
 
 ---
@@ -181,7 +186,7 @@ Run the official **Schema Validator** against the staged record:
 #### Option A: Using `schemavalidator` CLI
 
 ```bash
-PYTHONPATH=tools/validator python3 -m schemavalidator validate staging/incoming-tool.json --lang zh
+schemavalidator validate staging/incoming-tool.json --lang zh
 ```
 
 **Expected Output ("Done" state)**:
@@ -278,25 +283,9 @@ print("Updated Index Counts:", idx["counts"])
 
 ---
 
-### Step 5: Version Control Commit & Cloudflare Pages Redeployment
+### Step 5: Review and publication
 
-1. **Commit Changes**:
-   ```bash
-   git add output/ catalog.json catalog-index.json
-   git commit -m "feat(catalog): merge submitted record for ASML TWINSCAN NXT:2050i (L1 verified)"
-   ```
-2. **Push to Remote (Triggers Cloudflare Pages Automatic Build)**:
-   ```bash
-   git push origin main
-   ```
-3. **Live Verification**:
-   Query production endpoint:
-   ```bash
-   curl -s https://semiconfab.org/catalog-index.json | jq .counts
-   ```
-   **Expected "Done" state**:
-   - Production JSON index shows updated `l1` count.
-   - The equipment card on `https://semiconfab.org/catalog-demo.html` changes from amber draft status to verified L1 badge (`100% complete`).
+Submit the changes from a review branch. Confirm the record has documented permission for verification and public display. Keep correspondence, contact details and permission records out of the public tree. Do not overwrite the published price snapshot. Verify the checks and Cloudflare Pages preview before an authorized merge. Verify the live catalog after deployment.
 
 ---
 
@@ -307,4 +296,4 @@ print("Updated Index Counts:", idx["counts"])
 | `jsonschema.ValidationError: 'additionalProperties' false`    | Contributor submitted undocumented metadata fields at top level.      | Strip extraneous fields or move custom commentary into `notes: "..."`.                                                    |
 | `ValidationError: 'inferred' is not of type 'number'`         | Contributor omitted the `.value` wrapper on a numeric metric.         | Ensure field conforms to `FieldValue<number>` schema with `{ "value": ..., "provenance": { "tier": ... } }`.              |
 | Prefilled field has trailing or leading whitespace            | Browser URL decoding preserved `%20` as space padding.                | `add-equipment.html` automatically calls `.trim()` on `vendor` and `model` URL parameters during form prefill extraction. |
-| `tools/build_catalog.py` reports lower L1 count than expected | One of the 8 mandatory fields is missing or contains an empty string. | Run `PYTHONPATH=tools/validator python3 -m schemavalidator validate <file>` to inspect detected vs target level.          |
+| `tools/build_catalog.py` reports lower L1 count than expected | A mandatory field is missing or contains an empty string. | Run `schemavalidator validate <file>` to inspect detected vs target level.          |

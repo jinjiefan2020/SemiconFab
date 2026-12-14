@@ -1,20 +1,29 @@
-# SemiconFab Dual-Track Licensing Policy
+# SemiconFab.org · Platform licensing
 
-The SemiconFab project is released under a **Dual-Track Licensing** structure to balance educational/noncommercial web visual assets with open, unrestricted academic research:
+The website and digital twin platform are source-available under the PolyForm
+Noncommercial License 1.0.0 below. This covers the platform code, visualization
+and layout tools, and the website's original UI. For commercial use beyond
+these terms contact info@semiconfab.org.
 
-1. **Track 1: Website, 3D Assets & Interactive Digital Twin Visualization**
-   - **Scope**: All web platform files (`*.html`, `css/`, `js/`), 3D spatial models and layout definitions (`twin/`, `tools/`), equipment taxonomy schemas (`schema.json`, `catalog.json`), and UI graphics.
-   - **License**: **PolyForm Noncommercial License 1.0.0** (Part I below).
-   - Commercial deployment or proprietary integration requires a commercial license — contact `info@semiconfab.org`.
+The following components have their own licenses. The platform license does
+not replace them, and a component license does not cover the entire website.
 
-2. **Track 2: MIMAC-2026 Benchmark Testbed & Operations Research Suite**
-   - **Scope**: The MIMAC-2026 benchmark specification (`MIMAC-2026-SPEC-v1.0.md`), simulator code (`benchmark/simulator/`, `benchmark/`), baseline algorithms, and evaluation harnesses.
-   - **License**: **Apache License, Version 2.0** (Part II below).
-   - Researchers, universities, and industrial practitioners may freely use, modify, cite, benchmark, and publish academic papers without noncommercial restrictions.
+- MIMAC-2026: Apache-2.0 for simulator code. CC BY 4.0 for the project's
+  specified benchmark text, synthetic routes and configuration, and formal T1
+  results. See https://github.com/jinjiefan2020/mimac2026/blob/v1.0.1/LICENSING.md and the retained notice below.
+- Equipment JSON Schema, including the website copy: Apache-2.0. Validator
+  code: MIT. Specification text and diagram in the upstream docs directory:
+  CC BY 4.0. See <https://github.com/jinjiefan2020/semiconfab-equipment-schema/blob/v1.0.1/LICENSING.md>.
+- The copies in vendor/ and generated copies retain the applicable upstream
+  terms. See vendor/VENDOR.md and THIRD-PARTY-NOTICES.md.
 
----
+The catalog and published estimate snapshot retain their existing terms.
+Public access is not an open-data license for the full database. No additional
+permission for commercial data, third-party material or trademarks is granted
+here. Earlier distributions and their notices are not changed retroactively.
+See https://semiconfab.org/licensing for the component guide.
 
-# Part I: PolyForm Noncommercial License 1.0.0
+# PolyForm Noncommercial License 1.0.0
 
 <https://polyformproject.org/licenses/noncommercial/1.0.0>
 
@@ -92,7 +101,7 @@ The **licensor** is the individual or entity offering these terms, and the **sof
 
 ---
 
-# Part II: Apache License, Version 2.0
+# Apache License, Version 2.0 — retained upstream notice for benchmark software
 
 <https://www.apache.org/licenses/LICENSE-2.0>
 

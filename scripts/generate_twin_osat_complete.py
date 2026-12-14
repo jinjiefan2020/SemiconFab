@@ -112,22 +112,12 @@ html_content = f'''<!DOCTYPE html>
           <div class="flex flex-col">
             <div class="flex items-center gap-1.5 leading-none">
               <span class="text-sm font-bold tracking-tight text-[var(--ink)]">SemiconFab<span class="text-[var(--accent)]">.org</span></span>
-              <span class="px-1.5 py-0.5 text-[9px] font-mono font-semibold rounded bg-[var(--surface-2)] text-[var(--ink-2)]">v1.6.0</span>
+              <span class="px-1.5 py-0.5 text-[9px] font-mono font-semibold rounded bg-[var(--surface-2)] text-[var(--ink-2)]">v2.0</span>
             </div>
             <span class="text-[10px] text-[var(--ink-3)] font-medium leading-tight mt-0.5" id="header-subtitle">OSAT Packaging & Test Facility · From Wafer to Shipment</span>
           </div>
         </a>
 
-        <!-- Link to Front-End Fab Twin -->
-        <a
-          href="twin.html"
-          id="btn-link-fab-twin"
-          class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-md border border-[var(--line)] bg-[var(--surface-2)] text-[var(--ink-2)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition ml-2"
-          title="Switch to 300mm Front-End Fab Cleanroom Twin"
-        >
-          <i data-lucide="cpu" class="w-3.5 h-3.5 text-[var(--accent)]"></i>
-          <span id="link-fab-text">300mm Fab Twin →</span>
-        </a>
       </div>
 
       <!-- Center: Camera Presets & View Modes -->
@@ -1942,9 +1932,6 @@ html_content = f'''<!DOCTYPE html>
             ? "OSAT 后道封测数字孪生工厂 · 从硅片到芯片出货"
             : "OSAT Packaging & Test Facility · From Wafer to Shipment";
         }}
-
-        const linkFab = document.getElementById("link-fab-text");
-        if (linkFab) linkFab.textContent = isZh ? "前道 300mm 晶圆孪生 →" : "300mm Fab Twin →";
 
         const camIso = document.getElementById("cam-iso-text");
         if (camIso) camIso.textContent = isZh ? "全局视角" : "Overview";

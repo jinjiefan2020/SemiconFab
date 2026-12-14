@@ -33,19 +33,13 @@ async function initPyodide() {
   try {
     await pyodide.loadPackage(["numpy", "micropip"]);
     const micropip = pyodide.pyimport("micropip");
-    try {
-      const localWheelUrl = new URL(
-        "vendor/simpy-4.1.1-py3-none-any.whl",
-        self.location.href,
-      ).href;
-      await micropip.install(localWheelUrl);
-    } catch (wheelErr) {
-      console.warn(
-        "Could not load local simpy wheel, falling back to micropip.install('simpy')",
-        wheelErr,
-      );
-      await micropip.install("simpy");
-    }
+    // Fail visibly if the audited wheel is missing. Do not substitute an
+    // unpinned package from a remote index.
+    const localWheelUrl = new URL(
+      "vendor/simpy-4.1.1-py3-none-any.whl",
+      self.location.href,
+    ).href;
+    await micropip.install(localWheelUrl);
   } catch (err) {
     throw new Error("Failed to install Python dependencies: " + err.message);
   }
@@ -55,21 +49,41 @@ async function initPyodide() {
     "Fetching MIMAC-2026 simulator and fab configuration...",
   );
   try {
+    // Preserve the original in-memory module paths; only the seven frozen
+    // engine files and the packaged configuration are needed by this demo.
     const filesToFetch = [
-      { url: "simulator/fab_config.json", path: "/fab_config.json" },
       {
-        url: "simulator/mimac2026/__init__.py",
+        url: "../vendor/mimac2026/mimac2026/data/fab_config.json",
+        path: "/fab_config.json",
+      },
+      {
+        url: "../vendor/mimac2026/mimac2026/_engine/__init__.py",
         path: "/mimac2026/__init__.py",
       },
       {
-        url: "simulator/mimac2026/baselines.py",
+        url: "../vendor/mimac2026/mimac2026/_engine/baselines.py",
         path: "/mimac2026/baselines.py",
       },
-      { url: "simulator/mimac2026/events.py", path: "/mimac2026/events.py" },
-      { url: "simulator/mimac2026/gym_api.py", path: "/mimac2026/gym_api.py" },
-      { url: "simulator/mimac2026/metrics.py", path: "/mimac2026/metrics.py" },
-      { url: "simulator/mimac2026/model.py", path: "/mimac2026/model.py" },
-      { url: "simulator/mimac2026/sim.py", path: "/mimac2026/sim.py" },
+      {
+        url: "../vendor/mimac2026/mimac2026/_engine/events.py",
+        path: "/mimac2026/events.py",
+      },
+      {
+        url: "../vendor/mimac2026/mimac2026/_engine/gym_api.py",
+        path: "/mimac2026/gym_api.py",
+      },
+      {
+        url: "../vendor/mimac2026/mimac2026/_engine/metrics.py",
+        path: "/mimac2026/metrics.py",
+      },
+      {
+        url: "../vendor/mimac2026/mimac2026/_engine/model.py",
+        path: "/mimac2026/model.py",
+      },
+      {
+        url: "../vendor/mimac2026/mimac2026/_engine/sim.py",
+        path: "/mimac2026/sim.py",
+      },
     ];
 
     try {

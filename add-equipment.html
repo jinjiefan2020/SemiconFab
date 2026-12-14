@@ -443,7 +443,16 @@
         margin-top: 24px;
         z-index: 100;
       }
+      /* The wrapped action buttons must not cover the rights confirmation. */
+      @media (max-width: 900px), (max-height: 700px) {
+        .action-bar { position: static; }
+      }
+      @media (max-width: 420px) {
+        .progress-levels { grid-template-columns: minmax(0, 1fr); }
+        .target-select-wrap { flex-wrap: wrap; }
+      }
       .action-status {
+        color: #f8fafc;
         font-size: 13px;
         font-weight: 600;
         display: flex;
@@ -663,7 +672,7 @@
         <div class="success-header">
           <div class="success-icon">&check;</div>
           <h2 class="success-title" id="success-panel-title">
-            提交成功 · Submitted
+            记录已生成 · Record prepared
           </h2>
         </div>
         <p
@@ -828,6 +837,17 @@
             Loading schema.json...
           </div>
         </div>
+        <div class="record-permission" style="margin:24px 0;padding:16px;border:1px solid var(--sc-border);border-radius:10px;font-size:14px;line-height:1.6">
+          <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer">
+            <input id="record-permission" type="checkbox" autocomplete="off"
+              style="width:18px;height:18px;flex-shrink:0;margin-top:3px" />
+            <span id="permission-text"></span>
+          </label>
+          <p style="margin:8px 0 0 28px">
+            <span id="permission-note"></span>
+            <a href="/licensing#data" id="permission-link">Data terms</a>
+          </p>
+        </div>
       </form>
 
       <!-- Sticky Action Bar -->
@@ -878,8 +898,10 @@
           </button>
         </div>
 
-        <!-- Site Footer -->
-        <footer
+      </div>
+
+      <!-- Site Footer -->
+      <footer
           style="
             margin-top: 40px;
             padding-top: 24px;
@@ -934,16 +956,13 @@
               >info@semiconfab.org</a
             >
           </div>
-          <p
+          <a href="/licensing"
             id="ui-footer-license"
-            style="margin: 0; font-size: 12px; line-height: 1.5"
+            style="margin:0;font-size:12px;line-height:1.5;color:inherit;text-decoration:underline;text-underline-offset:3px"
           >
-            Source-available &middot; PolyForm Noncommercial 1.0.0 &middot; Free
-            for education and personal use &middot; Commercial licensing funds
-            ongoing development.
-          </p>
-        </footer>
-      </div>
+            Platform: PolyForm Noncommercial 1.0.0 · Licensing and data use
+          </a>
+      </footer>
     </div>
 
     <div id="toast">Copied to clipboard!</div>
@@ -1026,13 +1045,26 @@
             en: "not configured — download the JSON instead",
             zh: "未配置 — 请直接下载 JSON",
           },
+          permission_text: {
+            en: "I have the right to submit this record. I authorize SemiconFab.org to verify it and display the submitted data publicly. I do not grant commercial database rights through this submission.",
+            zh: "我有权提交这条记录，并授权 SemiconFab.org 核验和公开展示所提交的数据。本次提交不授予商业数据库使用权。",
+          },
+          permission_note: {
+            en: "Required only for GitHub and email. Downloading or copying JSON stays local. Remove confidential and personal details first.",
+            zh: "仅通过 GitHub 或邮件提交时需要确认。本地下载或复制 JSON 无需授权。提交前请移除保密内容和个人信息。",
+          },
+          permission_link: { en: "Data terms", zh: "数据使用条款" },
+          permission_required: {
+            en: "Confirm the submission rights before opening a GitHub or email draft.",
+            zh: "请先确认提交权限，再打开 GitHub 或邮件草稿。",
+          },
           success_title: {
-            en: "Submitted Successfully",
-            zh: "提交成功 · Submitted",
+            en: "Record prepared",
+            zh: "记录已生成 · Record prepared",
           },
           success_desc: {
-            en: "Your equipment specification record has been created and validated against Schema v1.0.",
-            zh: "您的设备规格记录已生成完毕，且严格通过了 Schema v1.0 规范校验。",
+            en: "Your record is ready. A download or copy is local. If you opened a GitHub or email draft, review and submit it there.",
+            zh: "记录已生成。下载或复制只会保存在本地。如已打开 GitHub 或邮件草稿，请在对应页面核对后自行提交。",
           },
           record_id_label: { en: "Record ID", zh: "记录唯一编号 (Record ID)" },
           next_steps_heading: {
@@ -1074,8 +1106,8 @@
             zh: "填报另一台设备",
           },
           footer_license: {
-            en: "Source-available · PolyForm Noncommercial 1.0.0 · Free for education and personal use · Commercial licensing funds ongoing development.",
-            zh: "源码公开 · PolyForm Noncommercial 1.0.0 · 教育与个人使用免费 · 商业授权支持持续开发。",
+            en: "Platform: PolyForm Noncommercial 1.0.0 · Licensing and data use",
+            zh: "平台：PolyForm Noncommercial 1.0.0 · 许可与数据使用",
           },
         },
         tiers: {
@@ -1329,6 +1361,10 @@
         document.getElementById("btn-load-fallback").textContent =
           LABELS.ui.btn_fallback[currentLang];
 
+        document.getElementById("permission-text").textContent = LABELS.ui.permission_text[currentLang];
+        document.getElementById("permission-note").textContent = LABELS.ui.permission_note[currentLang];
+        document.getElementById("permission-link").textContent = LABELS.ui.permission_link[currentLang];
+
         // Tooltips for GitHub & Email buttons
         const ghTooltip =
           !SUBMISSION_CONFIG.org || !SUBMISSION_CONFIG.repo
@@ -1488,8 +1524,8 @@
       };
 
       window.addEventListener("DOMContentLoaded", () => {
-        if (window.semiconGetLang) {
-          const l = window.semiconGetLang();
+        if (window.SemiconSiteNav || window.semiconGetLang) {
+          const l = window.SemiconSiteNav ? window.SemiconSiteNav.getLang() : window.semiconGetLang();
           if (l !== currentLang) {
             currentLang = l;
             document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
@@ -2866,6 +2902,16 @@
        * Executes the requested transport action and displays the Post-Submit Success Panel.
        */
       function handleSubmitAction(action) {
+        const consent = document.getElementById("record-permission");
+        if ((action === "github" || action === "email") && !consent.checked) {
+          consent.focus({ preventScroll: true });
+          consent.scrollIntoView({ block: "center", behavior: "instant" });
+          showToast(LABELS.ui.permission_required[currentLang]);
+          return;
+        }
+        // Keep consent outside the record: the JSON schema and local exports are unchanged.
+        const statement = LABELS.ui.permission_text[currentLang];
+
         if (!validateForm()) {
           return;
         }
@@ -2902,9 +2948,9 @@
           const filename = generateFilename(record);
           const targetPath = `submissions/pending/${filename}`;
           const commitMsg =
-            `feat(catalog): submit equipment record ${vendorName} ${modelName}`.trim();
+            `feat(catalog): submit equipment record ${vendorName} ${modelName}\n\n${statement}`.trim();
           const prUrl = `https://github.com/${encodeURIComponent(SUBMISSION_CONFIG.org)}/${encodeURIComponent(SUBMISSION_CONFIG.repo)}/new/main?filename=${encodeURIComponent(targetPath)}&value=${encodeURIComponent(jsonStr)}&message=${encodeURIComponent(commitMsg)}`;
-          window.open(prUrl, "_blank");
+          window.open(prUrl, "_blank", "noopener,noreferrer");
           showSuccessPanel(record);
         } else if (action === "email") {
           if (!SUBMISSION_CONFIG.contactEmail) {
@@ -2924,7 +2970,7 @@
             `Model: ${modelName}\n` +
             `Conformance Level: ${record.conformance_level}\n` +
             `Submitted By: ${record.submitted_by}\n\n` +
-            `JSON Content:\n${jsonStr}\n`;
+            `${statement}\n\nJSON Content:\n${jsonStr}\n`;
 
           const mailtoUrl = `mailto:${encodeURIComponent(SUBMISSION_CONFIG.contactEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailtoBody)}`;
           window.location.href = mailtoUrl;

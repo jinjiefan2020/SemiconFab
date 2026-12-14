@@ -961,7 +961,7 @@ const I18N_DICTIONARY = {
     footer_copy: "© 2026 SemiconFab.org. All rights reserved.",
     footer_contact: "Contact:",
     footer_license:
-      "Source-available · PolyForm Noncommercial 1.0.0 · Free for education and personal use · Commercial licensing funds ongoing development.",
+      "Platform: PolyForm Noncommercial 1.0.0 · Licensing and data use",
     twin_header_title: "300mm Semiconductor Fab",
     twin_header_pilot_line: "Advanced Pilot Line",
     twin_header_sub:
@@ -2188,7 +2188,7 @@ const I18N_DICTIONARY = {
     footer_copy: "© 2026 SemiconFab.org. 版权所有.",
     footer_contact: "联系方式:",
     footer_license:
-      "源码公开 · PolyForm Noncommercial 1.0.0 · 教育与个人使用免费 · 商业授权支持持续开发。",
+      "平台：PolyForm Noncommercial 1.0.0 · 许可与数据使用",
     twin_header_title: "300mm晶圆制造厂 (Fab)",
     twin_header_pilot_line: "先进试验线",
     twin_header_sub: "半导体核心制造设备 2D 建筑布局 / 3D 高精度数字孪生车间",
@@ -2699,7 +2699,7 @@ const I18N_DICTIONARY = {
     footer_copy: "© 2026 SemiconFab.org. 版權所有.",
     footer_contact: "聯絡方式:",
     footer_license:
-      "源碼公開 · PolyForm Noncommercial 1.0.0 · 教育與個人使用免費 · 商業授權支持持續開發。",
+      "平台：PolyForm Noncommercial 1.0.0 · 授權與資料使用",
     twin_header_title: "300mm晶圓製造廠 (Fab)",
     twin_header_pilot_line: "先進試驗線",
     twin_header_sub: "半導體核心製造設備 2D 建築布局 / 3D 高精度數位孿生車間",
@@ -3065,7 +3065,7 @@ const I18N_DICTIONARY = {
     footer_copy: "© 2026 SemiconFab.org. All rights reserved.",
     footer_contact: "お問い合わせ:",
     footer_license:
-      "Source-available · PolyForm Noncommercial 1.0.0 · Free for education and personal use · Commercial licensing funds ongoing development.",
+      "Platform: PolyForm Noncommercial 1.0.0 · Licensing and data use",
     twin_header_title: "300mm 先端半導体製造ライン (Fab)",
     twin_header_pilot_line: "先端パイロットライン",
     twin_header_sub: "半導体中核製造装置 2D配置図 / 3D高精度デジタルツイン",
@@ -3465,7 +3465,7 @@ const I18N_DICTIONARY = {
     footer_copy: "© 2026 SemiconFab.org. All rights reserved.",
     footer_contact: "문의:",
     footer_license:
-      "Source-available · PolyForm Noncommercial 1.0.0 · Free for education and personal use · Commercial licensing funds ongoing development.",
+      "Platform: PolyForm Noncommercial 1.0.0 · Licensing and data use",
     twin_header_title: "300mm 첨단 반도체 제조 라인 (Fab)",
     twin_header_pilot_line: "첨단 파일럿 라인",
     twin_header_sub: "반도체 핵심 제조 장비 2D 배치도 / 3D 고정밀 디지털 트윈",
@@ -3864,7 +3864,7 @@ const I18N_DICTIONARY = {
     footer_copy: "© 2026 SemiconFab.org. Alle Rechte vorbehalten.",
     footer_contact: "Kontakt:",
     footer_license:
-      "Source-available · PolyForm Noncommercial 1.0.0 · Free for education and personal use · Commercial licensing funds ongoing development.",
+      "Platform: PolyForm Noncommercial 1.0.0 · Licensing and data use",
     twin_header_title: "300mm Halbleiter-Fabrikationsanlage (Fab)",
     twin_header_pilot_line: "Erweiterte Pilotlinie",
     twin_header_sub:
@@ -4274,7 +4274,7 @@ const I18N_DICTIONARY = {
     footer_copy: "© 2026 SemiconFab.org. Tous droits réservés.",
     footer_contact: "Contact :",
     footer_license:
-      "Source-available · PolyForm Noncommercial 1.0.0 · Free for education and personal use · Commercial licensing funds ongoing development.",
+      "Platform: PolyForm Noncommercial 1.0.0 · Licensing and data use",
     twin_header_title: "Fabrique de Semi-Conducteurs 300mm (Fab)",
     twin_header_pilot_line: "Ligne Pilote Avancée",
     twin_header_sub:
@@ -4686,7 +4686,7 @@ const I18N_DICTIONARY = {
     footer_copy: "© 2026 SemiconFab.org. Tutti i diritti riservati.",
     footer_contact: "Contatto:",
     footer_license:
-      "Source-available · PolyForm Noncommercial 1.0.0 · Free for education and personal use · Commercial licensing funds ongoing development.",
+      "Platform: PolyForm Noncommercial 1.0.0 · Licensing and data use",
     twin_header_title: "Impianto di Fabbricazione Wafer 300mm (Fab)",
     twin_header_pilot_line: "Linea Pilota Avanzata",
     twin_header_sub:
@@ -5097,7 +5097,7 @@ const I18N_DICTIONARY = {
     footer_copy: "© 2026 SemiconFab.org. \u0054odos los derechos reservados.",
     footer_contact: "Contacto:",
     footer_license:
-      "Source-available · PolyForm Noncommercial 1.0.0 · Free for education and personal use · Commercial licensing funds ongoing development.",
+      "Platform: PolyForm Noncommercial 1.0.0 · Licensing and data use",
     twin_header_title: "Planta de Fabricación de Obleas 300mm (Fab)",
     twin_header_pilot_line: "Línea Piloto Avanzada",
     twin_header_sub:

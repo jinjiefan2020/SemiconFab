@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_price_estimates.py
-Generates data/price_estimates.json for the 167 records in catalog.json.
+Historical estimating rules only. The 2026-10 snapshot is frozen; no write mode.
 
 Methodology (Honesty Ironclad Rule):
 1. observed_listing / reported: Genuine reported prices with verified public URLs
@@ -15,12 +15,8 @@ Methodology (Honesty Ironclad Rule):
    category_estimate with honest disclosure that public listings lack transparent fixed pricing.
 """
 
-import json
-import os
 import re
 
-CATALOG_PATH = os.path.join(os.path.dirname(__file__), "..", "catalog.json")
-OUTPUT_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "price_estimates.json")
 
 def estimate_for_record(item):
     rec_id = item["record_id"]
@@ -425,34 +421,13 @@ def estimate_for_record(item):
     return est
 
 def main():
-    with open(CATALOG_PATH, "r", encoding="utf-8") as f:
-        catalog = json.load(f)
+    # G2: do not enumerate the expanded catalog or overwrite any public file.
+    raise SystemExit(
+        "G2: public 2026-10 estimates are frozen; no files written. "
+        "Use scripts/verify_estimates.py to check them. "
+        "Any new batch requires separate prior approval."
+    )
 
-    estimates = {}
-    basis_counts = {}
-    valid_count = 0
-
-    for item in catalog:
-        rid = item["record_id"]
-        est = estimate_for_record(item)
-        estimates[rid] = est
-
-        b = est["basis"]
-        basis_counts[b] = basis_counts.get(b, 0) + 1
-        if b != "unknown" and est["low_usd"] and est["high_usd"]:
-            valid_count += 1
-
-    total = len(catalog)
-    coverage_pct = (valid_count / total) * 100
-
-    print(f"Total catalog records: {total}")
-    print(f"Valid estimates: {valid_count} ({coverage_pct:.1f}%)")
-    print("Basis breakdown:", basis_counts)
-
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-        json.dump(estimates, f, indent=2, ensure_ascii=False)
-    print(f"Saved estimates to: {OUTPUT_PATH}")
 
 if __name__ == "__main__":
     main()

@@ -291,10 +291,10 @@ The five-replication preliminary report is archived. The Benchmark page is gener
 
 ---
 
-### Judgment Call 27: Single Canonical Process Routes File (`benchmark/routes.json`)
+### Judgment Call 27: One upstream source for process routes
 
 - **Context**: Previous iterations contained duplicate copies of `routes.json` at repository root, in `benchmark/routes.json`, and in the simulator package.
-- **Decision**: Retain `benchmark/routes.json` as the single canonical file across the entire repository. Root duplicates and simulator duplicates are removed. The simulator test suite (`benchmark/simulator/tests/test_routes.py`) points directly to `benchmark/routes.json`.
+- **Decision**: The [versioned upstream routes](https://github.com/jinjiefan2020/mimac2026/blob/v1.0.1/data/routes.json) are authoritative. The synchronization script generates `benchmark/routes.json` and the embedded fallback from the same pinned snapshot.
 - **Rationale**: Single source of truth eliminates drift risk between the web documentation (`/benchmark/routes.json`) and the discrete-event simulation engine.
 
 ---
