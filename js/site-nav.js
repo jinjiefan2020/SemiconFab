@@ -611,7 +611,7 @@
     `;
   }
 
-  function renderFooter(lang) {
+  function renderFooter(lang, showFabGuide) {
     const t = NAV_I18N[lang];
     return `
       <footer class="sc-footer" role="contentinfo">
@@ -624,6 +624,7 @@
           <div class="sc-footer-col">
             <h5>${t.footerQuickLinks}</h5>
             <ul>
+              ${showFabGuide ? `<li><a href="/semiconductor-fab" aria-current="page">${t.fabGuide}</a></li>` : ""}
               <li><a href="/guide.html" style="font-weight: 700; color: var(--sc-accent-cyan);">${lang === "zh" ? "使用指南 (Guide)" : "User Guide"}</a></li>
               <li><a href="/twin">${t.twinFab}</a></li>
               <li><a href="/twin-mega" style="font-weight: 700; color: var(--sc-accent-cyan);">${t.twinMega} (3,000)</a></li>
@@ -690,7 +691,7 @@
     // 2. Mount or append Footer (if mount container present or page has #sc-footer-mount)
     const mountFooter = document.getElementById("sc-footer-mount");
     if (mountFooter) {
-      mountFooter.innerHTML = renderFooter(lang);
+      mountFooter.innerHTML = renderFooter(lang, mountFooter.hasAttribute("data-fab-guide"));
     }
 
     // 3. Bind Hamburger Event

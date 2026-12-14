@@ -128,7 +128,7 @@
   <body class="sc-themed">
     <div id="sc-header-mount"></div>
     <main class="primer" id="top">
-      <nav class="crumbs" aria-label="Breadcrumb / 面包屑">
+      <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/"><span lang="en">Home</span><span lang="zh-CN">首页</span></a>
         <span aria-hidden="true">/</span>
         <span aria-current="page"><span lang="en">Semiconductor Fab</span><span lang="zh-CN">半导体晶圆厂</span></span>
@@ -151,7 +151,8 @@
         </div>
         <figure class="cutaway">
           <!-- Exploded axonometric: each module is drawn once and reused for the tool bays. -->
-          <svg viewBox="0 0 516 431" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linejoin="round">
+          <svg viewBox="0 0 516 431" role="img" aria-labelledby="fab-cutaway-title" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linejoin="round">
+            <title id="fab-cutaway-title">Semiconductor fab cross-section: air filters above the cleanroom, process tools inside and subfab utilities below.</title>
             <defs>
               <pattern id="tiles" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .41 -1 .41 0 0)">
                 <path d="M0 28V0H28" stroke="#759591" stroke-width="1.4" />
@@ -236,7 +237,7 @@
         </figure>
       </div>
       <div class="primer-grid">
-        <nav aria-label="Contents / 目录">
+        <nav aria-label="Contents">
           <div class="mono"><span lang="en">ON THIS PAGE</span><span lang="zh-CN">本页目录</span></div>
           <ol>
             <li><a href="#output"><span lang="en">What a fab makes</span><span lang="zh-CN">晶圆厂生产什么</span></a></li>
@@ -537,7 +538,7 @@
             </details>
             <details>
               <summary><span lang="en">How much does it cost to build a semiconductor fab?</span><span lang="zh-CN">建设晶圆厂需要多少钱？</span></summary>
-              <p><span lang="en">A large advanced fab can cost tens of billions of US dollars including equipment. Our <a href="#cost">project examples</a> distinguish facility costs from total investment and normalize capacity by wafer starts per month.</span><span lang="zh-CN">大型先进晶圆厂含设备的总投资可能达到数百亿美元。<a href="#cost">项目示例</a>区分设施成本和总投资，并按每月投片能力进行折算。</span></p>
+              <p><span lang="en">A large advanced fab can cost tens of billions of US dollars <a href="#cost">including equipment</a>. The <a href="/fab-cost#node-h">IBS model for a 3 nm fab</a> puts investment at $15–20 billion for 40,000 wafer starts per month, or <strong>$375–500M per 1,000 wafer starts per month</strong>, a third-party estimate rather than a current quote.</span><span lang="zh-CN">大型先进晶圆厂<a href="#cost">含设备的总投资</a>可能达到数百亿美元。按<a href="/fab-cost#node-h">第三方机构 IBS 的 3 纳米晶圆厂模型</a>，月投片 4 万片的总投资约为 150 亿至 200 亿美元，折合<strong>每 1,000 片月投片产能约 3.75 亿至 5 亿美元</strong>，这是模型估算，并非当前报价。</span></p>
             </details>
             <details>
               <summary><span lang="en">What is the difference between a fab and a foundry?</span><span lang="zh-CN">晶圆厂和代工厂有什么区别？</span></summary>
@@ -552,11 +553,18 @@
         </article>
       </div>
     </main>
-    <div id="sc-footer-mount"></div>
+    <div id="sc-footer-mount" data-fab-guide>
+      <footer class="sc-footer">
+        <a href="/semiconductor-fab" aria-current="page">What is a semiconductor fab?</a>
+      </footer>
+    </div>
     <script src="/js/site-nav.js"></script>
     <script>
       if (window.SemiconSiteNav?.getLang() === "zh") {
         document.title = "什么是半导体晶圆厂？工艺、设备、洁净室与建设成本 | SemiconFab";
+        document.getElementById("fab-cutaway-title").textContent = "半导体晶圆厂剖面图：洁净室上方是空气过滤层，室内是工艺设备，下方是提供配套设施的厂务区。";
+        document.querySelector(".crumbs").setAttribute("aria-label", "面包屑导航");
+        document.querySelector(".primer-grid nav").setAttribute("aria-label", "目录");
       }
     </script>
   </body>

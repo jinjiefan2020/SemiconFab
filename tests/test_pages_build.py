@@ -148,7 +148,25 @@ def test_fab_guide_is_discoverable_in_filtered_build():
         referrer.feed(files[page + ".html"].decode())
         assert route in referrer.links, page
         assert ("/" if page == "index" else "/" + page) in doc.links
-    assert files["js/site-nav.js"].count(b'href="/semiconductor-fab"') >= 2  # desktop and mobile
+    nav = files["js/site-nav.js"].decode()
+    for css_class in ("sc-dropdown-item", "sc-drawer-link"):
+        assert f'href="{route}" class="{css_class}' in nav
+    assert f'href="{route}"' in nav.split("function renderFooter(")[1].split("</footer>")[0]
+    assert f'href="{route}"' in guide.split("<footer")[1].split("</footer>")[0]
+
+
+def test_fab_guide_cutaway_and_cost_answer():
+    from xml.etree import ElementTree
+
+    guide = pages.collect()["semiconductor-fab.html"].decode()
+    image = ElementTree.fromstring(guide[guide.index("<svg "):guide.index("</svg>") + 6])
+    assert image.get("role") == "img" and image.get("aria-hidden") != "true"
+    title = image.find("{*}title")
+    assert title is not None and title.get("id") and title.get("id") == image.get("aria-labelledby")
+    assert all(term in title.text.lower() for term in ("air filters", "cleanroom", "subfab"))
+    faq = guide.split('<section id="faq"')[1].split("</section>")[0]
+    assert faq.count('href="/fab-cost#node-h"') == 2
+    assert "$375–500M" in faq and "3.75 亿至 5 亿美元" in faq
 
 
 def test_fab_guide_examples_match_current_datasets():

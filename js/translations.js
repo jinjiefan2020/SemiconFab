@@ -929,6 +929,7 @@ const I18N_DICTIONARY = {
     home_description:
       "A semiconductor fab is a factory that builds integrated circuits on silicon wafers. SemiconFab is a teaching and research platform where you can follow a wafer through a 300 mm fab in 3D.",
     home_fab_guide: "What is a semiconductor fab?",
+    home_language: "Language",
     home_enter: "Enter the 3D fab",
     home_catalog: "Browse equipment",
     home_osat: "OSAT packaging & test ↗",
@@ -948,16 +949,16 @@ const I18N_DICTIONARY = {
     stat_amhs: "Dual-Loop OHT Automated Logistics",
     feat_title: "Core Digital Twin Capabilities",
     feat_subtitle:
-      "Bridging physical cleanroom architecture with microscopic semiconductor physics",
+      "The teaching model uses simulated signals, not live data from a working fab.",
     feat_1_title: "2D / 3D Seamless Engineering View",
     feat_1_desc:
-      "Instant toggle between architectural whiteprint floor plan and high-fidelity 3D cleanroom with realistic perforated flooring and amber litho bay.",
+      "Switch from a 2D floor plan to a 3D model to see the raised floor and the amber-lit lithography area.",
     feat_2_title: "Provenance-labelled OEM equipment catalog",
     feat_2_desc:
       "Review available tool dimensions and elevation drawings. Source labels distinguish confirmed values from estimates.",
     feat_3_title: "Cascading Process Yield Engine",
     feat_3_desc:
-      "Surrogate physics model linking material purity, equipment aging, and inter-step queue times into real-time Fab yield and monthly capacity.",
+      "See how material purity, tool aging and queue times affect simulated wafer yield and monthly capacity.",
     feat_4_title: "Simulated SECS/GEM Telemetry & FDC",
     feat_4_desc:
       "Inject a fault and watch simulated sensor traces change as tools move between SEMI E10 states.",
@@ -1045,7 +1046,7 @@ const I18N_DICTIONARY = {
       "ISA-95 Level 3 execution with SEMI E40/E87/E90/E94 standards, FOUP carrier tracking, and automated fab dispatching.",
     stack_spc_title: "Statistical Process Control (SPC/FDC)",
     stack_spc_desc:
-      "Shewhart control charts, Nelson 8 run rules, real-time Cp/Cpk capability, and chamber sensor fault detection.",
+      "Explore Shewhart charts, the eight Nelson rules, Cp/Cpk calculations and fault detection using simulated sensor data.",
     stack_yms_title: "Yield Management & Spatial Defects",
     stack_yms_desc:
       "WM-811K benchmark defect patterns, 300mm die bin maps, STDF V4 datalog parsing, and Poisson/Murphy yield models.",
@@ -1173,7 +1174,7 @@ const I18N_DICTIONARY = {
     stack_yms_cta: "Launch Wafer Map Analytics",
     stack_banner_title:
       "Interactive 300mm Wafer Map & Spatial Defect Classifier",
-    stack_banner_badge: "LIVE DEMO",
+    stack_banner_badge: "SIMULATION",
     stack_banner_desc:
       "Test Edge-Ring, Center, Scratch, and Donut defect fingerprints, observe theoretical Poisson vs. Murphy yield calculations, and inspect STDF logs.",
     stack_banner_btn_yms: "Open YMS Wafer Map",
@@ -2156,6 +2157,7 @@ const I18N_DICTIONARY = {
     home_description:
       "半导体晶圆厂在硅片上制造集成电路。在 SemiconFab 教学与研究平台上，你可以跟随一片晶圆，走进 300 毫米晶圆厂的 3D 模型。",
     home_fab_guide: "什么是半导体晶圆厂？",
+    home_language: "语言",
     home_enter: "进入 3D 晶圆厂",
     home_catalog: "查设备",
     home_osat: "封装与测试 ↗",
@@ -2174,15 +2176,15 @@ const I18N_DICTIONARY = {
     stat_processes: "前道 8 大工序级联良率模型",
     stat_amhs: "双回路 AMHS 天车天轨物流",
     feat_title: "核心数字孪生工程能力",
-    feat_subtitle: "打通宏观洁净室物理空间布局与微观半导体工艺机理",
+    feat_subtitle: "教学模型使用模拟信号，不接入真实晶圆厂的实时数据。",
     feat_1_title: "2D CAD / 3D 洁净厂房无缝切换",
     feat_1_desc:
-      "支持 2D 建筑白图与 3D 高精数字孪生自由切换，真实还原铝合金穿孔高架地板与黄光区琥珀金地坪。",
+      "从 2D 平面图切换到 3D 洁净室模型，查看高架地板和光刻黄光区。",
     feat_2_title: "标注来源的 OEM 设备目录",
     feat_2_desc: "查看已有的设备尺寸和立面图，依据来源标记区分已确认的参数与推算值。",
     feat_3_title: "前道 8 大工序级联良率引擎",
     feat_3_desc:
-      "采用代理物理动力学模型，量化材料纯度、机台老化度与工序间滞留时间对晶圆累积良率和月产能的动态影响。",
+      "在模拟中观察材料纯度、设备老化和工序间等待时间如何影响晶圆良率和月产能。",
     feat_4_title: "SECS/GEM 模拟遥测与故障检测",
     feat_4_desc: "注入模拟故障，观察设备切换 SEMI E10 状态时传感器曲线的变化。",
     footer_copy: "© 2026 SemiconFab.org. 版权所有.",
@@ -2266,7 +2268,7 @@ const I18N_DICTIONARY = {
       "基于 ISA-95 与 SEMI E40/E87/E90/E94 规范，覆盖 FOUP 晶圆载具跟踪、工步派工与 Track-In/Out 状态机闭环。",
     stack_spc_title: "统计过程控制 (SPC) 与 FDC 故障侦测",
     stack_spc_desc:
-      "集成 Shewhart 控制图、Nelson 8 大判异准则、实时 Cp/Cpk 工艺能力指数与腔体传感器时序异常识别。",
+      "用模拟传感器数据查看 Shewhart 控制图、Nelson 八项判异规则、Cp/Cpk 计算和故障检测示例。",
     stack_yms_title: "良率管理 (YMS) 与晶圆缺陷图谱",
     stack_yms_desc:
       "支持 WM-811K 工业空间缺陷形态（环状、划痕、中心斑）、STDF V4 测试数据流解析与泊松/墨菲理论良率模型。",
@@ -2386,9 +2388,9 @@ const I18N_DICTIONARY = {
     stack_spc_cta: "查看机台 SPC 与 Cpk 分析",
     stack_yms_cta: "启动晶圆缺陷图谱分析",
     stack_banner_title: "交互式 300mm 晶圆图谱与空间缺陷分类器",
-    stack_banner_badge: "实时演练",
+    stack_banner_badge: "模拟演示",
     stack_banner_desc:
-      "演练边缘环状、中心斑、划痕与甜甜圈等典型缺陷指纹，实时计算泊松与墨菲理论良率，并解析标准 STDF 数据日志。",
+      "演练边缘环状、中心斑、划痕与甜甜圈等典型缺陷指纹，对比泊松与墨菲模型的理论良率，并解析标准 STDF 数据日志。",
     stack_banner_btn_yms: "启动 YMS 晶圆图谱分析",
     stack_banner_btn_arch: "完整架构与六大技术支柱",
     faq_badge: "知识库与架构技术规范 FAQ",
@@ -2662,6 +2664,7 @@ const I18N_DICTIONARY = {
     home_description:
       "半導體晶圓廠在矽晶圓上製造積體電路。在 SemiconFab 教學與研究平台上，你可以跟著一片晶圓，走進 300 毫米晶圓廠的 3D 模型。",
     home_fab_guide: "什麼是半導體晶圓廠？",
+    home_language: "語言",
     home_enter: "進入 3D 晶圓廠",
     home_catalog: "查設備",
     home_osat: "封裝與測試 ↗",
@@ -2681,15 +2684,15 @@ const I18N_DICTIONARY = {
     stat_processes: "前段 8 大工序級聯良率模型",
     stat_amhs: "雙回路 AMHS 天車天軌物流",
     feat_title: "核心數位孿生工程能力",
-    feat_subtitle: "打通宏觀無塵室物理空間布局與微觀半導體工藝機理",
+    feat_subtitle: "教學模型使用模擬訊號，不接收實際晶圓廠的即時資料。",
     feat_1_title: "2D CAD / 3D 無塵廠房無縫切換",
     feat_1_desc:
-      "支援 2D 建築白圖與 3D 高精數位孿生自由切換，真實還原鋁合金穿孔高架地板與黃光區琥珀金地坪。",
+      "從 2D 平面圖切換到 3D 無塵室模型，查看高架地板與微影黃光區。",
     feat_2_title: "標註來源的 OEM 設備目錄",
     feat_2_desc: "查看現有的設備尺寸和立面圖，依來源標記區分已確認的參數與推估值。",
     feat_3_title: "前段 8 大工序級聯良率引擎",
     feat_3_desc:
-      "採用代理物理動力學模型，量化材料純度、機臺老化度與工序間滯留時間對晶圓累積良率和月產能的動態影響。",
+      "在模擬中觀察材料純度、設備老化與製程間等待時間如何影響晶圓良率與月產能。",
     feat_4_title: "SECS/GEM 模擬遙測與故障偵測",
     feat_4_desc: "注入模擬故障，觀察設備切換 SEMI E10 狀態時感測器曲線的變化。",
     footer_copy: "© 2026 SemiconFab.org. 版權所有.",
@@ -2802,9 +2805,9 @@ const I18N_DICTIONARY = {
     stack_spc_cta: "查看機台 SPC 與 Cpk 分析",
     stack_yms_cta: "啟動晶圓缺陷圖譜分析",
     stack_banner_title: "互動式 300mm 晶圓圖譜與空間缺陷分類器",
-    stack_banner_badge: "實時演練",
+    stack_banner_badge: "模擬示範",
     stack_banner_desc:
-      "演練邊緣環狀、中心斑、刮痕與甜甜圈等典型缺陷指紋，實時計算泊松與墨菲理論良率，並解析標準 STDF 數據日誌。",
+      "演練邊緣環狀、中心斑、刮痕與甜甜圈等典型缺陷指紋，比較泊松與墨菲模型的理論良率，並解析標準 STDF 數據日誌。",
     stack_banner_btn_yms: "啟動 YMS 晶圓圖譜分析",
     stack_banner_btn_arch: "完整架構與六大技術支柱",
     faq_badge: "知識庫與架構技術規範 FAQ",
@@ -2849,7 +2852,7 @@ const I18N_DICTIONARY = {
       "基於 ISA-95 與 SEMI E40/E87/E90/E94 規範，覆蓋 FOUP 晶圓載具跟蹤、工步派工與狀態機閉環。",
     stack_spc_title: "統計過程控制 (SPC) 與 FDC 故障偵測",
     stack_spc_desc:
-      "整合 Shewhart 控制圖、Nelson 8 大判異準則、即時 Cp/Cpk 工藝能力指數與腔體感測器異常識別。",
+      "使用模擬感測器資料查看 Shewhart 管制圖、Nelson 八項判異規則、Cp/Cpk 計算與故障偵測範例。",
     stack_yms_title: "良率管理 (YMS) 與晶圓缺陷圖譜",
     stack_yms_desc:
       "支援 WM-811K 工業空間缺陷形態（環狀、刮痕、中心斑）、STDF V4 測試資料流解析與良率模型。",
@@ -3025,6 +3028,7 @@ const I18N_DICTIONARY = {
     home_description:
       "半導体工場ではシリコンウェーハ上に集積回路を作ります。教育・研究用の SemiconFab では、300 mm ウェーハ工場の 3D モデルでウェーハの動きを追えます。",
     home_fab_guide: "半導体工場とは？",
+    home_language: "言語",
     home_enter: "3D 工場へ",
     home_catalog: "装置を探す",
     home_osat: "後工程・検査 ↗",
@@ -3045,15 +3049,15 @@ const I18N_DICTIONARY = {
     stat_amhs: "双方向 AMHS OHT 天井搬送システム",
     feat_title: "デジタルツインのコアエンジニアリング",
     feat_subtitle:
-      "マクロなクリーンルーム空間設計とミクロな半導体物理現象の融合",
+      "この教材では、実際の工場の稼働データではなく、シミュレーションで生成した信号を使います。",
     feat_1_title: "2D CAD / 3D 空間シームレス切り替え",
     feat_1_desc:
-      "2D建築平面図と高精細3Dクリーンルームを瞬時に切替。有孔アルミニウム床や露光イエロールームを忠実に再現。",
+      "2D 平面図から 3D クリーンルーム模型に切り替え、二重床や露光装置のあるイエロールームを見てみましょう。",
     feat_2_title: "出典付きの OEM 装置カタログ",
     feat_2_desc: "装置の寸法と立面図を閲覧できます。出典表示で確認済みの値と推定値を区別できます。",
     feat_3_title: "前工程 8大プロセス連鎖歩留まりエンジン",
     feat_3_desc:
-      "材料純度、装置劣化、工程間キュータイムが総合歩留まりと月間生産能力（WPM）に及ぼす影響をリアルタイム試算。",
+      "材料の純度、装置の劣化、工程間の待ち時間がウェーハの歩留まりと月間生産能力に与える影響をシミュレーションします。",
     feat_4_title: "SECS/GEM 模擬テレメトリと FDC",
     feat_4_desc: "障害を模擬して、装置の SEMI E10 状態とセンサー波形の変化を観察できます。",
     footer_copy: "© 2026 SemiconFab.org. All rights reserved.",
@@ -3212,7 +3216,7 @@ const I18N_DICTIONARY = {
     stack_spc_cta: "装置のSPC & Cpkを分析",
     stack_yms_cta: "ウェーハマップ解析を起動",
     stack_banner_title: "インタラクティブ300mmウェーハマップ & 空間欠陥分類",
-    stack_banner_badge: "デモ実演",
+    stack_banner_badge: "シミュレーション",
     stack_banner_desc:
       "エッジリング、センター、スクラッチ、ドーナツ等の欠陥パターンをテストし、ポアソン/マーフィー理論歩留まり計算とSTDFログを検証。",
     stack_banner_btn_yms: "YMSウェーハマップを開く",
@@ -3262,7 +3266,7 @@ const I18N_DICTIONARY = {
       "ISA-95 Level 3実行、SEMI E40/E87/E90/E94規格、FOUP追跡、ディスパッチング。",
     stack_spc_title: "統計的プロセス制御 (SPC/FDC)",
     stack_spc_desc:
-      "シューハート管理図、ネルソンの8つのルール、リアルタイムCp/Cpk、チャンバー異常検知。",
+      "模擬センサーデータを使って、シューハート管理図、ネルソンの8つのルール、Cp/Cpk の計算、異常検知を学べます。",
     stack_yms_title: "歩留まり管理 (YMS) & 空間欠陥解析",
     stack_yms_desc:
       "WM-811K欠陥パターン認識、300mmダイマップ、STDF V4ログ解析、ポアソン/マーフィーモデル。",
@@ -3426,6 +3430,7 @@ const I18N_DICTIONARY = {
     home_description:
       "반도체 팹은 실리콘 웨이퍼 위에 집적 회로를 만드는 공장입니다. 교육·연구용 플랫폼 SemiconFab에서 300 mm 팹의 3D 모델을 따라 웨이퍼가 이동하는 과정을 살펴보세요.",
     home_fab_guide: "반도체 팹이란?",
+    home_language: "언어",
     home_enter: "3D 팹 입장",
     home_catalog: "장비 검색",
     home_osat: "패키징 및 테스트 ↗",
@@ -3445,15 +3450,15 @@ const I18N_DICTIONARY = {
     stat_processes: "8대 전공정 캐스케이딩 수율 엔진",
     stat_amhs: "이중 루프 AMHS OHT 천장 이송",
     feat_title: "핵심 디지털 트윈 엔지니어링 역량",
-    feat_subtitle: "거시적 클린룸 공간 배치와 미시적 반도체 공정 물리의 융합",
+    feat_subtitle: "이 교육용 모델은 실제 팹의 실시간 데이터 대신 모의 신호를 사용합니다.",
     feat_1_title: "2D CAD / 3D 클린룸 원클릭 전환",
     feat_1_desc:
-      "2D 건축 도면과 고정밀 3D 클린룸을 자유롭게 전환하며, 알루미늄 타공 바닥 및 노광 구역 옐로우룸을 실제 구현.",
+      "2D 평면도에서 3D 클린룸 모형으로 전환해 이중 바닥과 노란 조명의 노광 구역을 살펴보세요.",
     feat_2_title: "출처가 표시된 OEM 장비 목록",
     feat_2_desc: "등록된 장비 치수와 입면도를 살펴보세요. 출처 표시로 확인된 값과 추정치를 구분할 수 있습니다.",
     feat_3_title: "8대 전공정 캐스케이딩 수율 엔진",
     feat_3_desc:
-      "성균관대 연구팀의 물리 기반 서로게이트 모델을 결합하여, 소재 순도·장비 노후도·대기시간이 최종 수율과 월 생산능력(WPM)에 미치는 영향을 정량 산출.",
+      "재료 순도, 장비 노후화, 공정 간 대기 시간이 웨이퍼 수율과 월 생산 능력에 미치는 영향을 시뮬레이션합니다.",
     feat_4_title: "SECS/GEM 모의 원격 측정 및 FDC",
     feat_4_desc: "모의 고장을 일으켜 SEMI E10 장비 상태와 센서 그래프가 어떻게 바뀌는지 확인하세요.",
     footer_copy: "© 2026 SemiconFab.org. All rights reserved.",
@@ -3610,7 +3615,7 @@ const I18N_DICTIONARY = {
     stack_spc_cta: "장비 SPC 및 Cpk 분석 보기",
     stack_yms_cta: "웨이퍼 맵 결함 분석 실행",
     stack_banner_title: "인터랙티브 300mm 웨이퍼 맵 및 공간 결함 분류기",
-    stack_banner_badge: "라이브 데모",
+    stack_banner_badge: "시뮬레이션",
     stack_banner_desc:
       "에지 링, 센터, 스크래치, 도넛 등 대표 결함 지문을 테스트하고 포아송 및 머피 수율 계산과 STDF 로그를 확인하세요.",
     stack_banner_btn_yms: "YMS 웨이퍼 맵 열기",
@@ -3660,7 +3665,7 @@ const I18N_DICTIONARY = {
       "ISA-95 레벨 3 실행, SEMI E40/E87/E90/E94 표준, FOUP 추적 및 팹 자동 디스패칭.",
     stack_spc_title: "통계적 공정 제어 (SPC/FDC)",
     stack_spc_desc:
-      "슈하트 관리도, 넬슨 8대 규칙, 실시간 Cp/Cpk 공정능력 및 챔버 센서 이상 감지.",
+      "모의 센서 데이터로 슈하트 관리도, 넬슨의 8가지 규칙, Cp/Cpk 계산 및 이상 감지를 살펴보세요.",
     stack_yms_title: "수율 관리 (YMS) 및 공간 결함 맵",
     stack_yms_desc:
       "WM-811K 벤치마크 결함 패턴, 300mm 다이 빈 맵, STDF V4 로그 파싱, 수율 모델.",
@@ -3825,6 +3830,7 @@ const I18N_DICTIONARY = {
     home_description:
       "In einer Halbleiterfabrik entstehen integrierte Schaltungen auf Siliziumwafern. Auf der Lehr- und Forschungsplattform SemiconFab können Sie einen Wafer im 3D-Modell einer 300-mm-Fab begleiten.",
     home_fab_guide: "Was ist eine Halbleiterfabrik?",
+    home_language: "Sprache",
     home_enter: "3D-Fab öffnen",
     home_catalog: "Anlagen durchsuchen",
     home_osat: "Packaging und Test ↗",
@@ -3845,16 +3851,16 @@ const I18N_DICTIONARY = {
     stat_amhs: "AMHS OHT Doppelschleifen-Logistik",
     feat_title: "Kernfunktionen des Digital Twins",
     feat_subtitle:
-      "Brückenschlag zwischen Reinraum-Architektur und Halbleiterphysik",
+      "Das Lehrmodell verwendet simulierte Signale und keine Live-Daten aus einer Chipfabrik.",
     feat_1_title: "2D CAD / 3D Reinraum Nahtloser Wechsel",
     feat_1_desc:
-      "Wechseln Sie zwischen 2D-Bauplan und fotorealistischem 3D-Reinraum mit Doppelboden und Gelblicht-Lithografiezone.",
+      "Wechseln Sie vom 2D-Grundriss ins 3D-Modell, um den Doppelboden und den Gelblichtbereich der Lithografie zu erkunden.",
     feat_2_title: "OEM-Anlagen mit Quellenangaben",
     feat_2_desc:
       "Sehen Sie sich verfügbare Maße und Ansichten an. Quellenangaben unterscheiden bestätigte Werte von Schätzungen.",
     feat_3_title: "Kaskadierendes Ausbeute-Modell",
     feat_3_desc:
-      "Surrogat-Physikmodell zur Verknüpfung von Reinheit, Alterung und Wartezeiten mit Gesamtausbeute und Monatshub (WPM).",
+      "Simulieren Sie, wie Materialreinheit, Anlagenalterung und Wartezeiten die Waferausbeute und die monatliche Kapazität beeinflussen.",
     feat_4_title: "Simulierte SECS/GEM-Telemetrie und FDC",
     feat_4_desc:
       "Simulieren Sie eine Störung und beobachten Sie die Sensorkurven beim Wechsel der SEMI-E10-Anlagenzustände.",
@@ -4018,7 +4024,7 @@ const I18N_DICTIONARY = {
     stack_yms_cta: "Wafer-Map-Analyse starten",
     stack_banner_title:
       "Interaktive 300mm Wafer-Map & Raumdefekt-Klassifikator",
-    stack_banner_badge: "LIVE-DEMO",
+    stack_banner_badge: "SIMULATION",
     stack_banner_desc:
       "Testen Sie Edge-Ring-, Center-, Scratch- und Donut-Defektmuster, beobachten Sie Poisson- vs. Murphy-Ausbeuteberechnungen und prüfen Sie STDF-Logs.",
     stack_banner_btn_yms: "YMS-Wafer-Map öffnen",
@@ -4071,7 +4077,7 @@ const I18N_DICTIONARY = {
       "ISA-95 Level 3 Ausführung mit SEMI E40/E87/E90/E94, FOUP-Tracking und Fab-Dispatching.",
     stack_spc_title: "Statistische Prozesslenkung (SPC/FDC)",
     stack_spc_desc:
-      "Shewhart-Regelkarten, Nelson-Regeln, Echtzeit-Cp/Cpk und Kammeranomalieerkennung.",
+      "Erkunden Sie mit simulierten Sensordaten Shewhart-Regelkarten, die acht Nelson-Regeln, Cp/Cpk-Berechnungen und die Fehlererkennung.",
     stack_yms_title: "Ausbeutemanagement (YMS) & Defektmuster",
     stack_yms_desc:
       "WM-811K Defektmuster, 300mm Die-Bin-Maps, STDF V4 Datalog-Parsing und Ausbeutemodelle.",
@@ -4239,6 +4245,7 @@ const I18N_DICTIONARY = {
     home_description:
       "Une fab produit des circuits intégrés sur des plaquettes de silicium. Sur SemiconFab, plateforme d’enseignement et de recherche, suivez une plaquette de 300 mm dans une usine en 3D.",
     home_fab_guide: "Qu’est-ce qu’une fab de semi-conducteurs ?",
+    home_language: "Langue",
     home_enter: "Entrer dans la fab 3D",
     home_catalog: "Voir les équipements",
     home_osat: "Assemblage et test ↗",
@@ -4259,16 +4266,16 @@ const I18N_DICTIONARY = {
     stat_amhs: "Logistique OHT Automatisée en Double Boucle",
     feat_title: "Capacités d'Ingénierie du Jumeau Numérique",
     feat_subtitle:
-      "Relier l'espace physique de la salle blanche à la physique microscopique des procédés",
+      "Ce modèle pédagogique utilise des signaux simulés et ne reçoit aucune donnée en direct d’une usine.",
     feat_1_title: "Bascule Fluide 2D CAD / 3D Salle Blanche",
     feat_1_desc:
-      "Basculez instantanément entre le plan d'étage architectural et la salle blanche 3D avec sol surélevé perforé et zone de photolithographie ambrée.",
+      "Passez du plan 2D à la maquette 3D pour découvrir le plancher surélevé et la zone de lithographie sous lumière jaune.",
     feat_2_title: "Catalogue OEM avec sources",
     feat_2_desc:
       "Consultez les dimensions et les vues disponibles. Les indications de source distinguent les valeurs confirmées des estimations.",
     feat_3_title: "Moteur de Rendement en Cascade",
     feat_3_desc:
-      "Modèle physique de substitution reliant pureté des matériaux, vieillissement et temps d'attente au rendement global et à la capacité mensuelle (WPM).",
+      "Simulez l’effet de la pureté des matériaux, du vieillissement des équipements et des temps d’attente sur le rendement des plaquettes et la capacité mensuelle.",
     feat_4_title: "Télémétrie SECS/GEM simulée et FDC",
     feat_4_desc:
       "Simulez une panne et observez les courbes des capteurs lors des changements d’état SEMI E10.",
@@ -4435,7 +4442,7 @@ const I18N_DICTIONARY = {
     stack_yms_cta: "Lancer l'analyse de carte de plaquette",
     stack_banner_title:
       "Carte interactive de plaquettes 300 mm & classificateur de défauts spatiaux",
-    stack_banner_badge: "DÉMO EN DIRECT",
+    stack_banner_badge: "SIMULATION",
     stack_banner_desc:
       "Testez les signatures de défauts (anneau, centre, rayure, donut), comparez les modèles de Poisson et Murphy, et inspectez les journaux STDF.",
     stack_banner_btn_yms: "Ouvrir la carte de plaquette YMS",
@@ -4490,7 +4497,7 @@ const I18N_DICTIONARY = {
       "Exécution ISA-95 niveau 3 avec normes SEMI E40/E87/E90/E94, suivi FOUP et dispatching.",
     stack_spc_title: "Contrôle statistique des procédés (SPC/FDC)",
     stack_spc_desc:
-      "Cartes de contrôle de Shewhart, règles de Nelson, Cp/Cpk en temps réel et détection d'anomalies.",
+      "Explorez les cartes de Shewhart, les huit règles de Nelson, le calcul des indices Cp et Cpk et la détection des anomalies à partir de données de capteurs simulées.",
     stack_yms_title: "Gestion du rendement (YMS) & Cartes de défauts",
     stack_yms_desc:
       "Motifs de défauts WM-811K, cartes de plaquettes 300 mm, analyse STDF V4 et modèles de rendement.",
@@ -4655,6 +4662,7 @@ const I18N_DICTIONARY = {
     home_description:
       "Una fab produce circuiti integrati su wafer di silicio. SemiconFab è una piattaforma per la didattica e la ricerca. Segui il percorso di un wafer in un modello 3D di una fab da 300 mm.",
     home_fab_guide: "Che cos’è una fab di semiconduttori?",
+    home_language: "Lingua",
     home_enter: "Entra nella fab 3D",
     home_catalog: "Cerca attrezzature",
     home_osat: "Assemblaggio e test ↗",
@@ -4675,16 +4683,16 @@ const I18N_DICTIONARY = {
     stat_amhs: "Logistica Automatizzata OHT a Doppio Anello",
     feat_title: "Funzionalità Chiave del Digital Twin",
     feat_subtitle:
-      "Unire la struttura fisica della camera bianca con la fisica dei processi di fabbricazione",
+      "Il modello didattico usa segnali simulati, non dati in tempo reale di una fabbrica.",
     feat_1_title: "Passaggio Fluido 2D CAD / 3D Spaziale",
     feat_1_desc:
-      "Passa istantaneamente tra planimetria architettonica e camera bianca 3D con pavimento forato e baia di litografia a luce ambrata.",
+      "Passa dalla planimetria 2D al modello 3D per esplorare il pavimento rialzato e la zona di litografia a luce ambrata.",
     feat_2_title: "Catalogo OEM con fonti",
     feat_2_desc:
       "Consulta le dimensioni e i prospetti disponibili. Le indicazioni sulle fonti distinguono i dati confermati dalle stime.",
     feat_3_title: "Modello di Resa a Cascata (Cascading Yield)",
     feat_3_desc:
-      "Modello predittivo che calcola l'impatto della purezza dei materiali, usura e tempi di attesa sulla resa finale e capacità mensile.",
+      "Simula come la purezza dei materiali, l’usura dei macchinari e i tempi di attesa influiscono sulla resa dei wafer e sulla capacità mensile.",
     feat_4_title: "Telemetria SECS/GEM simulata e FDC",
     feat_4_desc:
       "Simula un guasto e osserva le curve dei sensori mentre le macchine cambiano stato secondo SEMI E10.",
@@ -4852,7 +4860,7 @@ const I18N_DICTIONARY = {
     stack_yms_cta: "Avvia analisi mappa wafer",
     stack_banner_title:
       "Mappa wafer interattiva da 300 mm e classificatore difetti spaziali",
-    stack_banner_badge: "DEMO LIVE",
+    stack_banner_badge: "SIMULAZIONE",
     stack_banner_desc:
       "Testa impronte di difetti ad anello, centro, graffio e ciambella, confronta i calcoli di resa di Poisson e Murphy e ispeziona i log STDF.",
     stack_banner_btn_yms: "Apri mappa wafer YMS",
@@ -4905,7 +4913,7 @@ const I18N_DICTIONARY = {
       "Esecuzione ISA-95 Livello 3 con standard SEMI E40/E87/E90/E94, tracciamento FOUP e dispacciamento.",
     stack_spc_title: "Controllo statistico di processo (SPC/FDC)",
     stack_spc_desc:
-      "Carte di controllo di Shewhart, regole di Nelson, Cp/Cpk in tempo reale e rilevamento anomalie camera.",
+      "Esplora le carte di Shewhart, le otto regole di Nelson, il calcolo di Cp e Cpk e il rilevamento delle anomalie con dati simulati dei sensori.",
     stack_yms_title: "Gestione della resa (YMS) & Difetti spaziali",
     stack_yms_desc:
       "Pattern di difetti WM-811K, mappe die da 300 mm, parsing datalog STDF V4 e modelli di resa.",
@@ -5070,6 +5078,7 @@ const I18N_DICTIONARY = {
     home_description:
       "Una fábrica de semiconductores produce circuitos integrados sobre obleas de silicio. En SemiconFab, una plataforma de enseñanza e investigación, puedes seguir una oblea de 300 mm en una fábrica virtual en 3D.",
     home_fab_guide: "¿Qué es una fábrica de semiconductores?",
+    home_language: "Idioma",
     home_enter: "Entrar en la fábrica 3D",
     home_catalog: "Buscar equipos",
     home_osat: "Encapsulado y pruebas ↗",
@@ -5090,16 +5099,16 @@ const I18N_DICTIONARY = {
     stat_amhs: "Logística OHT Automatizada de Doble Bucle",
     feat_title: "Capacidades Clave del Gemelo Digital",
     feat_subtitle:
-      "Conectando la arquitectura de sala limpia con la física microscópica de fabricación",
+      "El modelo didáctico utiliza señales simuladas, no datos en directo de una fábrica.",
     feat_1_title: "Alternancia Fluida 2D CAD / 3D Espacial",
     feat_1_desc:
-      "Cambie al instante entre el plano arquitectónico y la sala limpia 3D con suelo técnico perforado y bahía de litografía ámbar.",
+      "Pasa del plano 2D al modelo 3D para ver el suelo elevado y la zona de litografía con iluminación ámbar.",
     feat_2_title: "Catálogo de equipos OEM con fuentes",
     feat_2_desc:
       "Consulta las dimensiones y los alzados disponibles. Las etiquetas de origen distinguen los valores confirmados de las estimaciones.",
     feat_3_title: "Motor de Rendimiento en Cascada (Cascading Yield)",
     feat_3_desc:
-      "Modelo sustituto de física que proyecta el impacto de la pureza de materiales, desgaste y tiempos de espera en el rendimiento y capacidad mensual.",
+      "Simula cómo afectan la pureza de los materiales, el desgaste de los equipos y los tiempos de espera al rendimiento de las obleas y a la capacidad mensual.",
     feat_4_title: "Telemetría SECS/GEM simulada y FDC",
     feat_4_desc:
       "Simula un fallo y observa cómo cambian las señales de los sensores al cambiar el estado SEMI E10 del equipo.",
@@ -5265,7 +5274,7 @@ const I18N_DICTIONARY = {
     stack_yms_cta: "Iniciar análisis de mapa de obleas",
     stack_banner_title:
       "Mapa de obleas interactivo de 300 mm y clasificador de defectos espaciales",
-    stack_banner_badge: "DEMO EN VIVO",
+    stack_banner_badge: "SIMULACIÓN",
     stack_banner_desc:
       "Pruebe patrones de defectos de anillo, centro, rayón y donut, observe cálculos de rendimiento Poisson vs. Murphy e inspeccione registros STDF.",
     stack_banner_btn_yms: "Abrir mapa de obleas YMS",
@@ -5319,7 +5328,7 @@ const I18N_DICTIONARY = {
       "Ejecución ISA-95 Nivel 3 con normas SEMI E40/E87/E90/E94, seguimiento FOUP y despacho automatizado.",
     stack_spc_title: "Control estadístico de procesos (SPC/FDC)",
     stack_spc_desc:
-      "Gráficos de control Shewhart, reglas de Nelson, Cp/Cpk en tiempo real y detección de anomalías de cámara.",
+      "Explora los gráficos de Shewhart, las ocho reglas de Nelson, el cálculo de Cp y Cpk y la detección de anomalías con datos simulados de sensores.",
     stack_yms_title: "Gestión de rendimiento (YMS) y Defectos espaciales",
     stack_yms_desc:
       "Patrones de defectos WM-811K, mapas de chips de 300 mm, análisis STDF V4 y modelos de rendimiento.",

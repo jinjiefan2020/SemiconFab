@@ -14,7 +14,7 @@
     />
     <meta
       name="description"
-      content="Tour a 300 mm semiconductor fab in 3D. Follow a wafer through the cleanroom, browse 253 equipment models and explore what a fab costs to build."
+      content="Tour a simulated 300 mm semiconductor fab in 3D. Follow a wafer through the cleanroom, browse 253 equipment models and explore what a fab costs to build."
     />
     <meta name="author" content="SemiconFab.org Initiative" />
     <meta
@@ -46,7 +46,7 @@
     />
     <meta
       property="og:description"
-      content="Tour a 300 mm semiconductor fab in 3D. Follow a wafer through the cleanroom, browse 253 equipment models and explore what a fab costs to build."
+      content="Tour a simulated 300 mm semiconductor fab in 3D. Follow a wafer through the cleanroom, browse 253 equipment models and explore what a fab costs to build."
     />
     <meta property="og:image" content="https://semiconfab.org/og-image.png" />
     <meta
@@ -72,7 +72,7 @@
     />
     <meta
       name="twitter:description"
-      content="Tour a 300 mm semiconductor fab in 3D. Follow a wafer through the cleanroom, browse 253 equipment models and explore what a fab costs to build."
+      content="Tour a simulated 300 mm semiconductor fab in 3D. Follow a wafer through the cleanroom, browse 253 equipment models and explore what a fab costs to build."
     />
     <meta name="twitter:image" content="https://semiconfab.org/og-image.png" />
     <meta
@@ -146,14 +146,15 @@
             "url": "https://semiconfab.org/twin",
             "applicationCategory": "EngineeringApplication",
             "operatingSystem": "All Web Browsers (WebGL 2.0)",
-            "description": "Interactive 2D blueprint and 3D cleanroom digital twin simulation for 300mm advanced semiconductor wafer fabrication.",
+            "description": "Explore a 2D floor plan and a 3D model of a 300 mm fab. This teaching simulation uses no live production data.",
             "browserRequirements": "Requires WebGL support",
             "featureList": [
               "300mm Cleanroom FOUP Mini-Environment (ISO Class 1) Spatial Simulation",
               "Subfab MEP Piping X-Ray (UPW, Process Gas, Vacuum, Exhaust)",
               "Equipment models with source labels",
               "Simulated SECS/GEM telemetry and SEMI E10 equipment states",
-              "Level 4 YMS STDF Datalog Parsing and WM-811K Defect Heatmaps"
+              "Illustrative yield models and Cp/Cpk calculations using simulated data",
+              "STDF log examples and WM-811K defect heatmaps"
             ]
           },
           {
@@ -206,7 +207,7 @@
             "@id": "https://semiconfab.org/#homepage",
             "url": "https://semiconfab.org/",
             "name": "Inside a Semiconductor Fab: Interactive 3D Tour | SemiconFab",
-            "description": "Tour a 300 mm semiconductor fab in 3D. Follow a wafer through the cleanroom, browse 253 equipment models and explore what a fab costs to build.",
+            "description": "Tour a simulated 300 mm semiconductor fab in 3D. Follow a wafer through the cleanroom, browse 253 equipment models and explore what a fab costs to build.",
             "isPartOf": { "@id": "https://semiconfab.org/#website" },
             "about": { "@id": "https://semiconfab.org/#application" }
           }
@@ -1476,8 +1477,7 @@
             data-i18n="feat_subtitle"
             class="text-sm text-slate-600 dark:text-slate-400"
           >
-            Bridging physical cleanroom architecture with microscopic
-            semiconductor physics.
+            The teaching model uses simulated signals, not live data from a working fab.
           </p>
         </div>
 
@@ -1501,9 +1501,7 @@
                 data-i18n="feat_1_desc"
                 class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed"
               >
-                Instant toggle between architectural 2D floor plans and
-                high-precision 3D cleanroom digital twin with raised perforated
-                flooring and amber lithography core.
+                Switch from a 2D floor plan to a 3D model to see the raised floor and the amber-lit lithography area.
               </p>
             </div>
             <div
@@ -1572,9 +1570,7 @@
                 data-i18n="feat_3_desc"
                 class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed"
               >
-                Surrogate physics model linking material purity, equipment
-                aging, and inter-step queue times into real-time Fab yield and
-                monthly capacity.
+                See how material purity, tool aging and queue times affect simulated wafer yield and monthly capacity.
               </p>
             </div>
             <div
@@ -1747,8 +1743,7 @@
                 data-i18n="stack_spc_desc"
                 class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4"
               >
-                Shewhart control charts, Nelson 8 run rules, real-time Cp/Cpk
-                capability, and chamber sensor fault detection.
+                Explore Shewhart charts, the eight Nelson rules, Cp/Cpk calculations and fault detection using simulated sensor data.
               </p>
               <div
                 class="space-y-1.5 font-mono text-[11px] text-slate-700 dark:text-slate-300 bg-white/60 dark:bg-slate-900/60 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800"
@@ -1864,7 +1859,7 @@
               <span
                 data-i18n="stack_banner_badge"
                 class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
-                >LIVE DEMO</span
+                >SIMULATION</span
               >
             </h4>
             <p
@@ -2225,8 +2220,11 @@
       <div
         class="max-w-7xl mx-auto px-5 mt-4 pt-3 border-t border-slate-200/60 dark:border-slate-800/60 text-center sm:text-left text-[11px] text-slate-500 dark:text-slate-400"
       >
-        <p class="home-language"><label>Language / 语言 <select id="home-language"></select></label></p>
+        <p class="home-language">
+          <label><span data-i18n="home_language">Language</span> <select id="home-language"></select></label>
+        </p>
         <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem 1rem;margin-bottom:.5rem">
+          <a href="/semiconductor-fab" data-i18n="home_fab_guide" class="font-semibold underline underline-offset-2 text-slate-700 dark:text-slate-300">What is a semiconductor fab?</a>
           <a href="https://github.com/jinjiefan2020/mimac2026">MIMAC-2026 · GitHub</a>
           <a href="https://github.com/jinjiefan2020/semiconfab-equipment-schema">Equipment Schema · GitHub</a>
           <span>SemiconFab.org v2.0</span>
@@ -2288,6 +2286,8 @@
           history.replaceState({}, "", url);
           setLanguage(picker.value);
           window.SemiconSiteNav.refresh();
+          // The shared navigation has only two locales; keep the page’s full language tag.
+          document.documentElement.lang = currentLang;
         });
         initI18n();
         picker.value = currentLang;
