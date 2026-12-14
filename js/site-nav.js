@@ -24,7 +24,7 @@
       navGuideTitle: "User Guide · Platform Walkthrough",
       // Dropdown & Drawer items
       twinFab: "300mm Fab Twin",
-      twinFabDesc: "Class 1 Cleanroom & Subfab Twin (121 Tools)",
+      twinFabDesc: "Cleanroom & Subfab Model (121 Tools)",
       twinMega: "3nm Mega Fab Concept (3,000 Tools)",
       twinMegaDesc: "Conceptual Layout Model · 50k WSPM Dual-Phase Fab",
       twinOsat: "OSAT Packaging & Test Twin",
@@ -48,6 +48,7 @@
       fabCapex: "Capex Estimator",
       fabCapexDesc: "Bottom-up interactive estimator",
 
+      fabGuide: "What is a semiconductor fab?",
       deviceLibrary: "3D Device Library",
       finfet: "FinFET",
       finfetDesc: "Tri-Gate RMG Architecture (14nm/7nm)",
@@ -98,7 +99,7 @@
       navGuideTitle: "使用指南 · 平台全景操作手册",
       // Dropdown & Drawer items
       twinFab: "300mm洁净室孪生",
-      twinFabDesc: "ISO 1级洁净室与次层动力系统 (121台)",
+      twinFabDesc: "洁净室与厂务层模型（121 台机台）",
       twinMega: "3nm 概念超级晶圆厂 (3,000机台)",
       twinMegaDesc: "概念布局推演示意模型 (Conceptual Layout Model)",
       twinOsat: "封测厂数字孪生",
@@ -122,6 +123,7 @@
       fabCapex: "总投资测算器",
       fabCapexDesc: "自底向上交互式测算器",
 
+      fabGuide: "什么是半导体晶圆厂？",
       deviceLibrary: "3D器件库",
       finfet: "FinFET",
       finfetDesc: "三维鳍式场效应晶体管 (14nm/7nm)",
@@ -264,6 +266,7 @@
     ].includes(cur);
     const isCostActive = ["fab-cost", "fab-capex"].includes(cur);
     const isLearnActive = [
+      "semiconductor-fab",
       "finfet",
       "gaa",
       "dram",
@@ -382,6 +385,9 @@
                 <svg class="sc-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
               <div class="sc-dropdown-panel">
+                <a href="/semiconductor-fab" class="sc-dropdown-item ${cur === "semiconductor-fab" ? "active" : ""}">
+                  <span class="sc-dropdown-title">${t.fabGuide}</span>
+                </a>
                 <div class="sc-dropdown-header" style="padding: 6px 12px; font-size: 11px; font-weight: 700; color: var(--sc-text-dim); text-transform: uppercase; letter-spacing: 0.05em;">
                   ${t.deviceLibrary}
                 </div>
@@ -539,6 +545,9 @@
         <!-- 4. Learn -->
         <div class="sc-drawer-section">
           <div class="sc-drawer-heading">${t.navLearn}</div>
+          <a href="/semiconductor-fab" class="sc-drawer-link ${cur === "semiconductor-fab" ? "active" : ""}">
+            <span>${t.fabGuide}</span>
+          </a>
           <a href="/finfet" class="sc-drawer-link ${cur === "finfet" ? "active" : ""}">
             <span>${t.finfet}</span>
           </a>

@@ -154,6 +154,7 @@
 
       .header-actions {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: 12px;
       }
@@ -1130,10 +1131,11 @@
             <span class="tag">Schema v1.0</span>
           </h1>
           <p id="ui-subtitle">
-            Open Semiconductor Equipment Catalog · 167 Migrated Records
+            Semiconductor Equipment Catalog · 253 Records (167 FAB · 86 OSAT)
           </p>
         </div>
         <div class="header-actions">
+          <a id="ui-fab-guide" href="/semiconductor-fab" style="color:var(--sc-text-link);font-size:.875rem">What is a semiconductor fab?</a>
           <label class="file-input-label" title="Load custom catalog.json">
             <svg
               width="14"
@@ -1177,15 +1179,15 @@
       <div class="stats-bar">
         <div class="stat-pill">
           <span id="ui-stat-total-label">Total Listings:</span>
-          <strong id="stat-total">167</strong>
+          <strong id="stat-total">253</strong>
         </div>
         <div class="stat-pill l1">
           <span id="ui-stat-l1-label">L1 Complete:</span>
-          <strong id="stat-l1">8</strong>
+          <strong id="stat-l1">9</strong>
         </div>
         <div class="stat-pill draft">
           <span id="ui-stat-draft-label">Draft / Incomplete:</span>
-          <strong id="stat-draft">114</strong>
+          <strong id="stat-draft">244</strong>
         </div>
       </div>
 
@@ -21953,7 +21955,7 @@
       const I18N = {
         en: {
           subtitle:
-            "Open Semiconductor Equipment Catalog · 253 Records (167 FAB · 86 OSAT)",
+            "Semiconductor Equipment Catalog · 253 Records (167 FAB · 86 OSAT)",
           loadJson: "Load catalog.json",
           domainAll: "All Equipment",
           domainFab: "Front-end FAB",
@@ -22038,7 +22040,7 @@
           },
         },
         zh: {
-          subtitle: "半导体设备开放名录 · 253 条收录机台 (167台晶圆前道 · 86台封测后道)",
+          subtitle: "半导体设备目录 · 253 款设备（167 款 FAB · 86 款 OSAT）",
           loadJson: "加载外部 catalog.json",
           domainAll: "全部设备 (FAB + OSAT)",
           domainFab: "前道晶圆制造 (FAB)",
@@ -22185,7 +22187,9 @@
 
       // Load initial data
       function initData() {
-        if (window.semiconGetLang) {
+        if (window.SemiconSiteNav) {
+          currentLang = window.SemiconSiteNav.getLang();
+        } else if (window.semiconGetLang) {
           currentLang = window.semiconGetLang();
         }
 
@@ -22326,6 +22330,8 @@
           titleEl.textContent = currentLang === "zh" ? "半导体设备全名录" : "Equipment Catalog";
         }
         document.getElementById("ui-subtitle").textContent = t.subtitle;
+        document.getElementById("ui-fab-guide").textContent =
+          currentLang === "zh" ? "什么是半导体晶圆厂？" : "What is a semiconductor fab?";
         document.getElementById("ui-load-json").textContent = t.loadJson;
         document.getElementById("ui-stat-total-label").textContent =
           t.statTotal;

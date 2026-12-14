@@ -1591,11 +1591,11 @@
         </a>
         <div class="flex flex-col justify-center">
           <h1
-            class="text-[11px] font-bold text-slate-900 tracking-tight whitespace-nowrap cursor-help leading-tight"
-            data-i18n="twin_header_title"
-            title="Concept &amp; catalog twin sandbox with balanced pilot line ratios; machine count is significantly lower than actual megafabs"
+            class="text-[11px] font-bold text-slate-900 tracking-tight whitespace-nowrap leading-tight"
           >
-            300mm Semiconductor Fab
+            <a href="/semiconductor-fab" data-i18n="twin_header_title"
+              title="Concept &amp; catalog twin sandbox with balanced pilot line ratios; machine count is significantly lower than actual megafabs"
+              class="underline decoration-dotted underline-offset-2 hover:decoration-solid">300mm Semiconductor Fab</a>
           </h1>
           <span
             class="text-[8.5px] font-semibold text-emerald-600 dark:text-emerald-400 tracking-tight whitespace-nowrap leading-none mt-0.5"
@@ -23822,6 +23822,8 @@
               if (typeof openOemDatabaseModal === "function") {
                 openOemDatabaseModal();
               }
+            } else if (modalParam === "wafer" && !waferFollowState.isActive) {
+              toggleWaferFollowPanel();
             } else if (modalParam === "yms") {
               toggleWaferMapModal(true);
             } else if (modalParam === "arch") {

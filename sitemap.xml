@@ -1,16 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <!-- Homepage: Open Semiconductor Fab Digital Twin Landing Page -->
+  <!-- Homepage: Semiconductor fab digital twin -->
   <url>
     <loc>https://semiconfab.org/</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://semiconfab.org/" />
   </url>
 
-  <!-- 3D/2D Digital Twin Interactive Cleanroom & Subfab -->
+  <!-- Semiconductor fab explainer -->
+  <url>
+    <loc>https://semiconfab.org/semiconductor-fab</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://semiconfab.org/semiconductor-fab" />
+  </url>
+
+  <!-- 3D FinFET device -->
   <url>
     <loc>https://semiconfab.org/finfet</loc>
     <lastmod>2026-10-26</lastmod>
@@ -58,7 +65,7 @@
   <!-- 3D/2D Digital Twin Interactive Cleanroom & Subfab -->
   <url>
     <loc>https://semiconfab.org/twin</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://semiconfab.org/twin" />
@@ -94,7 +101,7 @@
   <!-- 253 OEM Equipment Catalog -->
   <url>
     <loc>https://semiconfab.org/catalog-demo</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://semiconfab.org/catalog-demo" />
@@ -148,7 +155,7 @@
   <!-- Fab Construction Costs: What's Beyond the Equipment -->
   <url>
     <loc>https://semiconfab.org/fab-cost</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://semiconfab.org/fab-cost" />
@@ -175,7 +182,7 @@
   <!-- Fab Operations: Unified Architecture & Topic Map Overview -->
   <url>
     <loc>https://semiconfab.org/fab-operations</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://semiconfab.org/fab-operations" />

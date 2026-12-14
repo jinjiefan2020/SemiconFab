@@ -20,12 +20,18 @@
   margin: 0 0 18px;
 }
 
+.home-intro {
+  container-type: inline-size;
+}
+
 .home-hero h1 {
-  font: 800 clamp(2.25rem, 4.4vw, 4.45rem)/1.05 Manrope, system-ui, sans-serif;
+  font: 800 clamp(1.75rem, 3.6vw, 3.5rem)/1.08 Manrope, system-ui, sans-serif;
+  font-size: clamp(1.75rem, 10.7cqi, 3.5rem);
   letter-spacing: -.05em;
   color: var(--ink);
   margin: 0;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .home-description {
@@ -44,8 +50,11 @@
 
 .home-actions a {
   display: inline-flex;
+  flex-grow: 1;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  text-decoration: none;
   min-height: 44px;
   padding: 8px 16px;
   font-weight: 800;
@@ -67,6 +76,11 @@
 .home-actions .home-secondary {
   background: var(--surface);
   color: var(--ink);
+}
+
+.home-actions .home-secondary:hover {
+  color: var(--accent-ink);
+  border-color: var(--accent);
 }
 
 .home-twins {

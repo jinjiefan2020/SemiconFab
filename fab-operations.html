@@ -719,6 +719,8 @@
         One map for fab operations: what exists, what is planned, and where to start — as a teaching overview.
       </p>
 
+      <p><a href="/semiconductor-fab" class="sc-inline-link" data-i18n="home_fab_guide">What is a semiconductor fab?</a></p>
+
       <!-- Permanent Honest Banner (Non-dismissible) -->
       <section class="fo-honest-banner" aria-label="Teaching Platform Disclaimer">
         <div class="fo-honest-banner-title">
@@ -1727,6 +1729,10 @@
         // Language synchronization helper
         function syncPageLanguage(lang) {
           const isZh = lang === "zh" || lang === "zh-CN";
+          const guideLink = document.querySelector('[data-i18n="home_fab_guide"]');
+          if (guideLink && typeof I18N_DICTIONARY !== "undefined") {
+            guideLink.textContent = I18N_DICTIONARY[isZh ? "zh-CN" : "en"].home_fab_guide;
+          }
           // Update Page Title
           document.title = isZh
             ? "晶圆厂运营总览 · Fab Operations — SemiconFab.org"

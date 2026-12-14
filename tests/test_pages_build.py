@@ -122,3 +122,52 @@ def test_output_is_fresh_and_never_overlaid(tmp_path):
             pages.build(dict.fromkeys(POLICY.splitlines(), b"ok"), out, archive)
     assert (old / "extra").read_bytes() == b"keep"
     assert not (tmp_path / "new").exists()
+
+
+def test_fab_guide_is_discoverable_in_filtered_build():
+    from xml.etree import ElementTree
+    from check_site import Document, ORIGIN
+
+    files = pages.collect()
+    route = "/semiconductor-fab"
+    canonical = ORIGIN.rstrip("/") + route
+    sitemap = ElementTree.fromstring(files["sitemap.xml"])
+    assert [loc.text for loc in sitemap.findall(".//{*}loc")].count(canonical) == 1
+    guide = files["semiconductor-fab.html"].decode()
+    assert f'<link rel="canonical" href="{canonical}"' in guide
+    assert canonical in files["llms.txt"].decode()
+    assert guide.count("<h1>") == 1
+    assert guide.count("<details>") == 6
+    assert '/twin?modal=wafer' in guide
+    assert b'modalParam === "wafer"' in files["twin.html"]
+
+    doc = Document()
+    doc.feed(guide)
+    for page in ("index", "twin", "catalog-demo", "fab-operations", "fab-cost"):
+        referrer = Document()
+        referrer.feed(files[page + ".html"].decode())
+        assert route in referrer.links, page
+        assert ("/" if page == "index" else "/" + page) in doc.links
+    assert files["js/site-nav.js"].count(b'href="/semiconductor-fab"') >= 2  # desktop and mobile
+
+
+def test_fab_guide_examples_match_current_datasets():
+    import json
+
+    catalog = json.loads((ROOT / "catalog.json").read_bytes())
+    osat = sum(item["category"].startswith("osat_") for item in catalog)
+    guide = (ROOT / "semiconductor-fab.html").read_text()
+    catalog_page = (ROOT / "catalog-demo.html").read_text()
+    l1 = sum(item["conformance_level"] == "L1" for item in catalog)
+    drafts = sum(item["conformance_level"] == "draft" for item in catalog)
+    for key, count in (("total", len(catalog)), ("l1", l1), ("draft", drafts)):
+        assert f'id="stat-{key}">{count}</strong>' in catalog_page
+    categories = len({item["category"] for item in catalog})
+    assert f"{len(catalog)} models across {categories} categories" in guide
+    assert f"{len(catalog) - osat} in the FAB collection and {osat} in OSAT" in guide
+    assert f"{l1} meet the " in guide and f"{drafts} are drafts" in guide
+    routes = json.loads((ROOT / "benchmark/routes.json").read_bytes())["products"]
+    a, b, c = (len(routes[product]["route"]) for product in "ABC")
+    assert f"{a}, {b} and {c} steps" in guide
+    visits = [step["step"] for step in routes["A"]["route"] if step["tool_group"] == "TG01_LITHO"]
+    assert visits[:3] == [6, 14, 18] and "6, 14 and 18" in guide

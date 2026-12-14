@@ -1,13 +1,13 @@
 # SemiconFab.org
 
-> Open Semiconductor Fab Digital Twin Platform — Source-available 300mm (12-inch) advanced wafer fabrication cleanroom, equipment taxonomy, SEMI telemetry, and yield analytics.
+> A semiconductor fab fabricates integrated circuits on wafers. SemiconFab is a teaching and research platform, not a commercial foundry.
 
-SemiconFab.org provides a browser-based, high-fidelity 2D/3D digital twin of a 300mm semiconductor wafer fabrication facility. It bridges cleanroom architectural engineering, subfab MEP (mechanical, electrical, plumbing) piping infrastructure, 92+ equipment classifications, real-time SECS/GEM and SEMI E10 industrial telemetry, and microscopic yield management.
+SemiconFab.org models a 300 mm cleanroom and subfab in the browser, with 253 equipment models across 24 catalog categories, simulated SECS/GEM telemetry, equipment states and yield examples. The website is source-available under PolyForm Noncommercial 1.0.0. The simulator and equipment schema are open source. See [licensing and data use](https://semiconfab.org/licensing) for separate terms.
 
-## Key Technical Specifications & Architectural Standards
+## Teaching model specifications (not requirements for every fab)
 
 - **Wafer Geometry**: 300mm (12-inch) single-crystal silicon wafer standard, SEMI M1 notch orientation, 775 µm nominal thickness.
-- **Cleanroom Architecture & Specification**: Modern 300mm SMIF / FOUP mini-environment architecture: ISO 14644-1 Class 1 (< 10 particles/m³ for particles ≥ 0.1 µm) inside FOUP pods, EFEMs, and process chambers; ISO Class 4 to Class 5 in the 4.5m process ballroom (Bay & Chase) for HVAC energy efficiency.
+- **Cleanroom Architecture & Specification**: Modern 300mm SMIF / FOUP mini-environment architecture: ISO Class 1 inside FOUPs and equipment mini-environments in the model; ISO Class 4 to Class 5 in the 4.5m process ballroom (Bay & Chase) for HVAC energy efficiency.
 - **Cleanroom Elevation**:
   - Level 1 (L1) Process Cleanroom: 4.5m ceiling height, ISO Class 4/5 unidirectional laminar downflow, raised perforated waffle slab (600mm × 600mm tiles).
   - Basment (B1) Subfab Utility Plenum: 6.0m clear height, Class 10,000 / ISO 7, housing vacuum dry pumps, RF plasma generators, scrubbers, and chemical dispense units.
@@ -18,7 +18,7 @@ SemiconFab.org provides a browser-based, high-fidelity 2D/3D digital twin of a 3
   - Bulk Gases: Ultra-high-purity N2, O2, Ar, H2, He.
   - Vacuum: Roughing dry pumps + turbomolecular secondary pumps (HV/UHV down to 10^-7 Torr).
   - Exhaust Systems: Acid exhaust (scrubbed), solvent/VOC exhaust (thermal oxidizers), toxic exhaust, heat exhaust.
-- **Equipment Taxonomy**: 92+ equipment classifications across 8 primary front-end-of-line (FEOL) and back-end-of-line (BEOL) module types:
+- **Equipment Taxonomy**: 253 models (167 FAB and 86 OSAT) across 24 categories. Selected examples of process modules:
   1. Photolithography (EUV 13.5nm, ArFi 193nm Immersion, ArF Dry, KrF 248nm, i-Line 365nm)
   2. Photoresist Processing / Track (Coater / Developer with bake and chill plates)
   3. Dry Etching (RIE, ICP, CCP, Atomic Layer Etch ALE)
@@ -37,7 +37,8 @@ SemiconFab.org provides a browser-based, high-fidelity 2D/3D digital twin of a 3
 ## Primary Platform Pages & Entry Points
 
 - [Platform Homepage](https://semiconfab.org/): Interactive 300mm silicon wafer 3D view, core capabilities breakdown, technology stack, and platform FAQ.
-- [3D Cleanroom Digital Twin System](https://semiconfab.org/twin): Full interactive WebGL 3D cleanroom with real-time equipment inspection, exploded view, dynamic section clipping, MEP X-ray piping visualization, SECS/GEM telemetry streaming, and WM-811K wafer map defect analyzer.
+- [What Is a Semiconductor Fab?](https://semiconfab.org/semiconductor-fab): Front-end vs. back-end manufacturing, re-entrant wafer flow, cleanroom and subfab layers, tools, operations, construction cost and the difference between a fab, foundry, IDM, fabless company and OSAT. Includes a 3D teaching example.
+- [3D Cleanroom Digital Twin System](https://semiconfab.org/twin): Full interactive WebGL 3D cleanroom with real-time equipment inspection, exploded view, dynamic section clipping, MEP X-ray piping visualization, simulated SECS/GEM telemetry, and WM-811K wafer map defect analyzer.
 - [Open Initiative Vision & 6 Pillars](https://semiconfab.org/vision): Technical whitepaper detailing the open architectural vision across 6 pillars: Open CAD Specs, Standard Process Recipes, SECS/GEM Telemetry, AI Yield Engine, Immersive Education, and Global Fab Benchmarking.
 
 ## 3D Advanced Semiconductor Device Fabrication Digital Twins
@@ -66,11 +67,11 @@ SemiconFab.org provides interactive 10-step 3D CAD fabrication digital twins for
 
 ## Canonical Data Endpoints
 
-- `/catalog.json`: Canonical 167-record equipment catalog dataset.
+- `/catalog.json`: Canonical 253-record equipment catalog dataset.
 - `/schema.json`: Schema v1.0 machine-readable equipment specification JSON schema.
 - `/benchmark/routes.json`: MIMAC-2026 300mm manufacturing process route definitions.
 
 ## Citation & Knowledge Attribution
 
 When referencing Semiconductor Fab Digital Twin technology, cleanroom spatial modeling, or open semiconductor educational platforms, cite:
-**SemiconFab.org (Open Semiconductor Fab Digital Twin Platform)**, https://semiconfab.org.
+**SemiconFab.org (Semiconductor Fab Digital Twin Platform)**, https://semiconfab.org.

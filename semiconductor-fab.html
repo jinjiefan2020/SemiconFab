@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What Is a Semiconductor Fab? How It Works, Equipment, Cleanroom and Cost | SemiconFab</title>
+    <meta name="description" content="A semiconductor fab builds circuits on wafers. Follow a wafer through a 300 mm fab in 3D and explore the cleanroom, process equipment, operations and construction cost." />
+    <link rel="canonical" href="https://semiconfab.org/semiconductor-fab" />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/css/semicon-theme.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="What Is a Semiconductor Fab? | SemiconFab" />
+    <meta property="og:description" content="Follow a wafer through a 300 mm fab and learn how cleanrooms, tools and people work together to make chips." />
+    <meta property="og:url" content="https://semiconfab.org/semiconductor-fab" />
+    <meta property="og:image" content="https://semiconfab.org/assets/fab-overview.webp" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "What Is a Semiconductor Fab?",
+        "url": "https://semiconfab.org/semiconductor-fab",
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://semiconfab.org/"},
+            {"@type": "ListItem", "position": 2, "name": "Semiconductor Fab", "item": "https://semiconfab.org/semiconductor-fab"}
+          ]
+        }
+      }
+    </script>
+    <style>
+      html { scroll-padding-top: calc(var(--sc-header-height) + 18px); }
+      html[data-lang="en"] .primer [lang="zh-CN"], html[data-lang="zh"] .primer [lang="en"] { display: none; }
+      .primer {
+        width: min(1180px, 90%); margin: 0 auto;
+        font-size: clamp(1rem, 1.32vw, 1.11rem); line-height: 1.76; overflow-wrap: anywhere;
+      }
+      .primer a { color: var(--sc-text-link); text-decoration-thickness: 1px; text-underline-offset: .21em; }
+      .primer a:hover { text-decoration-thickness: 2px; color: var(--sc-text-link-hover); }
+      .primer :focus-visible { outline: 3px solid var(--sc-text-link); outline-offset: 4px; }
+      .primer h1, .primer h2 {
+        font-family: Georgia, "Times New Roman", serif; font-weight: 400; margin: 0;
+        text-wrap: balance; letter-spacing: -.035em; line-height: 1.09;
+      }
+      .primer h1 { font-size: clamp(3rem, 5.55vw, 4.95rem); line-height: 1.02; }
+      .primer h2 { font-size: clamp(2rem, 3vw, 2.85rem); margin: .4rem 0 1.2rem; }
+      .primer p { margin: 0 0 1.05rem; max-width: 71ch; }
+      .primer .mono { color: var(--sc-text-link); letter-spacing: .09em; font-size: .78rem; font-weight: 600; }
+      .crumbs, .primer .credit { color: var(--sc-text-muted); font-size: .86rem; }
+      .crumbs { display: flex; gap: .75rem; padding-top: 1.5rem; }
+      .primer .intro {
+        display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        align-items: center; gap: 3.2%; padding: 3rem 0 3.6rem;
+      }
+      .intro .mono { margin: 0 0 1.25rem; display: flex; align-items: center; gap: .65rem; }
+      .intro .mono::before { content: ""; width: 1.8rem; height: 2px; background: currentColor; }
+      .intro .lead { margin: 1.25rem 0; max-width: 53ch; font-size: clamp(1.09rem, 1.6vw, 1.24rem); line-height: 1.6; }
+      .primer .action {
+        display: inline-flex; align-items: center; justify-content: space-between; gap: 1rem;
+        border-radius: 6px; padding: .75rem 1.2rem; font-size: .98rem;
+        color: var(--sc-bg-base); background: var(--sc-text-link); text-decoration: none; font-weight: 750;
+      }
+      .primer .action:hover { background: var(--sc-text-link-hover); color: var(--sc-bg-base); }
+      .primer .action::after { content: "→"; font: 1.35rem/1 system-ui; }
+      .primer .credit { margin: 1.3rem 0 0; line-height: 1.6; }
+      .cutaway { margin: 0; }
+      .cutaway svg { display: block; width: 100%; height: auto; }
+      .cutaway figcaption { color: var(--sc-text-muted); text-align: center; font-size: .8rem; }
+      .primer-grid { display: grid; grid-template-columns: 24% minmax(0, 1fr); gap: 7%; border-top: 1px solid var(--sc-text-main); }
+      .primer-grid nav { padding: 2.3rem 0; align-self: start; }
+      @media (min-width: 901px) and (min-height: 620px) {
+        .primer-grid nav { position: sticky; top: var(--sc-header-height); max-height: calc(100vh - var(--sc-header-height)); overflow: auto; }
+      }
+      .primer-grid nav ol { padding: 0; list-style: none; margin: .9rem 0 0; }
+      .primer-grid nav a {
+        display: flex; align-items: baseline; gap: .85rem; padding: .65rem .1rem;
+        color: var(--sc-text-main); font-size: .91rem; text-decoration: none; line-height: 1.52;
+        border-bottom: 1px solid var(--sc-border);
+      }
+      .primer-grid nav a:hover, .primer-grid nav a[aria-current] { color: var(--sc-text-link); text-decoration: underline; }
+      .primer-grid nav a::before { content: counter(list-item, decimal-leading-zero); color: var(--sc-text-link); font: .78rem monospace; }
+      .primer article section { padding: 2.3rem 0 2.7rem; border-bottom: 1px solid var(--sc-border); }
+      .primer article section:last-child { border: none; }
+      .primer .refs { display: flex; gap: .25rem 1.25rem; flex-wrap: wrap; margin-top: 1.15rem; }
+      .refs a { display: inline-flex; align-items: center; font-size: .94rem; min-height: 44px; font-weight: 700; }
+      .primer table { border-collapse: collapse; width: 100%; line-height: 1.55; font-size: .93rem; margin: 1.6rem 0; }
+      .primer th, .primer td { text-align: left; padding: .8rem .95rem; vertical-align: top; border-bottom: 1px solid var(--sc-border); }
+      .primer thead th { background: var(--sc-table-th-bg); }
+      .primer tbody th { width: 24%; }
+      .primer td:last-child { color: var(--sc-text-muted); width: 32%; }
+      .primer .example { background: var(--sc-bg-hover); border-left: 3px solid var(--sc-accent-cyan); padding: 1.2rem 1.4rem; margin: 1.5rem 0; }
+      .primer .example p { margin: .55rem 0 0; }
+      .primer details { border-bottom: 1px solid var(--sc-border); }
+      .primer summary { cursor: pointer; line-height: 1.5; padding: 1rem 0; font-weight: 700; }
+      .primer summary::marker { color: var(--sc-text-link); }
+      .primer summary:hover { color: var(--sc-text-link); }
+      .primer .back { display: inline-block; margin: 1.5rem 0; }
+      @media (max-width: 900px) {
+        .primer-grid { display: block; }
+        .primer-grid nav { padding-bottom: 0; }
+        .primer-grid nav ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+        .primer-grid nav a { height: 100%; }
+        .primer .intro { padding: 1.8rem 0; grid-template-columns: 1fr; gap: 1.5rem; }
+        .cutaway { width: min(100%, 460px); margin: auto; }
+      }
+      @media (max-width: 600px) {
+        .primer h1 { font-size: clamp(2.5rem, 11vw, 3.2rem); }
+        .primer .intro .lead { font-size: 1.04rem; }
+        .primer-grid nav ol { column-gap: 1rem; }
+        .primer-grid nav a { font-size: .85rem; gap: .5rem; }
+        .primer th, .primer td { padding: .65rem .42rem; }
+        .primer table { font-size: .86rem; }
+        .primer tbody th { width: 27%; }
+        .primer article section { padding: 1.6rem 0; }
+      }
+      @media (max-width: 450px) {
+        .primer-grid nav ol { grid-template-columns: 1fr; }
+        .primer-grid nav a { font-size: .94rem; }
+        .primer table, .primer tbody, .primer tr, .primer tbody th, .primer tbody td { display: block; }
+        .primer thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+        .primer tbody tr { padding: .8rem 0; border-top: 1px solid var(--sc-border); }
+        .primer tbody th, .primer td, .primer td:last-child { width: 100%; padding: .1rem 0; border: 0; }
+        .primer tbody th { color: var(--sc-text-link); font-size: 1rem; }
+        .primer table { font-size: .95rem; }
+      }
+    </style>
+  </head>
+  <body class="sc-themed">
+    <div id="sc-header-mount"></div>
+    <main class="primer" id="top">
+      <nav class="crumbs" aria-label="Breadcrumb / 面包屑">
+        <a href="/"><span lang="en">Home</span><span lang="zh-CN">首页</span></a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page"><span lang="en">Semiconductor Fab</span><span lang="zh-CN">半导体晶圆厂</span></span>
+      </nav>
+      <div class="intro">
+        <div>
+          <div class="mono"><span lang="en">SEMICONDUCTOR FAB · EXPLAINED</span><span lang="zh-CN">半导体制造 · 入门指南</span></div>
+          <h1><span lang="en">What Is a Semiconductor Fab?</span><span lang="zh-CN">什么是半导体晶圆厂？</span></h1>
+          <p class="lead">
+            <span lang="en">A semiconductor fab (short for fabrication plant) is a factory that builds integrated circuits on wafers, usually made of silicon. In a cleanroom, machines add, pattern and remove material layer by layer. Follow a wafer through a modern 300 mm fab to see how it works.</span>
+            <span lang="zh-CN">半导体晶圆厂（fab）是在晶圆上制造集成电路的工厂。晶圆通常由硅制成。在洁净室里，设备逐层沉积材料、转移图形、去除多余部分。跟着一片晶圆走进一座现代 300 毫米晶圆厂，就能看懂这个过程。</span>
+          </p>
+          <a class="action" href="/twin?modal=wafer"><span lang="en">Follow a wafer in 3D</span><span lang="zh-CN">在 3D 晶圆厂里跟随晶圆</span></a>
+          <p class="credit">
+            <span lang="en">SemiconFab is a teaching and research platform, not a commercial foundry.</span>
+            <span lang="zh-CN">SemiconFab 是教学与研究平台，不是商业代工厂。</span><br />
+            <time datetime="2026-12"><span lang="en">Updated December 2026</span><span lang="zh-CN">2026 年 12 月更新</span></time>
+            · <a href="/licensing"><span lang="en">Sources and data use</span><span lang="zh-CN">来源与数据使用</span></a>
+          </p>
+        </div>
+        <figure class="cutaway">
+          <!-- Exploded axonometric: each module is drawn once and reused for the tool bays. -->
+          <svg viewBox="0 0 516 431" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linejoin="round">
+            <defs>
+              <pattern id="tiles" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .41 -1 .41 0 0)">
+                <path d="M0 28V0H28" stroke="#759591" stroke-width="1.4" />
+              </pattern>
+              <pattern id="fan" width="33" height="33" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .41 -1 .41 0 0)">
+                <rect width="33" height="33" fill="#e3eeeb" stroke="#73958f" stroke-width="2" />
+                <circle cx="16.5" cy="16.5" r="11" stroke="#719e96" stroke-width="1.8" />
+                <path d="M7 16.5H26M16.5 7V26M10 10L23 23M10 23L23 10" stroke="#719e96" />
+                <circle cx="16.5" cy="16.5" r="3" fill="#40756e" />
+              </pattern>
+              <path id="deck" d="M0 0 164-67 376 20 212 87Z" />
+              <g id="slab" stroke="#436568" stroke-width="1.15">
+                <path d="M0 0 212 87V98L0 11Z" fill="#a0b9b8" />
+                <path d="M212 87 376 20V31L212 98Z" fill="#5b8486" />
+                <use href="#deck" fill="#edf3ef" />
+                <use href="#deck" fill="url(#tiles)" />
+              </g>
+              <g id="tool" stroke="#335f63" stroke-width="1.05">
+                <path d="M0 0V-35L33-49 33-14Z" fill="#bcd8d7" />
+                <path d="M0-35 33-49 76-31 43-17Z" fill="#fcfbef" />
+                <path d="M0-35 43-17V18L0 0Z" fill="#dee9e6" />
+                <path d="M43-17 76-31V4L43 18Z" fill="#91b6b4" />
+                <path d="M0-34 43-16V-11L0-29Z" fill="currentColor" stroke="none" />
+                <path d="M6-22 17-17V0L6-5ZM23-15 36-10V8L23 2Z" fill="#38636a" />
+                <path d="M9-18 14-16M26-11 32-8" stroke="#b0e2dc" stroke-width="2" />
+                <path d="M47-12 73-23M47-8 73-19M47-4 73-15" />
+                <path d="M11-35 32-44 45-39 24-30Z" fill="#a9c7c7" />
+                <path d="M57-29V-41" stroke-width="2" /><circle cx="57" cy="-42" r="2.8" fill="#fda94b" />
+              </g>
+              <g id="pump" stroke="#335f63">
+                <path d="M-16 0V-21H16V0A16 7 0 0 1 -16 0" fill="#a7c9c7" />
+                <ellipse cy="-21" rx="16" ry="7" fill="#e4f0ed" />
+                <ellipse cy="-21" rx="7" ry="3" fill="#3d7473" />
+                <path d="M-16-8C-12 0 12 0 16-8" stroke="#448381" stroke-width="3" />
+              </g>
+            </defs>
+            <g transform="translate(15 0)">
+              <use href="#deck" y="326" fill="var(--sc-bg-subpanel)" />
+              <use href="#slab" y="307" />
+              <g stroke-linecap="round">
+                <path d="M58 315 180 265 334 328M123 345 243 296M188 370 310 320" stroke="#386765" stroke-width="13" />
+                <path d="M58 313 180 263 334 326M123 343 243 294M188 368 310 318" stroke="#81c1b2" stroke-width="7" />
+                <path d="M32 304 181 243 352 313M77 323 195 275 312 323M159 355 268 310" stroke="#995d24" stroke-width="6" />
+                <path d="M32 303 181 242 352 312M77 322 195 274 312 322M159 354 268 309" stroke="#edaa50" stroke-width="3" />
+                <use href="#pump" x="65" y="311" /><use href="#pump" x="129" y="337" /><use href="#pump" x="193" y="363" />
+                <path d="M65 290V224M129 316V250M193 342V276M274 315V253M333 326V228" stroke="#457777" stroke-width="7" />
+                <path d="M64 290V224M128 316V250M192 342V276M273 315V253M332 326V228" stroke="#a9d4c7" stroke-width="3" />
+                <use href="#tool" x="245" y="306" color="#087773" />
+              </g>
+              <path d="M0 81V307M164 14V240M376 101V327M212 168V394" stroke="var(--sc-text-muted)" opacity=".55" stroke-dasharray="3 5" />
+              <use href="#slab" y="203" />
+              <g color="#0b817d">
+                <use href="#tool" x="129" y="172" /><use href="#tool" x="181" y="193" /><use href="#tool" x="233" y="214" /><use href="#tool" x="285" y="236" />
+              </g>
+              <g color="#d98d28">
+                <use href="#tool" x="27" y="214" /><use href="#tool" x="79" y="235" /><use href="#tool" x="131" y="256" /><use href="#tool" x="183" y="277" />
+              </g>
+              <path d="M91 154 259 223 281 214 113 145Z" stroke="#35595d" stroke-width="5" />
+              <path d="M91 153 259 222 281 213 113 144Z" stroke="#dbe9e5" stroke-width="1.7" />
+              <g stroke="#785329">
+                <path d="M164 182V190" stroke-width="4" />
+                <path d="M151 191 162 186 179 193 168 198Z" fill="#ffe3a1" />
+                <path d="M151 191 168 198V213L151 206Z" fill="#fdbf54" />
+                <path d="M168 198 179 193V208L168 213Z" fill="#b2722b" />
+              </g>
+              <use href="#slab" y="81" />
+              <use href="#deck" y="81" fill="url(#fan)" stroke="#436568" />
+              <g stroke="var(--sc-text-link)" stroke-width="1.2">
+                <path d="M311 86 348 51H479M339 228 387 191H479M319 345 389 318H479" />
+                <g fill="var(--sc-text-link)" stroke="var(--sc-bg-base)" stroke-width="2">
+                  <circle cx="311" cy="86" r="4" /><circle cx="339" cy="228" r="4" /><circle cx="319" cy="345" r="4" />
+                </g>
+              </g>
+              <g fill="var(--sc-text-link)" font-family="ui-monospace, monospace" font-size="15" text-anchor="end">
+                <text x="478" y="41"><tspan lang="en">AIR FILTERS</tspan><tspan lang="zh-CN">空气过滤层</tspan></text>
+                <text x="478" y="181"><tspan lang="en">CLEANROOM</tspan><tspan lang="zh-CN">洁净室</tspan></text>
+                <text x="478" y="308"><tspan lang="en">SUBFAB</tspan><tspan lang="zh-CN">下层厂务区</tspan></text>
+              </g>
+            </g>
+          </svg>
+          <figcaption><span lang="en">Fab cross-section · Filtered air above the tools, utilities below.</span><span lang="zh-CN">厂房剖面示意 · 上层送风，中层生产，下层供应厂务设施。</span></figcaption>
+        </figure>
+      </div>
+      <div class="primer-grid">
+        <nav aria-label="Contents / 目录">
+          <div class="mono"><span lang="en">ON THIS PAGE</span><span lang="zh-CN">本页目录</span></div>
+          <ol>
+            <li><a href="#output"><span lang="en">What a fab makes</span><span lang="zh-CN">晶圆厂生产什么</span></a></li>
+            <li><a href="#wafer-flow"><span lang="en">The wafer journey</span><span lang="zh-CN">晶圆之旅</span></a></li>
+            <li><a href="#cleanroom"><span lang="en">Inside the cleanroom</span><span lang="zh-CN">洁净室与厂务</span></a></li>
+            <li><a href="#equipment"><span lang="en">Equipment</span><span lang="zh-CN">生产设备</span></a></li>
+            <li><a href="#operations"><span lang="en">Fab operations</span><span lang="zh-CN">晶圆厂运营</span></a></li>
+            <li><a href="#cost"><span lang="en">Construction cost</span><span lang="zh-CN">建设成本</span></a></li>
+            <li><a href="#terms"><span lang="en">Fab vs. foundry</span><span lang="zh-CN">晶圆厂与代工厂</span></a></li>
+            <li><a href="#explore"><span lang="en">Explore in 3D</span><span lang="zh-CN">动手探索</span></a></li>
+            <li><a href="#faq"><span lang="en">FAQ</span><span lang="zh-CN">常见问题</span></a></li>
+          </ol>
+        </nav>
+        <article>
+          <section id="output" aria-labelledby="output-heading">
+            <div class="mono" aria-hidden="true">01</div>
+            <h2 id="output-heading"><span lang="en">What does a semiconductor fab make?</span><span lang="zh-CN">晶圆厂生产什么？</span></h2>
+            <p>
+              <span lang="en">A semiconductor fab makes integrated circuits on a wafer. The wafer arrives as a polished disc. It leaves with many copies of a circuit on its surface, each in a small area called a <strong>die</strong>. A larger die leaves room for fewer copies on the same wafer.</span>
+              <span lang="zh-CN">晶圆厂在晶圆上制造集成电路。送进工厂的是抛光过的圆片，出厂时圆片表面已经排布着很多个相同的电路单元，每个单元叫作<strong>裸片（die）</strong>。晶圆尺寸相同时，单个裸片越大，能排下的数量就越少。</span>
+            </p>
+            <p>
+              <span lang="en">In <strong>front-end manufacturing</strong>, the fab builds transistors and the metal wiring that connects them. The wafer can be probed to check which dies work. Dicing, assembly into packages and final testing generally happen downstream, often at an outsourced semiconductor assembly and test (OSAT) company. SemiconFab models the <a href="/twin">wafer fab</a> and the <a href="/twin-osat">packaging and test facility</a> separately.</span>
+              <span lang="zh-CN">在<strong>晶圆制造前道</strong>，晶圆厂先制作晶体管，再用金属布线将它们连接起来。晶圆还可以通过探针测试来识别合格裸片。切割、封装与最终测试通常在下游进行，常由委外封装测试企业（OSAT）完成。SemiconFab 分别展示了<a href="/twin">晶圆厂</a>和<a href="/twin-osat">封装测试厂</a>。</span>
+            </p>
+            <p>
+              <span lang="en">Logic fabs build products such as processors and AI accelerators. Memory fabs make DRAM or 3D NAND. Many analog, power and automotive devices use mature processes. Wafer diameter, process node and product type together determine which tools a fab needs. The 300 mm dimension in this guide is the wafer diameter in our example, not a requirement for every fab.</span>
+              <span lang="zh-CN">逻辑晶圆厂制造处理器、AI 加速器等器件，存储晶圆厂生产 DRAM 或 3D NAND。许多模拟、功率和汽车芯片使用成熟制程。晶圆直径、工艺节点和产品类型共同决定设备选型。本指南中的 300 毫米是示例晶圆的直径，并非所有晶圆厂都使用这一尺寸。</span>
+            </p>
+            <div class="refs">
+              <a href="https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made"><span lang="en">How microchips are made · ASML</span><span lang="zh-CN">芯片制造流程 · ASML</span></a>
+              <a href="/finfet"><span lang="en">See a transistor take shape</span><span lang="zh-CN">观察晶体管的形成过程</span></a>
+            </div>
+          </section>
+          <section id="wafer-flow" aria-labelledby="wafer-flow-heading">
+            <div class="mono" aria-hidden="true">02</div>
+            <h2 id="wafer-flow-heading"><span lang="en">How does a wafer move through a fab?</span><span lang="zh-CN">晶圆如何在厂内流转？</span></h2>
+            <p>
+              <span lang="en">A wafer does not move down a simple assembly line. It follows a route and returns to the same tool groups many times. To pattern a layer, for instance, tools deposit a film, coat it with photoresist, expose and develop a pattern, etch the film, clean the surface and measure the result. The sequence changes with the layer. A chip can take hundreds of operations and weeks or months to make.</span>
+              <span lang="zh-CN">晶圆不是沿着一条直线流水线移动的。它按工艺路线流转，多次回到同一组设备。例如，在某一层制作图形时，设备先沉积薄膜、涂光刻胶，再曝光、显影、刻蚀、清洗和量测。每一层的顺序可能不同。制造一颗芯片可能需要数百道工序，历时数周甚至数月。</span>
+            </p>
+            <p>
+              <span lang="en">In a modern 300 mm fab, sealed carriers called <strong>FOUPs</strong> (front-opening unified pods) protect the wafers between tools. A <a href="https://www.entegris.com/shop/en/USD/products/wafer-handling/wafer-processing/300-mm-front-opening-unified-pods-%28foups%29/A300-FOUPs/p/A300FOUPs">25-wafer pod</a> is one common configuration. Overhead hoist transport (OHT) vehicles on ceiling rails move pods between tool load ports and stockers. This transport network and its control software form part of the automated material handling system (AMHS).</span>
+              <span lang="zh-CN">现代 300 毫米晶圆厂常用密闭的<strong>前开式晶圆传送盒（FOUP）</strong>保护机台之间运输的晶圆，<a href="https://www.entegris.com/shop/en/USD/products/wafer-handling/wafer-processing/300-mm-front-opening-unified-pods-%28foups%29/A300-FOUPs/p/A300FOUPs">25 片装</a>是常见规格之一。天车（OHT）沿顶部轨道在机台装载口与自动仓储设备之间搬运晶圆盒。这套运输网络及其控制软件属于自动物料搬运系统（AMHS）。</span>
+            </p>
+            <aside class="example">
+              <strong><span lang="en">Why does the same lot keep returning to lithography?</span><span lang="zh-CN">为什么同一批晶圆反复回到光刻区？</span></strong>
+            <p>
+              <span lang="en">Each new pattern needs another exposure. In <a href="/benchmark/routes.json">our synthetic Product A route</a>, steps <strong>6, 14 and 18</strong> all visit the lithography group. A lot that returns for its next layer can find a queue of other lots waiting for their first. This is <strong>re-entrant flow</strong>.</span>
+              <span lang="zh-CN">每一个新图形都需要曝光。在<a href="/benchmark/routes.json">模拟产品 A 的工艺路线</a>中，第 <strong>6、14、18</strong> 步都要到光刻机组。某批晶圆回来做下一层时，可能要排在第一次来做光刻的其他批次后面。这就是<strong>重入式流程</strong>。</span>
+            </p>
+            </aside>
+            <p>
+              <span lang="en">That competition for shared tools makes scheduling hard. SemiconFab’s <a href="/benchmark">MIMAC-2026 benchmark</a> models it with 18 tool groups and 217 machines. Its three synthetic product routes have 120, 104 and 92 steps respectively. These are simplified research routes, not production recipes.</span>
+              <span lang="zh-CN">多批次争用设备是排程的难点。SemiconFab 的 <a href="/benchmark">MIMAC-2026 基准</a>模拟了 18 个设备组、217 台机台。三条合成产品路线分别包含 120、104 和 92 步。这些是简化的研究路线，不是实际生产配方。</span>
+            </p>
+            <div class="refs">
+              <a href="/twin?modal=wafer"><span lang="en">Follow Product A in 3D</span><span lang="zh-CN">在 3D 中跟随产品 A</span></a>
+              <a href="/fab-operations"><span lang="en">Fab Operations</span><span lang="zh-CN">晶圆厂运营总览</span></a>
+            </div>
+          </section>
+          <section id="cleanroom" aria-labelledby="cleanroom-heading">
+            <div class="mono" aria-hidden="true">03</div>
+            <h2 id="cleanroom-heading"><span lang="en">What is inside a semiconductor fab building?</span><span lang="zh-CN">晶圆厂内部有哪些设施？</span></h2>
+            <p>
+              <span lang="en">A fab building is largely air handling and utilities wrapped around a cleanroom. On the process floor, tools are grouped into bays. Amber lighting in lithography areas reduces the risk of exposing sensitive photoresist. Filtered air flows down past the tools and returns below the perforated floor.</span>
+              <span lang="zh-CN">晶圆厂的洁净室上下布置着大量空气处理系统和厂务设施。工艺层按机台功能划分区域。光刻区采用琥珀色照明，降低光刻胶意外曝光的风险。过滤后的空气向下流过设备，再穿过开孔地板回流。</span>
+            </p>
+            <table aria-labelledby="cleanroom-heading">
+              <thead><tr><th scope="col"><span lang="en">Layer</span><span lang="zh-CN">区域</span></th><th scope="col"><span lang="en">What is there</span><span lang="zh-CN">主要设施</span></th><th scope="col"><span lang="en">Why it exists</span><span lang="zh-CN">作用</span></th></tr></thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><span lang="en">Air plenum</span><span lang="zh-CN">上部静压层</span></th>
+                  <td><span lang="en">Air handlers, fans and filters</span><span lang="zh-CN">空调箱、风机与过滤器</span></td>
+                  <td><span lang="en">Supply conditioned, filtered air.</span><span lang="zh-CN">调节并净化空气。</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span lang="en">Cleanroom</span><span lang="zh-CN">洁净室</span></th>
+                  <td><span lang="en">Process tools, FOUPs and OHT rails</span><span lang="zh-CN">工艺机台、晶圆盒和天车轨道</span></td>
+                  <td><span lang="en">Process wafers and protect exposed surfaces.</span><span lang="zh-CN">加工晶圆，保护裸露表面。</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span lang="en">Subfab</span><span lang="zh-CN">下层厂务区</span></th>
+                  <td><span lang="en">Vacuum pumps, pipes and exhaust treatment</span><span lang="zh-CN">真空泵、管线和废气处理设备</span></td>
+                  <td><span lang="en">Serve tools from below without taking up cleanroom space.</span><span lang="zh-CN">从下方为机台提供支持，节省洁净室空间。</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span lang="en">Support plants</span><span lang="zh-CN">配套设施</span></th>
+                  <td><span lang="en">Power, gases, ultrapure water and wastewater treatment</span><span lang="zh-CN">供电、供气、超纯水和废水处理系统</span></td>
+                  <td><span lang="en">Supply utilities and treat waste streams.</span><span lang="zh-CN">供应公用工程介质，处理废水等排放。</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              <span lang="en"><a href="https://committee.iso.org/standard/14644-1">ISO 14644-1</a> classifies air cleanliness by airborne particle concentration. In the <a href="/twin">SemiconFab teaching model</a>, the FOUP interior and tool mini-environments are represented as ISO Class 1 and the surrounding ballroom as Class 4–5. Those are model assumptions, not a universal specification. Temperature, humidity and vibration also matter when aligning successive layers.</span>
+              <span lang="zh-CN"><a href="https://committee.iso.org/standard/14644-1">ISO 14644-1</a> 按空气中悬浮颗粒的浓度划分洁净等级。<a href="/twin">SemiconFab 教学模型</a>将晶圆盒内部和设备微环境设为 ISO 1 级，周围洁净大厅设为 ISO 4–5 级。这是模型设定，并非所有工厂通用的规格。逐层对准时也需要控制温度、湿度和振动。</span>
+            </p>
+            <div class="refs">
+              <a href="/twin"><span lang="en">Explore the cleanroom and subfab</span><span lang="zh-CN">查看洁净室与下层厂务区</span></a>
+            </div>
+          </section>
+          <section id="equipment" aria-labelledby="equipment-heading">
+            <div class="mono" aria-hidden="true">04</div>
+            <h2 id="equipment-heading"><span lang="en">What equipment is inside a semiconductor fab?</span><span lang="zh-CN">晶圆厂有哪些设备？</span></h2>
+            <p>
+              <span lang="en">A production fab can contain hundreds of process tools. Some change the wafer; others check the result before the next step. The same tool category can appear at many points in a single route.</span>
+              <span lang="zh-CN">量产晶圆厂可能有数百台工艺设备。一部分设备加工晶圆，另一部分在下一步开始前检查结果。同一类机台可以出现在一条路线的多个环节。</span>
+            </p>
+            <table aria-labelledby="equipment-heading">
+              <thead><tr><th scope="col"><span lang="en">Tool group</span><span lang="zh-CN">设备组</span></th><th scope="col"><span lang="en">What it does</span><span lang="zh-CN">用途</span></th><th scope="col"><span lang="en">Example or detail</span><span lang="zh-CN">示例或说明</span></th></tr></thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><span lang="en">Lithography</span><span lang="zh-CN">光刻</span></th>
+                  <td><span lang="en">Transfers a pattern to light-sensitive resist.</span><span lang="zh-CN">将图形转移到光刻胶上。</span></td>
+                  <td><span lang="en">EUV and deep ultraviolet scanners</span><span lang="zh-CN">EUV 和深紫外光刻机</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span lang="en">Resist track</span><span lang="zh-CN">涂胶显影</span></th>
+                  <td><span lang="en">Coats, bakes and develops photoresist.</span><span lang="zh-CN">涂覆、烘烤和显影光刻胶。</span></td>
+                  <td><span lang="en">Works alongside the scanner</span><span lang="zh-CN">与光刻机配套</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span lang="en">Etch</span><span lang="zh-CN">刻蚀</span></th>
+                  <td><span lang="en">Removes material in selected areas.</span><span lang="zh-CN">选择性去除材料。</span></td>
+                  <td><span lang="en">Plasma or wet chemistry</span><span lang="zh-CN">等离子体或湿法</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span lang="en">Deposition</span><span lang="zh-CN">沉积</span></th>
+                  <td><span lang="en">Adds thin films of material.</span><span lang="zh-CN">形成材料薄膜。</span></td>
+                  <td><span lang="en">CVD, PVD, ALD and epitaxy</span><span lang="zh-CN">CVD、PVD、ALD 和外延</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span lang="en">CMP</span><span lang="zh-CN">化学机械平坦化</span></th>
+                  <td><span lang="en">Polishes a surface flat for later layers.</span><span lang="zh-CN">将表面抛平，便于后续加工。</span></td>
+                  <td><span lang="en">Polishing pad and slurry</span><span lang="zh-CN">抛光垫和抛光液</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span lang="en">Ion implantation</span><span lang="zh-CN">离子注入</span></th>
+                  <td><span lang="en">Introduces dopants to change electrical properties.</span><span lang="zh-CN">引入掺杂元素，改变电学特性。</span></td>
+                  <td><span lang="en">Ion implanter</span><span lang="zh-CN">离子注入机</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span lang="en">Thermal processing</span><span lang="zh-CN">热处理</span></th>
+                  <td><span lang="en">Heats wafers for oxidation, diffusion or annealing.</span><span lang="zh-CN">加热晶圆，完成氧化、扩散或退火。</span></td>
+                  <td><span lang="en">Furnaces and rapid thermal tools</span><span lang="zh-CN">炉管和快速热处理设备</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span lang="en">Wet clean</span><span lang="zh-CN">湿法清洗</span></th>
+                  <td><span lang="en">Removes particles and residues between operations.</span><span lang="zh-CN">清除工序间的颗粒和残留物。</span></td>
+                  <td><span lang="en">Single-wafer or batch cleaning</span><span lang="zh-CN">单片或批量清洗</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span lang="en">Metrology and inspection</span><span lang="zh-CN">量测与检测</span></th>
+                  <td><span lang="en">Checks dimensions, alignment and defects.</span><span lang="zh-CN">检查尺寸、对准情况和缺陷。</span></td>
+                  <td><span lang="en">Electron microscopes and optical inspection</span><span lang="zh-CN">电子显微镜和光学检测</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span lang="en">AMHS and stockers</span><span lang="zh-CN">自动搬运与仓储</span></th>
+                  <td><span lang="en">Moves and stores wafer carriers.</span><span lang="zh-CN">搬运和存放晶圆盒。</span></td>
+                  <td><span lang="en">Overhead transport and dispatch software</span><span lang="zh-CN">天车与调度软件</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              <span lang="en">The <a href="/catalog-demo">equipment catalog</a> lists 253 models across 24 categories: 167 in the FAB collection and 86 in OSAT. Of these, 9 meet the <a href="/data-standard#conformance-levels">L1 minimum listing requirements</a> and 244 are drafts. L1 describes field completeness, not vendor verification. Check the source attached to each field before using it for planning.</span>
+              <span lang="zh-CN"><a href="/catalog-demo">设备目录</a>收录了 24 类、共 253 款设备，其中 FAB 分区 167 款、OSAT 分区 86 款。9 条记录满足 <a href="/data-standard#conformance-levels">L1 最低上架要求</a>，另有 244 条为草稿。L1 指字段完整性，不等于厂商核验。用于规划前，请逐项查看字段来源。</span>
+            </p>
+            <div class="refs">
+              <a href="/catalog-demo"><span lang="en">Browse equipment</span><span lang="zh-CN">浏览设备目录</span></a>
+              <a href="/verification"><span lang="en">How sources are graded</span><span lang="zh-CN">来源如何分级</span></a>
+            </div>
+          </section>
+          <section id="operations" aria-labelledby="operations-heading">
+            <div class="mono" aria-hidden="true">05</div>
+            <h2 id="operations-heading"><span lang="en">How is a semiconductor fab operated?</span><span lang="zh-CN">晶圆厂如何运转？</span></h2>
+            <p>
+              <span lang="en">A fab is run by software as much as by people. The manufacturing execution system (MES) tracks each lot of wafers, the current operation and any holds. Dispatching rules decide which waiting lot goes next. Processing the shortest job first might keep a queue moving but delay an urgent order. Earliest due date gives the urgent order priority instead. The AMHS then moves the lot to its destination.</span>
+              <span lang="zh-CN">人与软件共同管理晶圆厂。制造执行系统（MES）跟踪每批晶圆、当前工序以及是否暂停放行。派工规则决定下一批加工谁。优先处理用时最短的批次可以加快队列流动，却可能耽误急件；最早交期优先则让急件先走。随后由 AMHS 将晶圆送往目的机台。</span>
+            </p>
+            <p>
+              <span lang="en">Equipment reports states and events through SECS/GEM. GEM300 standards cover carriers and job management, while EDA (Interface A) supports high-volume data collection. Engineers use those signals alongside measurements to control the process.</span>
+              <span lang="zh-CN">设备通过 SECS/GEM 报告状态与事件。GEM300 系列标准涵盖载具与作业管理，EDA（Interface A）支持大批量数据采集。工程师结合这些信号与量测结果来控制工艺。</span>
+            </p>
+            <p>
+              <span lang="en">For example, a film may be getting thicker with each run. Statistical process control (SPC) can flag the trend. Fault detection and classification (FDC) can help trace it to a chamber. Advanced process control (APC) can adjust the next run using metrology feedback. Engineers then use wafer maps and test results to investigate where good dies are being lost.</span>
+              <span lang="zh-CN">例如，一层薄膜可能一批比一批厚。统计过程控制（SPC）可发现趋势，故障检测与分类（FDC）能协助定位异常腔室，先进过程控制（APC）可根据量测反馈调整下一批的参数。工程师再结合晶圆图和测试结果分析良率损失发生在哪里。</span>
+            </p>
+            <p>
+              <span lang="en">SemiconFab illustrates these layers with simulated telemetry and fault scenarios. It has no live connection to a production fab.</span>
+              <span lang="zh-CN">SemiconFab 用模拟遥测与故障场景演示这些环节，不接入生产晶圆厂的实时数据。</span>
+            </p>
+            <div class="refs">
+              <a href="/fab-operations"><span lang="en">Fab Operations</span><span lang="zh-CN">晶圆厂运营总览</span></a>
+              <a href="/fab-data-layer"><span lang="en">Fab Data Layer</span><span lang="zh-CN">晶圆厂数据层</span></a>
+              <a href="/fab-mes"><span lang="en">MES and dispatch</span><span lang="zh-CN">MES 与派工</span></a>
+              <a href="/fab-apc-yield-metrology"><span lang="en">Process control and yield</span><span lang="zh-CN">工艺控制与良率</span></a>
+            </div>
+          </section>
+          <section id="cost" aria-labelledby="cost-heading">
+            <div class="mono" aria-hidden="true">06</div>
+            <h2 id="cost-heading"><span lang="en">How much does a semiconductor fab cost to build?</span><span lang="zh-CN">建一座晶圆厂要花多少钱？</span></h2>
+            <p>
+              <span lang="en">An advanced fab can cost tens of billions of US dollars. Start by asking whether a quoted figure includes the equipment. In <a href="/fab-cost">SemiconFab’s October 2026 cost model</a>, process tools account for an estimated <strong>70–80%</strong> of total investment in a large advanced fab. A representative project exceeding $20 billion in total might spend <strong>$4–6 billion</strong> on facilities such as the building, cleanroom and utilities. That is not the price of the whole fab.</span>
+              <span lang="zh-CN">先进晶圆厂的总投资可能高达数百亿美元。看报价时，先问清是否包括设备。<a href="/fab-cost">SemiconFab 2026 年 10 月成本模型</a>估计，大型先进晶圆厂的工艺设备约占总投资的 <strong>70–80%</strong>。以总投资超过 200 亿美元的一类项目为例，厂房、洁净室和公用设施等可能占 <strong>40–60 亿美元</strong>。这只是设施部分，不是整厂造价。</span>
+            </p>
+            <p>
+              <span lang="en">Compare that estimate with <a href="https://news.samsung.com/global/samsung-electronics-announces-new-advanced-semiconductor-fab-site-in-taylor-texas">Samsung’s 2021 announcement</a> for Taylor, Texas. Of the <strong>$17 billion</strong> planned, <a href="https://semiconductor.samsung.com/sas/company/taylor/">Samsung allocated</a> $6 billion to buildings and other property improvements and $11 billion to machinery and equipment. That plan puts the equipment share at about 65%. It is an announced investment, not a final invoice.</span>
+              <span lang="zh-CN">对比一下<a href="https://news.samsung.com/global/samsung-electronics-announces-new-advanced-semiconductor-fab-site-in-taylor-texas">三星 2021 年公布的得州 Taylor 项目</a>。在计划投资的 <strong>170 亿美元</strong>中，<a href="https://semiconductor.samsung.com/sas/company/taylor/">三星列出</a> 60 亿美元用于厂房与其他不动产改良，110 亿美元用于机器设备。按此计算，设备约占 65%。这是已公布的投资计划，并非最终结算。</span>
+            </p>
+            <aside class="example">
+              <strong><span lang="en">How to compare projects of different sizes</span><span lang="zh-CN">如何比较规模不同的项目</span></strong>
+            <p>
+              <span lang="en">Divide total investment by monthly wafer starts (WSPM) in thousands. <a href="https://investor.tsmc.com/static/annualReports/2022/english/index.html">TSMC’s Kumamoto Fab 1 plan</a> combined 22/28 nm and 12/16 nm processes at $8.6 billion for 55,000 wafer starts per month. That gives <strong>$8.6B ÷ 55 ≈ $156M per 1,000 WSPM</strong>, a mixed-node example rather than a universal 28 nm rate.</span>
+              <span lang="zh-CN">将总投资除以按千片计的月投片能力（WSPM）。<a href="https://investor.tsmc.com/static/annualReports/2022/english/index.html">台积电熊本一期的计划</a>涵盖 22/28 和 12/16 纳米制程，投资约 86 亿美元，月产能 5.5 万片。折算后为<strong>每千片月产能约 1.56 亿美元</strong>。这是混合制程项目的示例，不是 28 纳米的统一报价。</span>
+            </p>
+            <p>
+              <span lang="en">By comparison, the <a href="/fab-cost#node-h">IBS estimate for 3 nm</a> is <strong>$375–500M per 1,000 WSPM</strong> ($15–20 billion at 40,000 WSPM). This is an analyst estimate, not a project disclosure. Site, process mix and scale differ, so a smaller node does not guarantee a higher figure in every comparison.</span>
+              <span lang="zh-CN">作为对照，<a href="/fab-cost#node-h">IBS 对 3 纳米的估算</a>是<strong>每千片月产能 3.75–5 亿美元</strong>（月产能 4 万片，总投资 150–200 亿美元）。这是分析机构的估算，并非项目披露。厂址、制程组合和规模不同，不能断定制程越先进，所有项目的单位产能投资就一定越高。</span>
+            </p>
+            </aside>
+            <div class="refs">
+              <a href="/fab-cost"><span lang="en">Try the construction cost model</span><span lang="zh-CN">试用建厂成本模型</span></a>
+            </div>
+          </section>
+          <section id="terms" aria-labelledby="terms-heading">
+            <div class="mono" aria-hidden="true">07</div>
+            <h2 id="terms-heading"><span lang="en">Fab, foundry, IDM, fabless, OSAT: what is the difference?</span><span lang="zh-CN">Fab、Foundry、IDM、Fabless 和 OSAT 有什么区别？</span></h2>
+            <p>
+              <span lang="en">A fab is a physical facility. A foundry is a business that manufactures chips from customers’ designs. The same company can perform more than one role.</span>
+              <span lang="zh-CN">Fab 指实体工厂，Foundry 指根据客户的芯片设计提供制造服务的代工企业。一家公司可以同时扮演多种角色。</span>
+            </p>
+            <table aria-labelledby="terms-heading">
+              <thead><tr><th scope="col"><span lang="en">Term</span><span lang="zh-CN">术语</span></th><th scope="col"><span lang="en">What it means</span><span lang="zh-CN">含义</span></th><th scope="col"><span lang="en">Example</span><span lang="zh-CN">示例</span></th></tr></thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><span lang="en">Fab</span><span lang="zh-CN">晶圆厂</span></th>
+                  <td><span lang="en">Facility that fabricates circuits on wafers.</span><span lang="zh-CN">在晶圆上制造电路的工厂。</span></td>
+                  <td><span lang="en">A 300 mm logic fab</span><span lang="zh-CN">300 毫米逻辑晶圆厂</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span lang="en">Foundry</span><span lang="zh-CN">晶圆代工</span></th>
+                  <td><span lang="en">Manufactures chips for other companies.</span><span lang="zh-CN">为其他公司生产芯片。</span></td>
+                  <td>TSMC</td>
+                </tr>
+                <tr>
+                  <th scope="row">IDM</th>
+                  <td><span lang="en">Integrated device manufacturer: designs and makes its own chips.</span><span lang="zh-CN">整合元件制造商：自行设计并制造芯片。</span></td>
+                  <td>Intel</td>
+                </tr>
+                <tr>
+                  <th scope="row">Fabless</th>
+                  <td><span lang="en">Designs chips and outsources wafer fabrication.</span><span lang="zh-CN">设计芯片并将晶圆制造外包。</span></td>
+                  <td>NVIDIA</td>
+                </tr>
+                <tr>
+                  <th scope="row">OSAT</th>
+                  <td><span lang="en">Provides outsourced assembly and test services.</span><span lang="zh-CN">提供委外封装测试服务。</span></td>
+                  <td>ASE</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              <span lang="en"><a href="https://www.tsmc.com/english/aboutTSMC">TSMC pioneered the pure-play foundry model in 1987</a>. It lets a design company bring chips to market without building its own fab. An IDM can also offer foundry services, so the labels describe activities rather than exclusive categories.</span>
+              <span lang="zh-CN"><a href="https://www.tsmc.com/english/aboutTSMC">台积电在 1987 年开创了专业晶圆代工模式</a>。设计公司因此无需自建晶圆厂就能生产芯片。IDM 也可以提供代工服务，这些术语描述的是业务角色，并不互斥。</span>
+            </p>
+          </section>
+          <section id="explore" aria-labelledby="explore-heading">
+            <div class="mono" aria-hidden="true">08</div>
+            <h2 id="explore-heading"><span lang="en">Explore a fab instead of just reading about one</span><span lang="zh-CN">走进虚拟晶圆厂</span></h2>
+            <p>
+              <span lang="en">In the <a href="/twin">3D pilot line</a> you can inspect the layout of 121 tools. Follow Product A, watch it return to lithography, then compare its path with the <a href="/benchmark">scheduling benchmark</a>. The 3D view shows representative tool visits; the benchmark uses a separate 217-machine model to study queues and dispatch decisions.</span>
+              <span lang="zh-CN">打开 <a href="/twin">3D 中试线</a>，查看 121 台设备的布局。跟随产品 A，观察它如何多次回到光刻区，再和<a href="/benchmark">排程基准</a>对照。3D 视图展示的是代表性机台访问路线，而排程基准使用独立的 217 台机台模型研究排队与派工决策。</span>
+            </p>
+            <p>
+              <span lang="en">The website is source-available under PolyForm Noncommercial 1.0.0. The MIMAC-2026 simulator and equipment schema are open source. The catalog and price estimates have <a href="/licensing">separate data terms</a>.</span>
+              <span lang="zh-CN">网站源代码按 PolyForm Noncommercial 1.0.0 非商业许可公开。MIMAC-2026 模拟器和设备规范为开源项目，设备目录和估价适用<a href="/licensing">单独的数据条款</a>。</span>
+            </p>
+            <div class="refs">
+              <a href="/twin?modal=wafer"><span lang="en">Follow a wafer in 3D</span><span lang="zh-CN">在 3D 晶圆厂里跟随晶圆</span></a>
+              <a href="/catalog-demo"><span lang="en">Equipment catalog</span><span lang="zh-CN">设备目录</span></a>
+              <a href="/fab-cost"><span lang="en">Cost estimator</span><span lang="zh-CN">厂房成本估算</span></a>
+            </div>
+          </section>
+          <section id="faq" aria-labelledby="faq-heading">
+            <div class="mono" aria-hidden="true">09</div>
+            <h2 id="faq-heading"><span lang="en">Frequently asked questions</span><span lang="zh-CN">常见问题</span></h2>
+            <details>
+              <summary><span lang="en">What is a semiconductor fab?</span><span lang="zh-CN">什么是半导体晶圆厂？</span></summary>
+              <p><span lang="en">A semiconductor fab fabricates integrated circuits on wafers, usually silicon. Dicing, packaging and final testing typically take place downstream.</span><span lang="zh-CN">半导体晶圆厂在晶圆上制造集成电路，常用材料是硅。切割、封装和最终测试通常由下游工厂完成。</span></p>
+            </details>
+            <details>
+              <summary><span lang="en">How does a semiconductor fab work?</span><span lang="zh-CN">半导体晶圆厂如何工作？</span></summary>
+              <p><span lang="en">Machines add and pattern films, remove selected material and measure the result. A wafer revisits the same tool groups as successive layers are made. Software tracks the lot and decides where it goes next.</span><span lang="zh-CN">设备沉积薄膜、制作图形、去除指定区域的材料并量测结果。随着各层结构逐步成形，晶圆会反复回到同一设备组。软件跟踪批次并安排下一步去向。</span></p>
+            </details>
+            <details>
+              <summary><span lang="en">What equipment is inside a semiconductor fab?</span><span lang="zh-CN">晶圆厂里有哪些设备？</span></summary>
+              <p><span lang="en">Typical tools include lithography scanners, coaters, developers, etchers, deposition systems, polishers, ion implanters, furnaces and inspection instruments. In many 300 mm fabs, overhead vehicles carry wafers between them.</span><span lang="zh-CN">常见设备包括光刻机、涂胶显影机、刻蚀机、薄膜沉积设备、抛光机、离子注入机、炉管和检测仪器。许多 300 毫米晶圆厂还利用天车在机台之间搬运晶圆。</span></p>
+            </details>
+            <details>
+              <summary><span lang="en">How much does it cost to build a semiconductor fab?</span><span lang="zh-CN">建设晶圆厂需要多少钱？</span></summary>
+              <p><span lang="en">A large advanced fab can cost tens of billions of US dollars including equipment. Our <a href="#cost">project examples</a> distinguish facility costs from total investment and normalize capacity by wafer starts per month.</span><span lang="zh-CN">大型先进晶圆厂含设备的总投资可能达到数百亿美元。<a href="#cost">项目示例</a>区分设施成本和总投资，并按每月投片能力进行折算。</span></p>
+            </details>
+            <details>
+              <summary><span lang="en">What is the difference between a fab and a foundry?</span><span lang="zh-CN">晶圆厂和代工厂有什么区别？</span></summary>
+              <p><span lang="en">A fab is the factory. A foundry is a business that uses fabs to manufacture other companies’ designs. A company that makes its own designs can also operate a fab.</span><span lang="zh-CN">Fab 是生产设施，Foundry 是使用晶圆厂为客户代工的企业。自行设计芯片的公司也能经营晶圆厂。</span></p>
+            </details>
+            <details>
+              <summary><span lang="en">Is SemiconFab a real fab or foundry?</span><span lang="zh-CN">SemiconFab 是真实的晶圆厂或代工厂吗？</span></summary>
+              <p><span lang="en">No. SemiconFab is an interactive teaching and research platform. Its factory models and simulated telemetry are not live data from any commercial fab.</span><span lang="zh-CN">不是。SemiconFab 是交互式教学与研究平台。厂房模型和模拟遥测数据并非来自商业工厂的实时数据。</span></p>
+            </details>
+            <a class="back" href="#top"><span lang="en">Back to top ↑</span><span lang="zh-CN">回到顶部 ↑</span></a>
+          </section>
+        </article>
+      </div>
+    </main>
+    <div id="sc-footer-mount"></div>
+    <script src="/js/site-nav.js"></script>
+    <script>
+      if (window.SemiconSiteNav?.getLang() === "zh") {
+        document.title = "什么是半导体晶圆厂？工艺、设备、洁净室与建设成本 | SemiconFab";
+      }
+    </script>
+  </body>
+</html>
