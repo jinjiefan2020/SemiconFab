@@ -23,18 +23,8 @@
     />
     <meta name="theme-color" content="#090d16" />
 
-    <!-- Canonical URL & Hreflang for International SEO -->
+    <!-- Canonical URL -->
     <link rel="canonical" href="https://semiconfab.org/" />
-    <link rel="alternate" hreflang="x-default" href="https://semiconfab.org/" />
-    <link rel="alternate" hreflang="en" href="https://semiconfab.org/" />
-    <link rel="alternate" hreflang="zh-CN" href="https://semiconfab.org/" />
-    <link rel="alternate" hreflang="zh-TW" href="https://semiconfab.org/" />
-    <link rel="alternate" hreflang="ja" href="https://semiconfab.org/" />
-    <link rel="alternate" hreflang="ko" href="https://semiconfab.org/" />
-    <link rel="alternate" hreflang="de" href="https://semiconfab.org/" />
-    <link rel="alternate" hreflang="fr" href="https://semiconfab.org/" />
-    <link rel="alternate" hreflang="es" href="https://semiconfab.org/" />
-    <link rel="alternate" hreflang="it" href="https://semiconfab.org/" />
 
     <!-- Open Graph / Facebook / LinkedIn / WeChat -->
     <meta property="og:type" content="website" />
@@ -110,17 +100,7 @@
             "name": "SemiconFab.org",
             "description": "Open-access teaching and research platform for semiconductor manufacturing.",
             "publisher": { "@id": "https://semiconfab.org/#organization" },
-            "inLanguage": [
-              "en",
-              "zh-CN",
-              "zh-TW",
-              "ja",
-              "ko",
-              "de",
-              "fr",
-              "es",
-              "it"
-            ]
+            "inLanguage": ["en", "zh-CN"]
           },
           {
             "@type": "Organization",
@@ -210,6 +190,61 @@
             "description": "Tour a simulated 300 mm semiconductor fab in 3D. Follow a wafer through the cleanroom, browse 253 equipment models and explore what a fab costs to build.",
             "isPartOf": { "@id": "https://semiconfab.org/#website" },
             "about": { "@id": "https://semiconfab.org/#application" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://semiconfab.org/#faq",
+            "inLanguage": "en",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is SemiconFab a real fab or foundry?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. SemiconFab is an open-access teaching and research platform. Its 300 mm fab model uses simulated equipment signals and has no live connection to a commercial fab."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What cleanroom and architectural standards are modeled?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The teaching model assumes ISO Class 1 inside wafer carriers (FOUPs) and ISO Class 4–5 in the main cleanroom. The 3D view also shows the raised floor and the pumps and utilities in the subfab below. These are model assumptions, not requirements for every fab."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which semiconductor equipment categories and OEM tools are included?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The taxonomy covers 253 OEM equipment models (167 fab + 86 OSAT) across 24 semiconductor manufacturing categories: Photolithography (EUV 13.5nm, ArFi 193nm, KrF), Photoresist Track, Dry Etching (RIE, ICP, ALE), Thin Films (PECVD, LPCVD, ALD, PVD, ECD), Wet Cleaning, CMP, Thermal Processing, Ion Implantation, Metrology, Defect Inspection, Advanced Packaging, Test, and Other."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does the Yield Management System (YMS) & Defect Simulator work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The YMS simulator implements Poisson (Y = exp(-D0 · A)) and Murphy yield models across an 8-stage cascading wafer flow. It includes interactive WebGL 300mm wafer maps that render WM-811K benchmark spatial defect fingerprints (Edge-Ring, Center, Scratch, Donut, Random) and STDF V4 datalog parsing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What industrial standards and telemetry protocols are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The model simulates equipment states based on SEMI E10 and shows examples of SECS/GEM events and status variables. It does not read data from production equipment."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use SemiconFab for teaching and research?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, you can explore the site in your browser. The platform source is available under PolyForm Noncommercial 1.0.0. The MIMAC-2026 simulator and equipment schema are open source under Apache-2.0. Separate terms apply to catalog data and price estimates."
+                }
+              }
+            ]
           }
         ]
       }

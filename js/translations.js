@@ -1192,7 +1192,7 @@ const I18N_DICTIONARY = {
     faq_q3:
       "Which semiconductor equipment categories and OEM tools are included?",
     faq_a3:
-      "The taxonomy covers 253 OEM equipment models (167 front-end fab + 86 OSAT) across 24 process categories: Photolithography (EUV 13.5nm, ArFi 193nm Immersion, KrF), Photoresist Track (Coater/Developer), Dry Etching (RIE, ICP, ALE), Thin Films (PECVD, LPCVD, ALD, PVD, ECD), Wet Cleaning, CMP, Thermal Processing & Ion Implantation, and Metrology/Inspection (CD-SEM, DR-SEM, Ellipsometry).",
+      "The taxonomy covers 253 OEM equipment models (167 fab + 86 OSAT) across 24 semiconductor manufacturing categories: Photolithography (EUV 13.5nm, ArFi 193nm, KrF), Photoresist Track, Dry Etching (RIE, ICP, ALE), Thin Films (PECVD, LPCVD, ALD, PVD, ECD), Wet Cleaning, CMP, Thermal Processing, Ion Implantation, Metrology, Defect Inspection, Advanced Packaging, Test, and Other.",
     faq_q4:
       "How does the Yield Management System (YMS) & Defect Simulator work?",
     faq_a4:

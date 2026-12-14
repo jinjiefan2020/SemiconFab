@@ -1,5 +1,7 @@
 """The static builder may export only reviewed, tracked, regular Git files."""
 from hashlib import sha256
+from html.parser import HTMLParser
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -170,8 +172,6 @@ def test_fab_guide_cutaway_and_cost_answer():
 
 
 def test_fab_guide_examples_match_current_datasets():
-    import json
-
     catalog = json.loads((ROOT / "catalog.json").read_bytes())
     osat = sum(item["category"].startswith("osat_") for item in catalog)
     guide = (ROOT / "semiconductor-fab.html").read_text()
@@ -189,3 +189,77 @@ def test_fab_guide_examples_match_current_datasets():
     assert f"{a}, {b} and {c} steps" in guide
     visits = [step["step"] for step in routes["A"]["route"] if step["tool_group"] == "TG01_LITHO"]
     assert visits[:3] == [6, 14, 18] and "6, 14 and 18" in guide
+
+
+class FAQMarkup(HTMLParser):
+    """Read the shipped HTML, excluding UI numbers and the guide's Chinese spans."""
+
+    def __init__(self):
+        super().__init__()
+        self.blocks, self.rows, self.robots, self.canonical = [], [], [], []
+        self.in_faq = self.in_details = False
+        self.capture = None
+        self.hreflang = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "meta" and attrs.get("name") == "robots":
+            self.robots.append(attrs["content"])
+        if tag == "link" and attrs.get("rel") == "canonical":
+            self.canonical.append(attrs["href"])
+        if tag == "link" and "hreflang" in attrs:
+            self.hreflang.append(attrs["hreflang"])
+        if tag == "script" and attrs.get("type") == "application/ld+json":
+            self.capture = tag
+            self.blocks.append([])
+        if tag == "section" and attrs.get("id") == "faq":
+            self.in_faq = True
+        if tag == "details" and self.in_faq:
+            self.in_details = True
+            self.rows.append([])
+        if self.in_details and (attrs.get("lang") == "en" or attrs.get("data-i18n", "").startswith("faq_")):
+            self.capture = tag
+            self.rows[-1].append([])
+
+    def handle_data(self, data):
+        if self.capture == "script":
+            self.blocks[-1].append(data)
+        elif self.capture:
+            self.rows[-1][-1].append(data)  # include links, emphasis and inline code
+
+    def handle_endtag(self, tag):
+        if tag == self.capture:
+            self.capture = None
+        if tag == "details":
+            self.in_details = False
+        if tag == "section":
+            self.in_faq = False
+
+
+@pytest.mark.parametrize("page,slug", [("index.html", ""), ("semiconductor-fab.html", "semiconductor-fab")])
+def test_faq_matches_visible_english_in_filtered_build(page, slug):
+    markup = FAQMarkup()
+    markup.feed(pages.collect()[page].decode())
+    markup.close()
+    canonical = "https://semiconfab.org/" + slug
+    assert markup.canonical == [canonical]
+    assert markup.robots == ["index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"]
+    assert markup.hreflang in ([], ["x-default"])
+    nodes = []
+    for block in markup.blocks:
+        data = json.loads("".join(block))
+        assert data["@context"] == "https://schema.org"
+        nodes.extend(data.get("@graph", [data]))
+    if page == "index.html":
+        website, = (node for node in nodes if node["@type"] == "WebSite")
+        assert website["inLanguage"] == ["en", "zh-CN"]
+
+    faq, = (node for node in nodes if node["@type"] == "FAQPage")
+    assert faq["@id"] == canonical + "#faq" and faq["inLanguage"] == "en"
+    assert len(faq["mainEntity"]) == len(markup.rows) == 6
+    for item, row in zip(faq["mainEntity"], markup.rows):
+        question, answer = (" ".join("".join(parts).split()) for parts in row)
+        assert question and answer
+        assert item["@type"] == "Question" and item["name"] == question
+        assert item["acceptedAnswer"]["@type"] == "Answer"
+        assert item["acceptedAnswer"]["text"] == answer
