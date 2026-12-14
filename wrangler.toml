@@ -3,9 +3,9 @@
 # Project: SemiconFab.org
 # ==========================================
 
-name = "semiconfab"
+name = "semiconfab-phase-c-build-proof"
 compatibility_date = "2024-09-23"
-pages_build_output_dir = "."
+pages_build_output_dir = "./.pages-public"
 
 [vars]
 ENVIRONMENT = "production"
