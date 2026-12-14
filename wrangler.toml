@@ -5,7 +5,9 @@
 
 name = "semiconfab"
 compatibility_date = "2024-09-23"
-pages_build_output_dir = "."
+pages_build_output_dir = "./.pages-public"
 
 [vars]
 ENVIRONMENT = "production"
+SKIP_DEPENDENCY_INSTALL = "1"
+PYTHON_VERSION = "3.12.16"
