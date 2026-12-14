@@ -783,8 +783,9 @@
         </p>
       </div>
 
+      <p id="price-coverage" role="status" aria-live="polite" style="margin-bottom: 1rem;"></p>
       <!-- Top 3 Scenario Cards -->
-      <div class="kpi-grid">
+      <div id="price-scenarios" class="kpi-grid" style="display:none">
         <!-- Low -->
         <div class="kpi-card">
           <div class="kpi-badge low" id="ui-kpi-low-title">
@@ -950,7 +951,7 @@
       </div>
 
       <!-- Model Indicator Banner (Pilot Prototype vs HVM Balanced) -->
-      <div id="model-indicator-banner" class="model-indicator-box pilot-mode">
+      <div id="model-indicator-banner" class="model-indicator-box pilot-mode" style="display:none">
         <div
           style="
             display: flex;
@@ -989,7 +990,7 @@
       </div>
 
       <!-- Macro Stack Bar -->
-      <div class="stack-bar-wrap">
+      <div id="price-stack" class="stack-bar-wrap" style="display:none">
         <div class="stack-bar-title">
           <span id="ui-stack-title"
             >Capital Allocation Breakdown (Midpoint Scenario)</span
@@ -1041,7 +1042,7 @@
       </div>
 
       <!-- Dual Breakdown: Process Bay vs Facility Subsystems -->
-      <div class="dual-grid">
+      <div id="price-breakdowns" class="dual-grid" style="display:none">
         <!-- Process Bay Tool Breakdown -->
         <div class="card-box">
           <div class="box-title">
@@ -3408,6 +3409,7 @@
       ]
     </script>
     <script src="js/catalog-fallback.js"></script>
+    <script src="js/price-rules.js"></script>
     <script src="js/price-estimates-fallback.js"></script>
     <script>
       const I18N = {
@@ -3557,6 +3559,7 @@
       let bomData = [];
 
       function fmtB(val) {
+        if (!Number.isFinite(val) || val < 0) return missingPrice(currentLang);
         if (val >= 1e9) {
           return "$" + (val / 1e9).toFixed(2) + " B";
         }
@@ -3570,7 +3573,7 @@
       }
 
       function fmtPriceUSD(amount) {
-        if (!amount) return "$0";
+        if (!Number.isFinite(amount) || amount < 0) return missingPrice(currentLang);
         if (amount >= 1000000) {
           const m = amount / 1000000;
           return "$" + (m % 1 === 0 ? m.toFixed(0) : m.toFixed(1)) + "M";
@@ -3864,16 +3867,22 @@
         // Calculate WFE Totals from BOM with getToolCount
         let baseLow = 0,
           baseHigh = 0,
-          totalTools = 0;
+          totalTools = 0,
+          missingTools = 0;
         const catMap = {};
 
         bomData.forEach((item) => {
           const count = getToolCount(item, scaleVal);
+          totalTools += count;
+          if (count === 0) return;
+          if (!hasPriceRange(item)) {
+            missingTools += count;
+            return;
+          }
           const lo = item.low_usd * count;
           const hi = item.high_usd * count;
           baseLow += lo;
           baseHigh += hi;
-          totalTools += count;
 
           const cat = item.category || "other";
           if (!catMap[cat]) catMap[cat] = { low: 0, high: 0, count: 0 };
@@ -3915,6 +3924,36 @@
               : scaleVal === 1
                 ? "121 tools aggregated across 103 models from twin/layout-default.json"
                 : `HVM balanced configuration active: ${totalTools.toLocaleString()} total tools scaled by process throughput bottlenecks`;
+        }
+
+        // A partial WFE subtotal must not drive a whole-fab estimate or cost shares.
+        const zh = currentLang === "zh";
+        const priced = totalTools - missingTools;
+        const complete = totalTools > 0 && missingTools === 0;
+        const coverage = document.getElementById("price-coverage");
+        const summary = zh ? "2026-10 估价快照" : "2026-10 price estimates";
+        coverage.textContent = summary;
+        for (const id of ["price-scenarios", "model-indicator-banner", "price-stack", "price-breakdowns"]) {
+          document.getElementById(id).style.display = complete ? "" : "none";
+        }
+        if (!complete) {
+          const reason = missingTools
+            ? (zh ? `${missingTools} 台缺价` : `${missingTools} unpriced`)
+            : (zh ? "无可用设备" : "No active tools");
+          const partial = priced > 0
+            ? (zh ? "仅已知设备小计：" : "Priced equipment subtotal only: ") +
+              fmtB(baseLow * regionVal) + " – " + fmtB(baseHigh * regionVal)
+            : missingPrice(currentLang);
+          coverage.textContent = `${summary} · ${reason} · ${partial}` +
+            (zh ? "。不估算全厂总投资。" : ". Full CapEx unavailable.");
+          document.getElementById("ui-bom-sub").textContent = coverage.textContent;
+          for (const part of ["total", "wfe", "fac"]) {
+            for (const band of ["low", "med", "high"]) {
+              document.getElementById(`kpi-${part}-${band}`).textContent = "—";
+            }
+          }
+          renderBomTable();
+          return;
         }
 
         // Apply region multiplier
@@ -4172,11 +4211,13 @@
         let html = "";
         filtered.forEach((item) => {
           const count = getToolCount(item, scaleVal);
-          const lo = item.low_usd * regionVal;
-          const hi = item.high_usd * regionVal;
-          const subLo = lo * count;
-          const subHi = hi * count;
-          const subMed = (subLo + subHi) / 2;
+          const priced = hasPriceRange(item);
+          const missing = missingPrice(currentLang);
+          const lo = priced ? item.low_usd * regionVal : null;
+          const hi = priced ? item.high_usd * regionVal : null;
+          const subLo = priced ? lo * count : null;
+          const subHi = priced ? hi * count : null;
+          const subMed = priced ? (subLo + subHi) / 2 : null;
 
           const basisLabel =
             item.basis === "reported" ? "Reported" : "Estimate";
@@ -4191,14 +4232,15 @@
                     : "Not deployed in this HVM scale (R&D / next-gen node)"
                 }">0</span>`;
 
-          const subtotalDisplay =
-            count > 0
+          const subtotalDisplay = !priced && count > 0
+            ? missing
+            : count > 0
               ? `
                 <span style="color:var(--text-muted); font-size:0.75rem;">${fmtB(subLo)} / </span>
                 <strong style="color:var(--sc-accent-cyan);">${fmtB(subMed)}</strong>
                 <span style="color:var(--text-muted); font-size:0.75rem;"> / ${fmtB(subHi)}</span>
               `
-              : `<span style="color:var(--text-dim); font-size:0.75rem;">$0</span>`;
+              : `<span style="color:var(--text-dim); font-size:0.75rem;">${currentLang === "zh" ? "未配置" : "Not deployed"}</span>`;
 
           html += `
             <tr style="${count === 0 ? "opacity:0.55;" : ""}">
@@ -4208,8 +4250,8 @@
                 <div style="font-size:0.75rem; color:var(--text-muted);">Bay: ${escapeHtml(item.bay)}</div>
               </td>
               <td style="text-align: center; font-weight:700; color:var(--text-main);">${countDisplay}</td>
-              <td>${fmtPriceUSD(lo)} – ${fmtPriceUSD(hi)}</td>
-              <td><span class="basis-pill ${basisClass}">● ${basisLabel}</span></td>
+              <td>${priced ? `${fmtPriceUSD(lo)} – ${fmtPriceUSD(hi)}` : missing}</td>
+              <td>${priced ? `<span class="basis-pill ${basisClass}">● ${basisLabel}</span>` : "—"}</td>
               <td style="text-align: right; font-weight:600;">
                 ${subtotalDisplay}
               </td>

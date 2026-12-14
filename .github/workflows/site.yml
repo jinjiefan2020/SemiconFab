@@ -1,0 +1,52 @@
+name: Website integrity
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, phase-c-repo-split]
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  integrity:
+    name: Site integrity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Install test tools
+        run: python -m pip install pytest==9.2.0 jsonschema==4.26.0
+      - name: Check upstream pins, generated mirrors and 316 wafer steps
+        run: |
+          python scripts/sync_vendor.py --check --fetch
+          python -m pytest -q tests/test_vendor_sync.py
+          node tests/test_wafer_loader.mjs
+      - name: Validate layout against catalog and BOM
+        run: python -m pytest -q tests/test_layout_schema.py tests/test_catalog_schema.py
+      - name: Verify frozen price snapshot, missing values and fallbacks
+        run: |
+          python scripts/verify_estimates.py
+          python tests/test_g2_prices.py
+          node tests/test_g2_prices.mjs
+      - name: Verify site links and intended Pages exposure
+        run: python scripts/check_site.py
+      - name: Verify the filtered static preview without deploying
+        run: |
+          python -m pytest -q tests/test_pages_build.py
+          python scripts/build_pages.py --output "$RUNNER_TEMP/site-preview" --zip "$RUNNER_TEMP/site-preview.zip"
+      - name: Confirm no tracked files changed
+        run: git diff --exit-code --quiet HEAD --

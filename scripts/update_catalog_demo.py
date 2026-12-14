@@ -366,7 +366,7 @@ def main():
       }
 
       function formatPriceUSD(amount) {
-        if (!amount) return "$0";
+        if (!Number.isFinite(amount) || amount < 0) return missingPrice(currentLang);
         if (amount >= 1000000) {
           const m = amount / 1000000;
           return "$" + (m % 1 === 0 ? m.toFixed(0) : m.toFixed(1)) + "M";
@@ -423,9 +423,9 @@ def main():
           .catch(() => {});
 
         fetch("data/price_estimates.json")
-          .then((res) => res.json())
+          .then((res) => res.ok ? res.json() : null)
           .then((data) => {
-            if (data && typeof data === "object") {
+            if (data && typeof data === "object" && !Array.isArray(data) && Object.keys(data).length) {
               priceEstimatesData = data;
               renderGrid();
             }
@@ -762,8 +762,8 @@ def main():
 
           // Price estimate
           const est = priceEstimatesData[item.record_id];
-          let priceBlockHtml = "";
-          if (est && est.basis !== "unknown" && est.low_usd) {
+          let priceBlockHtml = `<div class="card-price-row">${missingPrice(currentLang)}</div>`;
+          if (hasPriceRange(est)) {
             const lowStr = formatPriceUSD(est.low_usd);
             const highStr = formatPriceUSD(est.high_usd);
             const basisKey = est.basis || "category_estimate";
@@ -783,7 +783,11 @@ def main():
                 <div class="card-price-val">${lowStr} – ${highStr} USD</div>
                 <div class="card-price-tags">
                   <span class="card-price-tag ${condKey}">${condLabel}</span>
-                  <span class="card-price-tag basis" title="${est.note || ""}">${basisLabel}</span>
+                  <span class="card-price-tag basis" title="${escapeHtml(est.note || "")}">${basisLabel}</span>
+                  <span class="card-price-tag">${priceContext(est, currentLang)}</span>
+                  ${est.basis === "reported" && est.source_url
+                    ? `<a href="${escapeHtml(est.source_url)}" target="_blank" rel="noopener noreferrer">${currentLang === "zh" ? "来源" : "Source"}</a>`
+                    : ""}
                 </div>
               </div>
             `;

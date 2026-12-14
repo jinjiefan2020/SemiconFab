@@ -2,22 +2,19 @@
 """
 Generate MIMAC-2026 T1 FIFO 30-Day Event Log for Cleanroom Digital Twin.
 Spec: MIMAC-2026 SPEC §8.
-Outputs downsampled event stream to twin/events-t1-fifo.jsonl (<= 5 MB).
+Write a new, downsampled event stream (<= 5 MiB) outside the site for review.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 import sys
 
-# Add simulator to path
+# Use the same frozen package and configuration as the browser worker.
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "benchmark" / "simulator"))
-
-from mimac2026.model import FabConfig
-from mimac2026.sim import FabSimulator
-from mimac2026.events import EventEmitter
+ENGINE = ROOT / "vendor" / "mimac2026" / "mimac2026"
 
 
 def generate_event_stream(
@@ -27,6 +24,17 @@ def generate_event_stream(
     run_days: float = 30.0,
     target_max_mb: float = 4.8,
 ):
+    sys.path.insert(0, str(ENGINE))
+
+    # The pinned directory must remain byte-for-byte clean after importing it.
+    _previous = sys.dont_write_bytecode
+    sys.dont_write_bytecode = True
+    try:
+        from _engine import EventEmitter, FabConfig, FabSimulator
+    finally:
+        sys.dont_write_bytecode = _previous
+        sys.path.pop(0)
+
     print(f"Loading FabConfig from {config_path}...")
     cfg = FabConfig.from_file(config_path)
 
@@ -85,13 +93,15 @@ def generate_event_stream(
 
     for p in output_paths:
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(jsonl_content, encoding="utf-8")
+        with p.open("x", encoding="utf-8") as stream:
+            stream.write(jsonl_content)
         print(f"Saved: {p} ({size_mb:.2f} MB)")
 
 
 if __name__ == "__main__":
-    cfg_file = ROOT / "benchmark" / "simulator" / "fab_config.json"
-    targets = [
-        ROOT / "twin" / "events-t1-fifo.jsonl",
-    ]
-    generate_event_stream(cfg_file, targets)
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--output", type=Path, required=True, help="New candidate file outside the repository")
+    target = cli.parse_args().output.expanduser().resolve()
+    if target.is_relative_to(ROOT) or target.exists():
+        cli.error("Choose a new output outside the site; do not overwrite the historical replay.")
+    generate_event_stream(ENGINE / "data" / "fab_config.json", [target])

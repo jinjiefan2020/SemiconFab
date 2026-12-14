@@ -11,18 +11,13 @@ import argparse
 from collections import Counter
 import copy
 import json
-import os
 from pathlib import Path
 import sys
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Tuple
 import urllib.parse
 
-try:
-    import jsonschema
-    from jsonschema import Draft202012Validator
-    HAS_JSONSCHEMA = True
-except ImportError:
-    HAS_JSONSCHEMA = False
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from sync_vendor import checked_schema
 
 # The 8 L1 required fields according to Schema v1.0 specification
 L1_REQUIRED_FIELDS = [
@@ -43,29 +38,6 @@ VALID_TIERS = {
     "inferred",
     "synthetic",
 }
-
-
-def find_schema(search_dirs: List[Path]) -> Optional[Dict[str, Any]]:
-    """Locate and load schema.json from common candidate paths."""
-    candidates = [
-        Path("schema.json"),
-        Path("./schema.json"),
-        Path("../schema.json"),
-        Path("tools/validator/schemavalidator/schema.json"),
-        Path("../tools/validator/schemavalidator/schema.json"),
-    ]
-    for d in search_dirs:
-        candidates.append(d / "schema.json")
-        candidates.append(d / ".." / "schema.json")
-
-    for p in candidates:
-        if p.exists() and p.is_file():
-            try:
-                with open(p, "r", encoding="utf-8") as f:
-                    return json.load(f)
-            except Exception as e:
-                print(f"[WARN] Failed to load schema from {p}: {e}", file=sys.stderr)
-    return None
 
 
 def extract_tier_summary(data: Any) -> Dict[str, int]:
@@ -140,17 +112,13 @@ def build_draft_schema(strict_schema: Dict[str, Any]) -> Dict[str, Any]:
     return draft_schema
 
 
-def process_records(input_files: List[Path], schema: Optional[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
-    """Process, validate, normalize records, and build index."""
-    strict_validator = None
-    draft_validator = None
-    if HAS_JSONSCHEMA and schema:
-        try:
-            strict_validator = Draft202012Validator(schema)
-            draft_schema = build_draft_schema(schema)
-            draft_validator = Draft202012Validator(draft_schema)
-        except Exception as e:
-            print(f"[WARN] Failed to initialize JSON schema validator: {e}", file=sys.stderr)
+def process_records(input_files: List[Path], schema: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """Process records only when both validators can be constructed."""
+    from jsonschema import Draft202012Validator
+
+    Draft202012Validator.check_schema(schema)
+    strict_validator = Draft202012Validator(schema)
+    draft_validator = Draft202012Validator(build_draft_schema(schema))
 
     catalog_entries: List[Dict[str, Any]] = []
     by_category: Dict[str, List[str]] = {}
@@ -183,20 +151,19 @@ def process_records(input_files: List[Path], schema: Optional[Dict[str, Any]]) -
         conformance_level = "L1" if is_l1 else "draft"
 
         # Schema Validation
-        if strict_validator and draft_validator:
-            if is_l1:
-                errors = list(strict_validator.iter_errors(record))
-                if errors:
-                    print(f"[WARN] Record {path.name} failed L1 schema validation: {errors[0].message}", file=sys.stderr)
-                    # If corrupted, skip
-                    if any("required" not in e.message for e in errors):
-                        continue
-            else:
-                errors = list(draft_validator.iter_errors(record))
-                if errors:
-                    print(f"[WARN] Record {path.name} failed draft schema validation: {errors[0].message}", file=sys.stderr)
-                    # If structural violation (bad types, unknown props, illegal enums), skip
+        if is_l1:
+            errors = list(strict_validator.iter_errors(record))
+            if errors:
+                print(f"[WARN] Record {path.name} failed L1 schema validation: {errors[0].message}", file=sys.stderr)
+                # If corrupted, skip
+                if any("required" not in e.message for e in errors):
                     continue
+        else:
+            errors = list(draft_validator.iter_errors(record))
+            if errors:
+                print(f"[WARN] Record {path.name} failed draft schema validation: {errors[0].message}", file=sys.stderr)
+                # If structural violation (bad types, unknown props, illegal enums), skip
+                continue
 
         record_id = record.get("record_id", "")
         vendor = record.get("identity", {}).get("vendor", {}).get("value", "")
@@ -264,13 +231,12 @@ def main():
     files = discover_record_files(target_dir)
     print(f"Discovered {len(files)} candidate JSON files.")
 
-    schema = find_schema([target_dir, out_dir])
-    if schema:
-        print("Loaded schema.json successfully.")
-    else:
-        print("[WARN] schema.json not found, proceeding without jsonschema validation.", file=sys.stderr)
-
-    catalog, index = process_records(files, schema)
+    try:
+        schema = checked_schema()
+        catalog, index = process_records(files, schema)
+    except Exception as exc:
+        print(f"Catalog validation failed; outputs not written: {exc}", file=sys.stderr)
+        return 1
 
     out_dir.mkdir(parents=True, exist_ok=True)
     catalog_path = out_dir / "catalog.json"
@@ -292,4 +258,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

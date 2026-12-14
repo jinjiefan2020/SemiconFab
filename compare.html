@@ -805,6 +805,7 @@
 
     <!-- Scripts -->
     <script src="js/catalog-fallback.js"></script>
+    <script src="js/price-rules.js"></script>
     <script src="js/price-estimates-fallback.js"></script>
     <script src="js/translations.js"></script>
     <script>
@@ -943,7 +944,7 @@
       let selectedIds = [];
 
       function formatPriceUSD(amount) {
-        if (!amount) return "$0";
+        if (!Number.isFinite(amount) || amount < 0) return missingPrice(currentLang);
         if (amount >= 1000000) {
           const m = amount / 1000000;
           return "$" + (m % 1 === 0 ? m.toFixed(0) : m.toFixed(1)) + "M";
@@ -1171,8 +1172,8 @@
             label: t.metrics.price,
             render: (tool) => {
               const est = priceEstimates[tool.record_id];
-              if (!est || est.basis === "unknown" || !est.low_usd) {
-                return `<span class="val-empty">—</span>`;
+              if (!hasPriceRange(est)) {
+                return `<span class="val-empty">${missingPrice(currentLang)}</span>`;
               }
               const lowStr = formatPriceUSD(est.low_usd);
               const highStr = formatPriceUSD(est.high_usd);
@@ -1184,7 +1185,7 @@
 
               let sourceLinkHtml = "";
               if (est.source_url) {
-                sourceLinkHtml = `<div><a href="${escapeHtml(est.source_url)}" target="_blank" rel="noopener noreferrer" class="price-link">🔗 Source Citation</a></div>`;
+                sourceLinkHtml = `<div><a href="${escapeHtml(est.source_url)}" target="_blank" rel="noopener noreferrer" class="price-link">🔗 ${currentLang === "zh" ? "来源" : "Source Citation"}</a></div>`;
               }
 
               return `
@@ -1193,6 +1194,7 @@
                 <div class="price-badges">
                   <span class="basis-badge ${basisClass}">● ${escapeHtml(basisLabel)}</span>
                   <span class="condition-badge">${escapeHtml(condLabel)}</span>
+                  <span class="condition-badge">${priceContext(est, currentLang)}</span>
                 </div>
                 ${est.note ? `<div class="price-note">${escapeHtml(est.note)}</div>` : ""}
                 ${sourceLinkHtml}

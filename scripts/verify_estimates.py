@@ -1,86 +1,54 @@
 #!/usr/bin/env python3
-"""
-verify_estimates.py
-Validates Acceptance Criteria for price_estimates.json
-"""
-
+"""Fail closed on changes to any of the four approved October 2026 price copies."""
+from hashlib import sha256
 import json
-import os
-import urllib.request
+import re
+from price_rules import ROOT, price_range
 
-DATA_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "price_estimates.json")
-CATALOG_PATH = os.path.join(os.path.dirname(__file__), "..", "catalog.json")
+# From e9f7102f8a57be5042198f3e976e4259575a2187. No automatic refresh command.
+PINS = {
+    "data/price_estimates.json": "b8ed3e89918eef0ee80d863b8f4cd01e9d8fa5891f4b0b99b9064156e63ac8ed",
+    "js/price-estimates-fallback.js": "189a0650b8c1dbcb751c88ba377aef9d89e5fab5f9327cf4aa65779062a3baf0",
+    "data/twin_bom_costs.json": "d89d59da3a371f4efaee7f2f16ce2572c2e595deadaef28e9454f33bb2093fd0",
+    "fab-capex.html": "15167e67c568f93bfd865f617ba3cb43809148ffa3a78da905b5215c6060535e",
+}
 
-def verify():
-    with open(DATA_PATH, "r", encoding="utf-8") as f:
-        estimates = json.load(f)
 
-    with open(CATALOG_PATH, "r", encoding="utf-8") as f:
-        catalog_list = json.load(f)
-        catalog = {d["record_id"]: d for d in catalog_list}
+def verify(root=ROOT):
+    copies = {}
+    for path, expected in PINS.items():
+        raw = (root / path).read_bytes()
+        if path == "fab-capex.html":
+            sections = re.findall(br'<script id="embedded-bom-data".*?</script>', raw, re.S)
+            if len(sections) != 1 or raw.count(b'id="embedded-bom-data"') != 1:
+                raise ValueError("Expected one embedded BOM")
+            raw = sections[0]
+        if sha256(raw).hexdigest() != expected:
+            raise ValueError(f"{path}: G2 snapshot changed; stop and obtain separate batch approval")
+        copies[path] = raw
 
-    total_catalog = len(catalog_list)
-    assert total_catalog == 167, f"Catalog size must be 167, got {total_catalog}"
+    snapshot = json.loads(copies["data/price_estimates.json"])
+    ids = {x["record_id"] for x in json.loads((root / "catalog.json").read_bytes())}
+    if len(snapshot) != 167 or not snapshot.keys() <= ids:
+        raise ValueError("Approved IDs no longer match the catalog")
+    reported = [x for x in snapshot.values() if x["basis"] == "reported"]
+    if (len(reported) != 36 or any(not x["source_url"].startswith(("http://", "https://")) for x in reported)
+        or sum(x["basis"] == "category_estimate" for x in snapshot.values()) != 131
+        or any(x["as_of"] != "2026-10" or price_range(x) is None for x in snapshot.values())):
+        raise ValueError("Snapshot coverage, citation, or price validation failed")
 
-    valid_count = 0
-    reported_items = []
-    category_estimate_items = []
-    unknown_items = []
+    bom = json.loads(copies["data/twin_bom_costs.json"])
+    embedded = json.loads(copies["fab-capex.html"].split(b">", 1)[1].split(b"</script>", 1)[0])
+    if embedded != bom or len(bom) != 103 or sum(x["count"] for x in bom) != 121:
+        raise ValueError("BOM coverage or fallback mismatch")
+    for row in bom:
+        original = snapshot[row["tool_id"]]
+        if any(row[k] != original[k] for k in ("low_usd", "high_usd", "basis", "condition", "note", "source_url")):
+            raise ValueError("Price or citation differs from the approved snapshot")
+    return len(ids), len(snapshot)
 
-    for rid, cat_rec in catalog.items():
-        assert rid in estimates, f"Record ID {rid} missing from price_estimates.json"
-        est = estimates[rid]
-
-        # Field validation
-        assert "low_usd" in est
-        assert "high_usd" in est
-        assert "condition" in est
-        assert "basis" in est
-        assert "as_of" in est
-        assert "source_url" in est
-        assert "note" in est
-
-        assert est["basis"] in ("observed_listing", "reported", "category_estimate", "unknown"), f"Invalid basis {est['basis']}"
-        assert est["condition"] in ("new", "used", "refurbished"), f"Invalid condition {est['condition']}"
-
-        if est["basis"] in ("observed_listing", "reported"):
-            assert est["source_url"].startswith("http"), f"Reported item {rid} has no valid http URL: {est['source_url']}"
-            assert est["low_usd"] is not None and est["low_usd"] > 0
-            assert est["high_usd"] is not None and est["high_usd"] >= est["low_usd"]
-            reported_items.append((rid, cat_rec, est))
-            valid_count += 1
-        elif est["basis"] == "category_estimate":
-            assert est["low_usd"] is not None and est["low_usd"] > 0
-            assert est["high_usd"] is not None and est["high_usd"] >= est["low_usd"]
-            assert len(est["note"]) > 10, f"Category estimate {rid} missing informative note"
-            category_estimate_items.append((rid, cat_rec, est))
-            valid_count += 1
-        else:
-            unknown_items.append((rid, cat_rec, est))
-
-    print(f"==================================================")
-    print(f"AC-1 Verification Results:")
-    print(f"Total catalog records: {total_catalog}")
-    print(f"Valid price estimates: {valid_count} (>=134 target: {'PASS' if valid_count >= 134 else 'FAIL'})")
-    print(f"Coverage percentage: {valid_count / total_catalog * 100:.1f}%")
-    print(f"Reported items: {len(reported_items)}")
-    print(f"Category estimate items: {len(category_estimate_items)}")
-    print(f"Unknown items: {len(unknown_items)}")
-    print(f"==================================================")
-
-    print("\n[Sample 10 Reported/Observed Items]:")
-    for i, (rid, rec, est) in enumerate(reported_items[:10]):
-        v = rec.get("vendor")
-        m = rec.get("model")
-        cat = rec.get("category")
-        low = est["low_usd"]
-        high = est["high_usd"]
-        print(f"#{i+1}: {v} {m} [{cat}]")
-        print(f"   Record ID: {rid}")
-        print(f"   Range: ${low:,} - ${high:,} USD ({est['condition']})")
-        print(f"   Basis: {est['basis']}")
-        print(f"   Source URL: {est['source_url']}")
-        print(f"   Note: {est['note']}\n")
 
 if __name__ == "__main__":
-    verify()
+    total, size = verify()
+    print(f"G2 hashes 4/4 intact; {size}/{total} IDs; {total-size} unpriced; "
+          "36 reported citations, 131 category estimates; 103 BOM rows, 121 tools")

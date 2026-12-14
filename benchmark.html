@@ -247,6 +247,16 @@
         }
       }
     </style>
+  <style>
+      .release-links { display: flex; flex-wrap: wrap; gap: .65rem; }
+      .release-links a, .release-notes b { display: inline-block; padding: .35rem .65rem;
+        border: 1px solid var(--sc-border); border-radius: 5px; line-height: 1.6;
+        color: var(--sc-text-link); background: var(--sc-bg-panel); font-size: .89rem; }
+      .release-links a:hover, .release-links a:focus-visible { text-decoration: underline; }
+      .release-cite { overflow-wrap: anywhere; }
+      .release-notes b { font-family: monospace; font-weight: 600; margin-block: .2rem; }
+      .card { scroll-margin-top: calc(var(--sc-header-height) + 14px); }
+    </style>
   </head>
   <body class="sc-themed">
     <!-- Unified Header Mount -->
@@ -1105,7 +1115,7 @@
               <tr>
                 <td><strong>Software &amp; RL Interfacing</strong><br><span style="font-size: 11px; color: var(--text-muted)">算法接口与运行环境</span></td>
                 <td>Legacy Fortran/Pascal simulation engines; static offline text tables.</td>
-                <td><strong>Python 3.10+ / SimPy, Gymnasium-compatible RL API</strong>, and zero-install in-browser Pyodide WASM.</td>
+                <td><strong>Python 3.9+ / SimPy, Gymnasium-compatible RL API</strong>, and zero-install in-browser Pyodide WASM.</td>
               </tr>
             </tbody>
           </table>
@@ -1527,40 +1537,12 @@
         </h2>
         <p class="en-pair">The previous 78.65% diagnostic reflected overloaded upstream etch and CVD groups that starved the re-entrant lithography route. The model now counts the mean setup allowance once and applies the configured number of setup families for each tool group.</p>
         <p class="zh">此前 78.65% 的诊断结果来自刻蚀与 CVD 上游过载，光刻重入工序因此缺料。当前模型只计一次平均换线开销，并按各设备组配置的配方族数匹配换线。</p>
-        <!-- BEGIN FORMAL T1 RESULTS -->
-        <p class="en-pair">30 replications (seeds 100–129), 60 simulated days of warm-up and 365 days of evaluation. This run covers T1 dispatching with scheduled PM disabled. Lot-level KPIs use lots released and completed within the evaluation window.</p>
-        <p class="zh">30 组独立种子（100–129），每组预热 60 天、评估 365 天。本轮验证 T1 派工，关闭计划维护。批次指标仅统计评估期内投料并完工的批次。</p>
-        <p class="en-pair">After the correction, FIFO mean available-time utilization was 79.79% for etch and 70.25% for CVD.</p>
-        <p class="zh">修正后，FIFO 的刻蚀与 CVD 平均可用时段利用率分别为 79.79% 和 70.25%。</p>
-        <h3><span class="en-only">SPEC §6 validation</span><span class="zh-only">规范第 6 节验证结果</span></h3>
-        <div class="table-wrap" style="overflow-x: auto"><table>
-        <thead><tr><th scope="col">Gate / 验证项</th><th scope="col">Status / 状态</th><th scope="col">Observation / 实测</th></tr></thead>
-        <tbody>
-        <tr><th scope="row">1. <span class="en-only">Lithography utilization</span><span class="zh-only">光刻利用率</span></th><td><strong class="en-only">PASS</strong><strong class="zh-only">通过</strong></td><td><span class="en-only">88.70% (target 88%–93%)</span><span class="zh-only">88.70%（目标 88%–93%）</span></td></tr>
-        <tr><th scope="row">2. <span class="en-only">WIP at +5% arrivals</span><span class="zh-only">到达率 +5% 时的在制品</span></th><td><strong class="en-only">FAIL</strong><strong class="zh-only">未通过</strong></td><td><span class="en-only">+8.35% (target ≥35%)</span><span class="zh-only">+8.35%（目标 ≥35%）</span></td></tr>
-        <tr><th scope="row">3. <span class="en-only">CR vs. FIFO tardiness</span><span class="zh-only">CR 与 FIFO 的平均逾期</span></th><td><strong class="en-only">FAIL</strong><strong class="zh-only">未通过</strong></td><td><span class="en-only">FIFO − CR +1.19 s. Paired t-test p = 0.2504 (target &lt;0.01)</span><span class="zh-only">FIFO − CR +1.19 秒，配对 t 检验 p = 0.2504（要求 &lt;0.01）</span></td></tr>
-        <tr><th scope="row">4. <span class="en-only">Stability and deadlocks</span><span class="zh-only">稳定性与死锁</span></th><td><strong class="en-only">REVIEW REQUIRED</strong><strong class="zh-only">待判断</strong></td><td><span class="en-only">Peak queue 252 lots (TG01_LITHO). Longest sampled stall 4.1 min. Queue boundedness remains open.</span><span class="zh-only">最大队列 252 批（TG01_LITHO），采样最长无工序完成 4.1 分钟。长期队列有界性待验证。</span></td></tr>
-        </tbody></table></div>
-        <p class="en-pair">Mean WIP in the first and last 30 evaluation days was 182.5 → 183.9 lots for FIFO and 198.1 → 197.8 lots for FIFO at +5% arrivals. Every run completed lots. The transit model uses instantaneous inter-tool transfers, so this test does not cover AMHS deadlocks.</p>
-        <p class="zh">评估期前后各 30 天的平均在制品分别为：FIFO 182.5 → 183.9 批，投料增加 5% 的 FIFO 198.1 → 197.8 批。所有运行均有批次完工。设备间转运按瞬时处理，本次结果不覆盖天车物流死锁。</p>
-        <h3><span class="en-only">Dispatching baselines</span><span class="zh-only">派工基线</span></h3>
-        <p class="en-pair">Values are means with 95% confidence intervals. Equal modeled step times cause SPT to select the same lots as FIFO.</p>
-        <p class="zh">各项列出均值和 95% 置信区间。当前模型在同组内采用相同的预期工序时间，SPT 的选择与 FIFO 一致。</p>
-        <div class="table-wrap" style="overflow-x: auto"><table><thead><tr>
-        <th scope="col">Policy / 策略</th>
-        <th scope="col">Cycle time (d) / 周期</th>
-        <th scope="col">Tardiness (s) / 逾期</th>
-        <th scope="col">Lithography (%) / 光刻利用率</th>
-        <th scope="col">Throughput (wafers/d) / 产出</th>
-        <th scope="col">WIP (lots) / 在制品</th>
-        </tr></thead><tbody>
-        <tr><th scope="row">FIFO</th><td>3.24 [3.23–3.24]</td><td>7.16 [4.62–9.70]</td><td>88.70 [88.44–88.96]</td><td>1,365 [1,361–1,368]</td><td>183.0 [182.2–183.7]</td></tr>
-        <tr><th scope="row">SPT</th><td>3.24 [3.23–3.24]</td><td>7.16 [4.62–9.70]</td><td>88.70 [88.44–88.96]</td><td>1,365 [1,361–1,368]</td><td>183.0 [182.2–183.7]</td></tr>
-        <tr><th scope="row">EDD</th><td>3.26 [3.25–3.26]</td><td>5.15 [3.11–7.18]</td><td>88.69 [88.43–88.96]</td><td>1,365 [1,361–1,368]</td><td>184.1 [183.2–185.0]</td></tr>
-        <tr><th scope="row">CR</th><td>3.38 [3.36–3.41]</td><td>5.97 [3.89–8.05]</td><td>88.71 [88.45–88.97]</td><td>1,365 [1,361–1,368]</td><td>191.1 [189.1–193.0]</td></tr>
-        </tbody></table></div>
-        <p><a href="/benchmark/simulator/results/formal-t1/validation.json">Protocol &amp; all replications / 协议与逐次结果</a> · <a href="/benchmark/simulator/results/formal-t1/metrics.csv">Baseline metrics / 基线统计 CSV</a></p>
-        <!-- END FORMAL T1 RESULTS -->
+        <p class="en-pair">In the formal T1 evaluation, Gate 1 passed. Gates 2 and 3 failed. Gate 4 still requires review. The browser demo is not a substitute for this evaluation.</p>
+        <p class="zh">正式 T1 评测中，第 1 项通过，第 2、3 项未通过，第 4 项仍需复核。浏览器演示不能替代正式评测。</p>
+        <div class="release-links">
+          <a href="https://github.com/jinjiefan2020/mimac2026/blob/v1.0.1/results/formal-t1/validation.json"><span class="en-only">Protocol and replications</span><span class="zh-only">评测协议与逐次结果</span> (JSON)</a>
+          <a href="https://github.com/jinjiefan2020/mimac2026/blob/v1.0.1/results/formal-t1/metrics.csv"><span class="en-only">Baseline metrics</span><span class="zh-only">基线统计</span> (CSV)</a>
+        </div>
       </section>
 
       <!-- Section 7: Evaluation Protocol -->
@@ -1598,42 +1580,16 @@
           ><span class="zh-only">8. 本地快速运行指南</span>
         </h2>
         <p class="en-pair">
-          Researchers can execute the benchmark locally using standard Python
-          tools. Install the core simulation engine via
-          <code>pip install simpy numpy</code> and launch a 365-day experiment by
-          executing
-          <code>python run_benchmark.py --replications 30 --warmup-days 60 --run-days 365 --jobs 8</code>. For
-          reinforcement learning studies, the package provides a standard
-          Gymnasium API via <code>FabEnv</code> (spec §7), supporting
-          state-space observation vectors and action spaces for neural network
-          training. Download artifacts are accessible via the simulator package
-          (<a href="downloads/mimac2026-simulator.zip"
-            >/downloads/mimac2026-simulator.zip</a
-          >), the technical specification (<a href="MIMAC-2026-SPEC-v1.0.md"
-            >/MIMAC-2026-SPEC-v1.0.md</a
-          >), and the process route data (<a href="benchmark/routes.json"
-            >/benchmark/routes.json</a
-          >).
+          Download the <a href="https://github.com/jinjiefan2020/mimac2026/releases/download/v1.0.1/mimac2026-1.0.1-source.zip">source ZIP</a> and unpack it. From its root, use Python 3.9+ in a fresh virtual environment to install the simulator. Run this short T1 dispatching experiment in a separate working directory. It does not reproduce the full 30-seed evaluation.
         </p>
         <p class="zh">
-          研究人员可通过标准 Python 环境在本地快速运行该基准。通过
-          <code>pip install simpy numpy</code> 安装依赖后，执行
-          <code>python run_benchmark.py --replications 30 --warmup-days 60 --run-days 365 --jobs 8</code>
-          即可启动为期 365 天的基准实验。对于强化学习领域的探索，代码包在
-          <code>FabEnv</code> 类中提供了符合 Gymnasium
-          规范的标准交互接口（参考规范第 7
-          节），提供结构化的状态向量与动作空间供智能体训练。测试集核心资源链接包括仿真器源码包（<a
-            href="downloads/mimac2026-simulator.zip"
-            >/downloads/mimac2026-simulator.zip</a
-          >）、技术规范正文（<a href="MIMAC-2026-SPEC-v1.0.md"
-            >/MIMAC-2026-SPEC-v1.0.md</a
-          >）以及完整工艺路线文件（<a href="benchmark/routes.json"
-            >/benchmark/routes.json</a
-          >）。
+          下载并解压<a href="https://github.com/jinjiefan2020/mimac2026/releases/download/v1.0.1/mimac2026-1.0.1-source.zip">源码 ZIP</a>，在解压后的根目录中使用 Python 3.9 以上版本和新的虚拟环境安装模拟器。在单独的目录里运行下面的 T1 调度示例。短跑示例不等于完整的 30 个种子评测。
         </p>
-        <pre><code># Quickstart CLI
-pip install simpy numpy
-python run_benchmark.py --replications 30 --warmup-days 60 --run-days 365 --jobs 8</code></pre>
+        <pre><code>python -m pip install .
+mkdir -p ../mimac-run
+cd ../mimac-run
+mimac-benchmark --replications 1 --warmup-days 1 --run-days 7 --output-dir quick</code></pre>
+        <p><a href="https://github.com/jinjiefan2020/mimac2026/blob/v1.0.1/README.md"><span class="en-only">Full experiment and Python API</span><span class="zh-only">完整实验与 Python 接口</span></a> · <a href="https://github.com/jinjiefan2020/mimac2026/blob/v1.0.1/docs/SPEC-v1.0.md"><span class="en-only">Specification v1.0</span><span class="zh-only">技术规范 v1.0</span></a></p>
       </section>
 
       <!-- Section 9: Limitations -->
@@ -1653,70 +1609,27 @@ python run_benchmark.py --replications 30 --warmup-days 60 --run-days 365 --jobs
         </p>
       </section>
 
-      <!-- Section 10: Cite & Download -->
       <section class="card" id="citation">
-        <h2>
-          <span class="en-only">10. Cite &amp; Download</span
-          ><span class="zh-only">10. 引用与下载</span>
-        </h2>
-        <p>
-          When utilizing MIMAC-2026 in published scientific literature or
-          industrial benchmarks, please cite the official technical report:
+        <h2><span class="en-only">10. Source and citation</span><span class="zh-only">10. 源码与引用</span></h2>
+
+        <div class="release-links">
+          <a href="https://github.com/jinjiefan2020/mimac2026"><span class="en-only">Source repository</span><span class="zh-only">源码仓库</span></a>
+          <a href="https://github.com/jinjiefan2020/mimac2026/releases/tag/v1.0.1"><span class="en-only">Release v1.0.1</span><span class="zh-only">正式版 v1.0.1</span></a>
+          <a href="https://github.com/jinjiefan2020/mimac2026/blob/v1.0.1/CITATION.cff">CITATION.cff</a>
+        </div>
+        <p class="release-cite">SemiconFab.org. <cite>MIMAC-2026 Benchmark Testbed</cite>, v1.0.1.</p>
+        <p class="release-cite">
+          <span class="en-only">Cite this version:</span><span class="zh-only">引用此版本：</span>
+          <a href="https://doi.org/10.5281/zenodo.25171172">10.5281/zenodo.25171172</a><br />
+          <span class="en-only">All versions:</span><span class="zh-only">全部版本：</span>
+          <a href="https://doi.org/10.5281/zenodo.25171171">10.5281/zenodo.25171171</a>
         </p>
-        <pre><code>@techreport{semiconfab2026mimac,
-  author      = {{SemiconFab Benchmarking Consortium}},
-  title       = {MIMAC-2026: An Open Benchmark Testbed for 300mm Wafer Fab Scheduling, AMHS Routing, and Predictive Maintenance},
-  institution = {SemiconFab Consortium},
-  number      = {SF-TR-2026-01},
-  year        = {2026},
-  version     = {1.0}
-}</code></pre>
-        <p>Downloadable benchmark assets:</p>
-        <ul>
-          <li>
-            <strong>Simulator Package</strong>:
-            <a href="downloads/mimac2026-simulator.zip"
-              >/downloads/mimac2026-simulator.zip</a
-            >
-          </li>
-          <li>
-            <strong>Technical Specification</strong>:
-            <a href="MIMAC-2026-SPEC-v1.0.md">/MIMAC-2026-SPEC-v1.0.md</a>
-          </li>
-          <li>
-            <strong>Process Route Definitions</strong>:
-            <a href="benchmark/routes.json">/benchmark/routes.json</a>
-          </li>
-          <li>
-            <strong
-              ><span class="en-only">Simulator &amp; Spec Source Code</span
-              ><span class="zh-only">仿真器与规范源码</span></strong
-            >:
-            <a
-              href="https://github.com/jinjiefan2020/SemiconFab"
-              target="_blank"
-              rel="noopener noreferrer"
-              style="color: var(--primary); font-weight: 600"
-            >
-              <span class="en-only"
-                >Simulator &amp; spec source on GitHub &rarr;</span
-              >
-              <span class="zh-only">在 GitHub 查看仿真器与规范源码 &rarr;</span>
-            </a>
-          </li>
-          <li>
-            <strong
-              ><span class="en-only">Open Benchmark License</span
-              ><span class="zh-only">开源评测许可协议</span></strong
-            >:
-            <span class="en-only">MIMAC-2026 simulation suite &amp; spec are licensed under <strong>Apache-2.0</strong> for unrestricted academic research, citation, and paper publication.</span>
-            <span class="zh-only">MIMAC-2026 仿真套件与规范独立适用 <strong>Apache-2.0</strong> 开源协议，支持学术界自由引用、基准对照与论文发表。</span>
-          </li>
-        </ul>
-        <p class="zh">
-          在学术论文或技术报告中引用 MIMAC-2026 时，请采用上述 BibTeX
-          条目。官方数据与代码包下载链接同上。
-        </p>
+        <p class="release-notes"><b>Apache-2.0</b> <span class="en-only">Simulator code</span><span class="zh-only">模拟器代码</span> · <b>CC BY 4.0</b> <span class="en-only">Project specification, synthetic routes and configuration, formal T1 results</span><span class="zh-only">项目规范、合成路线与配置、正式 T1 结果</span></p>
+        <p><a href="https://github.com/jinjiefan2020/mimac2026/blob/v1.0.1/LICENSING.md"><span class="en-only">File licenses</span><span class="zh-only">逐文件许可</span></a> · <a href="/licensing"><span class="en-only">Website and data terms</span><span class="zh-only">平台与数据条款</span></a></p>
+
+        <p><a href="https://github.com/jinjiefan2020/mimac2026/releases/download/v1.0.1/mimac2026-1.0.1-source.zip"><span class="en-only">Source ZIP</span><span class="zh-only">下载源码 ZIP</span></a> · <a href="https://github.com/jinjiefan2020/mimac2026/blob/v1.0.1/data/routes.json"><span class="en-only">Upstream route data</span><span class="zh-only">上游路线数据</span></a> · <a href="/benchmark/routes.json"><span class="en-only">Website JSON</span><span class="zh-only">站内 JSON</span></a></p>
+        <p class="en-pair">Include the exact software revision you used. Version 1.0.1 implements T1 dispatching. T2 and T3 are specification tasks, not implemented modules.</p>
+        <p class="zh">引用时请注明实际使用的代码版本。1.0.1 仅实现 T1 调度。T2 与 T3 属于规范中的任务，尚未实现。</p>
       </section>
 
       <!-- Catalog Backlink -->
@@ -1778,7 +1691,7 @@ python run_benchmark.py --replications 30 --warmup-days 60 --run-days 365 --jobs
           <span>&copy; 2026 SemiconFab.org</span>
           <span>&middot;</span>
           <a
-            href="https://github.com/jinjiefan2020/SemiconFab"
+            href="https://github.com/jinjiefan2020/mimac2026"
             target="_blank"
             rel="noopener noreferrer"
             style="
@@ -1801,7 +1714,7 @@ python run_benchmark.py --replications 30 --warmup-days 60 --run-days 365 --jobs
                 d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
               ></path>
             </svg>
-            <span>GitHub (Source code)</span>
+            <span>GitHub (MIMAC-2026)</span>
           </a>
           <span>&middot;</span>
           <a
@@ -1811,13 +1724,10 @@ python run_benchmark.py --replications 30 --warmup-days 60 --run-days 365 --jobs
           >
         </div>
         <p class="en-only" style="margin: 0; font-size: 12px; line-height: 1.5">
-          Source-available &middot; PolyForm Noncommercial 1.0.0 &middot; Free
-          for education and personal use &middot; Commercial licensing funds
-          ongoing development.
+          <a href="/licensing">Platform: PolyForm Noncommercial 1.0.0 · Licensing and data use</a>
         </p>
         <p class="zh-only" style="margin: 0; font-size: 12px; line-height: 1.5">
-          源码公开 &middot; PolyForm Noncommercial 1.0.0 &middot;
-          教育与个人使用免费 &middot; 商业授权支持持续开发。
+          <a href="/licensing">平台：PolyForm Noncommercial 1.0.0 · 许可与数据使用</a>
         </p>
       </footer>
     </div>

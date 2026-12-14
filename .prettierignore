@@ -16,4 +16,4 @@ __pycache__
 *.png
 *.ico
 *.svg
-benchmark/simulator/results
+vendor/

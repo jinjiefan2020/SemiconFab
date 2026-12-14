@@ -100,16 +100,13 @@ The twin visualizes data epistemic uncertainty directly in WebGL materials to pr
 
 ### Source Event Log Generation
 
-The simulation event stream is generated directly by running the validated MIMAC-2026 T1 discrete-event simulator (`benchmark/simulator/mimac2026/sim.py`) configured with the deterministic FIFO scheduling baseline over a continuous 30-day run ($T = 720.0\text{ hours}$):
+To generate a **candidate**, use the pinned [MIMAC-2026 simulator](https://github.com/jinjiefan2020/mimac2026). The generator uses FIFO, 30 days and seed 42. It calculates the sampling stride; this is not a command-line setting. Write to a new output path and review the differences rather than replacing the published stream:
 
 ```bash
-python scripts/generate_twin_events.py \
-  --days 30 \
-  --policy fifo \
-  --seed 42 \
-  --output events-t1-fifo.jsonl \
-  --downsample-factor 13
+python scripts/generate_twin_events.py --output /tmp/events-t1-fifo-candidate.jsonl
 ```
+
+The counts, stride and size below describe the retained historical snapshot (27,263 events). A new run with the current engine and dependencies need not produce the same totals.
 
 ### Downsampling Algorithm & Budget Guarantee
 

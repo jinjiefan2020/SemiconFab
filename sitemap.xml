@@ -216,4 +216,9 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://semiconfab.org/guide" />
   </url>
+  <url>
+    <loc>https://semiconfab.org/licensing</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://semiconfab.org/licensing?lang=en" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://semiconfab.org/licensing?lang=zh" />
+  </url>
 </urlset>

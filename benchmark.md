@@ -84,29 +84,11 @@ MIMAC-2026 规范了半导体制造运行的三个核心基准任务，覆盖机
 
 The previous 78.65% lithography result reflected upstream starvation from overloaded etch and CVD groups. The corrected simulation includes the mean setup allowance once and uses the setup family count configured for each tool group.
 
-<!-- BEGIN FORMAL T1 RESULTS -->
-30 seeds (100–129), 60 days of warm-up and 365 days of evaluation. T1 dispatching with scheduled PM disabled. Lot KPIs include only lots released and completed in the evaluation window.
+In the formal T1 evaluation, Gate 1 passed, Gates 2 and 3 failed, and Gate 4 still requires review. The browser demo is not a substitute for this evaluation.
 
-FIFO mean available-time utilization was 79.79% for etch and 70.25% for CVD.
+正式 T1 评测中，第 1 项通过，第 2、3 项未通过，第 4 项仍需复核。浏览器演示不能替代正式评测。
 
-| SPEC §6 gate | Status | Observation |
-| --- | --- | --- |
-| 1. Lithography utilization | PASS | 88.70% (target 88%–93%) |
-| 2. WIP at +5% arrivals | FAIL | +8.35% (target ≥35%) |
-| 3. CR vs. FIFO tardiness | FAIL | FIFO − CR +1.19 s. Paired t-test p = 0.2504 (target &lt;0.01) |
-| 4. Stability and deadlocks | REVIEW REQUIRED | Peak queue 252 lots (TG01_LITHO). Longest sampled stall 4.1 min. Queue boundedness remains open. |
-
-First → last 30 days mean WIP was 182.5 → 183.9 lots for FIFO and 198.1 → 197.8 lots for FIFO at +5% arrivals.
-
-| Policy / 策略 | Cycle time (d) / 周期 | Tardiness (s) / 逾期 | Lithography (%) / 光刻利用率 | Throughput (wafers/d) / 产出 | WIP (lots) / 在制品 |
-| --- | --- | --- | --- | --- | --- |
-| FIFO | 3.24 [3.23–3.24] | 7.16 [4.62–9.70] | 88.70 [88.44–88.96] | 1,365 [1,361–1,368] | 183.0 [182.2–183.7] |
-| SPT | 3.24 [3.23–3.24] | 7.16 [4.62–9.70] | 88.70 [88.44–88.96] | 1,365 [1,361–1,368] | 183.0 [182.2–183.7] |
-| EDD | 3.26 [3.25–3.26] | 5.15 [3.11–7.18] | 88.69 [88.43–88.96] | 1,365 [1,361–1,368] | 184.1 [183.2–185.0] |
-| CR | 3.38 [3.36–3.41] | 5.97 [3.89–8.05] | 88.71 [88.45–88.97] | 1,365 [1,361–1,368] | 191.1 [189.1–193.0] |
-
-[Protocol and all replications](benchmark/simulator/results/formal-t1/validation.json) · [Baseline metrics CSV](benchmark/simulator/results/formal-t1/metrics.csv)
-<!-- END FORMAL T1 RESULTS -->
+[Protocol and replications / 评测协议与逐次结果 (JSON)](https://github.com/jinjiefan2020/mimac2026/blob/v1.0.1/results/formal-t1/validation.json) · [Baseline metrics / 基线统计 (CSV)](https://github.com/jinjiefan2020/mimac2026/blob/v1.0.1/results/formal-t1/metrics.csv)
 
 ## 7. Evaluation Protocol
 
@@ -118,11 +100,16 @@ To guarantee scientific reproducibility when evaluating novel scheduling or rein
 
 ## 8. Run It Yourself
 
-Researchers can execute the benchmark locally using standard Python tools. Install the core simulation engine via `pip install simpy numpy` and launch a 365-day experiment by executing `python run_benchmark.py --replications 30 --warmup-days 60 --run-days 365 --jobs 8`. For reinforcement learning studies, the package provides a standard Gymnasium API via `FabEnv` (spec §7), supporting state-space observation vectors and action spaces for neural network training. Download artifacts are accessible via the simulator package (`/downloads/mimac2026-simulator.zip`), the technical specification (`/MIMAC-2026-SPEC-v1.0.md`), and the process route data (`/benchmark/routes.json`).
+Unpack the [source ZIP](https://github.com/jinjiefan2020/mimac2026/releases/download/v1.0.1/mimac2026-1.0.1-source.zip). Install from the unpacked root in a new Python 3.9+ virtual environment, then run the example in a separate directory. This short run is not the formal 30-seed evaluation.
 
-研究人员可通过标准 Python 环境在本地快速运行该基准。通过 `pip install simpy numpy` 安装依赖后，执行 `python run_benchmark.py --replications 30 --warmup-days 60 --run-days 365 --jobs 8` 即可启动为期 365 天的基准实验。对于强化学习领域的探索，代码包在 `FabEnv` 类中提供了符合 Gymnasium 规范的标准交互接口（参考规范第 7 节），提供结构化的状态向量与动作空间供智能体训练。测试集核心资源链接包括仿真器源码包（`/downloads/mimac2026-simulator.zip`）、技术规范正文（`/MIMAC-2026-SPEC-v1.0.md`）以及完整工艺路线文件（`/benchmark/routes.json`）。
+解压[源码包](https://github.com/jinjiefan2020/mimac2026/releases/download/v1.0.1/mimac2026-1.0.1-source.zip)，在源码根目录用独立的 Python 3.9+ 虚拟环境安装，再到单独的目录试运行。以下短例不代表正式评测结果。
 
----
+```sh
+python -m pip install .
+mkdir -p ../mimac-run
+cd ../mimac-run
+mimac-benchmark --replications 1 --warmup-days 1 --run-days 7 --output-dir quick
+```
 
 ## 9. Limitations
 
@@ -132,28 +119,15 @@ The simulation uses synthetic parameters. The formal results cover T1 with sched
 
 ---
 
-## 10. Cite & Download
+## 10. Source and citation / 源码与引用
 
-When utilizing MIMAC-2026 in published scientific literature or industrial benchmarks, please cite the official technical report:
+SemiconFab.org. *MIMAC-2026 Benchmark Testbed*, v1.0.1. Include the exact revision used. 引用时请注明实际使用的代码版本。
 
-```bibtex
-@techreport{semiconfab2026mimac,
-  author      = {{SemiconFab Benchmarking Consortium}},
-  title       = {MIMAC-2026: An Open Benchmark Testbed for 300mm Wafer Fab Scheduling, AMHS Routing, and Predictive Maintenance},
-  institution = {SemiconFab Consortium},
-  number      = {SF-TR-2026-01},
-  year        = {2026},
-  version     = {1.0}
-}
-```
+[v1.0.1 DOI / 此版本](https://doi.org/10.5281/zenodo.25171172) · [Concept DOI / 全部版本](https://doi.org/10.5281/zenodo.25171171)
 
-Downloadable benchmark assets:
+[Repository](https://github.com/jinjiefan2020/mimac2026) · [Release](https://github.com/jinjiefan2020/mimac2026/releases/tag/v1.0.1) · [CITATION.cff](https://github.com/jinjiefan2020/mimac2026/blob/v1.0.1/CITATION.cff) · [Specification](https://github.com/jinjiefan2020/mimac2026/blob/v1.0.1/docs/SPEC-v1.0.md) · [Routes](https://github.com/jinjiefan2020/mimac2026/blob/v1.0.1/data/routes.json) · [Website JSON](/benchmark/routes.json)
 
-- **Simulator Package**: [/downloads/mimac2026-simulator.zip](/downloads/mimac2026-simulator.zip)
-- **Technical Specification**: [/MIMAC-2026-SPEC-v1.0.md](/MIMAC-2026-SPEC-v1.0.md)
-- **Process Route Definitions**: [/benchmark/routes.json](/benchmark/routes.json)
-
-在学术论文或技术报告中引用 MIMAC-2026 时，请采用上述 BibTeX 条目。官方数据与代码包下载链接同上。
+Simulator code: Apache-2.0. Project-owned benchmark text, synthetic routes and configuration, and formal T1 results: CC BY 4.0. [Terms by file](https://github.com/jinjiefan2020/mimac2026/blob/v1.0.1/LICENSING.md) · [Platform licensing](/licensing).
 
 ---
 

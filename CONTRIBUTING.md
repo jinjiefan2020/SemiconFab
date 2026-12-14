@@ -1,71 +1,28 @@
-# Contributing to SemiconFab
+# Contributing to SemiconFab.org
 
-Thank you for your interest in contributing to SemiconFab! This project is **source-available** under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+## Platform issues
 
----
+Please open an [issue](https://github.com/jinjiefan2020/SemiconFab/issues) for bugs, corrections and feature requests. Include reproducible steps and the expected result. Do not share confidential material. We do not accept external platform code pull requests by default. A separately agreed contribution process would be required before accepting platform code.
 
-## 1. How to Submit Equipment Data
+Submit simulator or validator changes to [MIMAC-2026](https://github.com/jinjiefan2020/mimac2026/blob/v1.0.1/CONTRIBUTING.md) or the [Equipment Schema repository](https://github.com/jinjiefan2020/semiconfab-equipment-schema/blob/v1.0.1/CONTRIBUTING.md). Follow the relevant repository's sign-off and licensing instructions.
 
-We actively encourage fab engineers, equipment specialists, and researchers to expand and verify our equipment catalog.
+## Equipment records
 
-1. **Equipment Submission Runbook**:
-   Please read our comprehensive submission guide: [SUBMISSION.md](SUBMISSION.md).
-2. **Interactive Web Form**:
-   You can submit new equipment records or fill in missing fields for draft records using the web form at [/add-equipment](https://semiconfab.org/add-equipment) (`add-equipment.html`).
-3. **Data Provenance Tiers**:
-   Every contributed data point must be accompanied by an explicit provenance tier:
-   - `vendor_confirmed`: Published OEM documentation (datasheet, whitepaper).
-   - `independent_verified`: Third-party physical cleanroom audit or certified dealer inspection.
-   - `community_corroborated`: $\ge 2$ independent semiconductor engineers concordant within 5%.
-   - `inferred`: Derived from platform family physics, node scaling, or engineering calculation.
-   - `synthetic`: Computational estimate (requires explicit disclaimer).
-4. **Local Validation**:
-   Validate your generated JSON records against `schema.json` using the bundled Python CLI:
-   ```bash
-   pip install ./tools/validator
-   schemavalidator validate path/to/your/record.json
-   ```
+Use the [equipment form](https://semiconfab.org/add-equipment) or send a data-only issue, email or record submission. Provide a source for each claim and distinguish measured, inferred and synthetic values. Do not submit confidential quotes, third-party documents, personal contact details or material you cannot authorize for public display. Use a public attribution name.
 
----
+Include this statement with each new submission:
 
-## 2. Code Style & Tooling
+> I have the right to submit this record. I authorize SemiconFab.org to verify it and display the submitted data publicly. I do not grant commercial database rights through this submission.
 
-To ensure consistency across the codebase, we enforce automated formatting:
+> 我有权提交这条记录，并授权 SemiconFab.org 核验和公开展示所提交的数据。本次提交不授予商业数据库使用权。
 
-- **Prettier**:
-  - Indentation: 2 spaces (no tabs)
-  - Quotes: Double quotes
-  - Semicolons: Always
-  - Trailing Commas: All
-  - Run formatter:
-    ```bash
-    npm run format
-    ```
-  - Check formatting:
-    ```bash
-    npm run format:check
-    ```
-- **ESLint**:
-  - Run linter:
-    ```bash
-    npm run lint
-    ```
+Commercial database use requires separate, explicit permission. Neither silence nor a local download or copy grants permission. These submission terms do not change rights in historical records. Maintainers must check that the statement accompanies each incoming record before considering it for publication.
 
----
+Install the [validator release](https://github.com/jinjiefan2020/semiconfab-equipment-schema/releases/tag/v1.0.1) in a virtual environment, then run:
 
-## 3. Pull Request Guidelines
+```sh
+python -m pip install https://github.com/jinjiefan2020/semiconfab-equipment-schema/releases/download/v1.0.1/schemavalidator-1.0.1-py3-none-any.whl
+schemavalidator validate record.json
+```
 
-1. **No Behavior Change Without an Issue**:
-   All PRs that alter existing behavior, UI logic, or simulation models must be linked to an existing GitHub Issue discussing the rationale and pedagogical impact.
-2. **Untouchable Assets**:
-   Published numbers (7 L1 / 114 draft records, 18 tool groups / 217 machines) and canonical trace files (`catalog.json`, `events-t1-fifo.jsonl`) are protected contracts. Pull requests altering these core files without prior working-group sign-off will be rejected.
-3. **Bilingual Requirement**:
-   All user-facing strings must support both English and Simplified Chinese.
-4. **Documentation**:
-   If an architectural trade-off or non-obvious design choice is made, record the decision and justification in `ASSUMPTIONS.md`.
-
----
-
-## 4. Licensing of Contributions
-
-By submitting a pull request or equipment dataset, you agree that your contribution will be licensed under the project's [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use requires a separate license — contact info@semiconfab.org.
+See [the submission runbook](SUBMISSION.md) for checks and [the license map](https://semiconfab.org/licensing) for scope.

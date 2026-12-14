@@ -21,3 +21,18 @@
 /og-image.svg
   Content-Type: image/svg+xml; charset=utf-8
   Cache-Control: public, max-age=86400
+
+/schema.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/schema/equipment/1.0/schema.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/benchmark/routes.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/benchmark/pyodide-worker.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/vendor/*
+  Cache-Control: public, max-age=0, must-revalidate

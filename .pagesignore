@@ -1,2 +1,62 @@
-backups/
+# Offline exclusion inventory. Pages Git integration does not enforce this file.
+# Build only the reviewed list in scripts/pages-public.txt for an isolated preview.
+# This does not hide files from the public Git repository or Git history.
+.git/
+.github/
+.gitignore
+.pagesignore
+.prettierignore
+.prettierrc
+.wrangler/
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
 *.sql
+*.log
+*.patch
+*.zip
+*.env
+.env.*
+backups/
+node_modules/
+output/
+dev/
+pkg/
+scripts/
+tools/
+tests/
+eslint.config.mjs
+package.json
+package-lock.json
+wrangler.toml
+
+# Internal docs and maintenance indexes. Public specifications stay reachable.
+ASSUMPTIONS.md
+CLEANUP-REPORT.md
+DEPLOYMENT.md
+TWIN-DATA-MAP.md
+README.md
+SUBMISSION.md
+CONTRIBUTING.md
+CHANGELOG.md
+benchmark/README.md
+benchmark/routes-v1.1.json
+diagrams/README.md
+downloads/README.md
+js/README.md
+twin/README.md
+
+# Only the four published topic indexes, approved snapshot and display BOM.
+# Exclude data contents (not the directory) so explicit negation can work.
+data/*
+!data/fab-apc-yield-metrology.json
+!data/fab-data-layer.json
+!data/fab-mes.json
+!data/fab-operations.json
+!data/price_estimates.json
+!data/twin_bom_costs.json
+
+# Runtime assets nested below vendor/ must not be caught by broader data rules.
+!vendor/mimac2026/mimac2026/data/fab_config.json
+!vendor/mimac2026/data/routes.json

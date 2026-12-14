@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Licensing and data use · SemiconFab.org</title>
+    <meta name="description" content="Find the terms for the SemiconFab website, MIMAC-2026 simulator, Equipment Schema, validator, equipment records and estimates." />
+    <link rel="canonical" href="https://semiconfab.org/licensing" />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/css/semicon-theme.css" />
+    <style>
+      html[data-lang="en"] span[lang="zh-CN"], html[data-lang="zh"] span[lang="en"] { display: none; }
+      .license-guide { width: min(1080px, 88%); margin: 0 auto; padding: clamp(2.8rem, 6vw, 5.5rem) 0; }
+      .license-guide :is(section, aside) { scroll-margin-top: calc(var(--sc-header-height) + 12px); }
+      .license-guide .intro { max-width: 810px; margin-bottom: 2rem; }
+      .license-guide .kicker, .license-guide .number, .license-guide .terms {
+        font: 600 .81rem/1.6 ui-monospace, monospace; color: var(--sc-text-link); }
+      .license-guide .kicker { letter-spacing: .09em; text-transform: uppercase; }
+      .license-guide h1 { font: 500 clamp(2.65rem, 5.5vw, 4.85rem)/1.08 Georgia, serif;
+        letter-spacing: -.045em; margin: .7rem 0 1.2rem; text-wrap: balance; }
+      .license-guide :is(h1,h2) span[lang="zh-CN"] { letter-spacing: 0; }
+      .license-guide h2 { margin: .22rem 0 .55rem; font-size: clamp(1.3rem, 2vw, 1.55rem); line-height: 1.3; }
+      .license-guide p { color: var(--sc-text-muted); line-height: 1.72; margin: 0 0 .8rem; }
+      .license-guide .intro p { font-size: clamp(1rem, 1.5vw, 1.2rem); max-width: 64ch; }
+      .license-guide a { color: var(--sc-text-link); text-decoration: underline; text-underline-offset: .24em; }
+      .license-guide a:hover { text-decoration-thickness: 2px; }
+      .license-guide a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+      .license-guide .jump, .license-guide .links { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; }
+      .license-guide .jump { margin-bottom: 1.5rem; }
+      .license-guide .jump a, .license-guide .links a { display: inline-flex; align-items: center; min-height: 42px; font-weight: 600; font-size: .9rem; }
+      .license-guide section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 2.8rem;
+        padding: 2rem 0; border-top: 1px solid var(--sc-border); }
+      .license-guide .scope { overflow-wrap: anywhere; }
+      .license-guide .number { font-weight: 500; letter-spacing: .08em; }
+      .license-guide .terms { font-size: .82rem; }
+      .license-guide code { color: var(--sc-text-main); font-size: .9em; }
+      .license-guide aside { border-left: 3px solid var(--sc-accent-cyan); background: var(--sc-bg-panel);
+        padding: 1.5rem 2rem; overflow-wrap: anywhere; }
+      .license-guide aside p { margin-bottom: 0; }
+      @media (max-width: 760px) {
+        .license-guide section { grid-template-columns: 1fr; gap: 1rem; padding: 1.45rem 0; }
+        .license-guide .jump, .license-guide .links { gap: 0 1rem; }
+        .license-guide .links a { min-height: 44px; }
+        .license-guide aside { padding: 1.1rem; }
+      }
+    </style>
+  </head>
+  <body class="sc-themed">
+    <div id="sc-header-mount"></div>
+    <main class="license-guide">
+      <div class="intro">
+        <div class="kicker">SemiconFab.org · v2.0</div>
+        <h1><span lang="en">Licensing and data use</span><span lang="zh-CN">许可与数据使用</span></h1>
+        <p><span lang="en">The website, simulator and equipment schema have different terms. Choose what you want to reuse to find its license and source.</span><span lang="zh-CN">网站平台、模拟器和设备规范分别适用不同的许可。选择要复用的内容，查看对应条款与来源。</span></p>
+      </div>
+      <nav class="jump" aria-label="Licenses / 许可分类">
+        <a href="#platform"><span lang="en">Platform</span><span lang="zh-CN">平台</span></a>
+        <a href="#simulator"><span lang="en">Simulator</span><span lang="zh-CN">模拟器</span></a>
+        <a href="#schema"><span lang="en">Schema</span><span lang="zh-CN">规范与验证器</span></a>
+        <a href="#data"><span lang="en">Data</span><span lang="zh-CN">数据与估价</span></a>
+        <a href="#trademarks"><span lang="en">Trademarks</span><span lang="zh-CN">商标</span></a>
+      </nav>
+
+      <section id="platform" aria-labelledby="platform-heading">
+        <div class="heading">
+          <div class="number">01</div>
+          <h2 id="platform-heading"><span lang="en">Website and digital twin</span><span lang="zh-CN">网站与数字孪生</span></h2>
+          <div class="terms">PolyForm Noncommercial 1.0.0</div>
+        </div>
+        <div class="scope"><p><span lang="en">The platform source is available to inspect and use under the noncommercial license. This covers the website interface, visualization code and layout tools. It is not an open-source license.</span><span lang="zh-CN">平台源码公开，可按非商业许可的条款查阅和使用。适用范围包括网站界面、可视化代码与布局工具。该许可不是开源许可。</span></p><p><span lang="en">For commercial deployment or integration beyond these terms, contact us. Separate model assets, teaching materials and third-party content are not relicensed by the software releases.</span><span lang="zh-CN">商业部署或集成如超出许可范围，请先联系授权。独立模型资产、教学资料和第三方内容不会因软件发布而改变许可。</span></p>
+          <div class="links"><a href="https://github.com/jinjiefan2020/SemiconFab"><span lang="en">Website repository</span><span lang="zh-CN">网站仓库</span></a> <a href="https://github.com/jinjiefan2020/SemiconFab/blob/main/LICENSE"><span lang="en">Platform license</span><span lang="zh-CN">平台许可全文</span></a> <a href="#contact"><span lang="en">Commercial inquiries</span><span lang="zh-CN">商业授权咨询</span></a></div>
+        </div>
+      </section>
+
+      <section id="simulator" aria-labelledby="simulator-heading">
+        <div class="heading">
+          <div class="number">02</div>
+          <h2 id="simulator-heading"><span lang="en">MIMAC-2026</span><span lang="zh-CN">MIMAC-2026 模拟器</span></h2>
+          <div class="terms">Apache-2.0 · CC BY 4.0</div>
+        </div>
+        <div class="scope"><p><span lang="en">Simulator code is open source under Apache-2.0. The project’s own specification, synthetic routes and configuration, and formal T1 results are available under CC BY 4.0.</span><span lang="zh-CN">模拟器代码按 Apache-2.0 开源。项目自有的规范正文、合成路线与配置、正式 T1 结果采用 CC BY 4.0。</span></p><p><span lang="en">When reusing these documents or data, credit SemiconFab.org, link to the source and license, and indicate changes. Referenced standards and external publications keep their own terms.</span><span lang="zh-CN">复用上述文档或数据时，请署名 SemiconFab.org，附上来源与许可链接，并注明改动。被引用的标准和外部出版物仍适用各自条款。</span></p>
+          <div class="links"><a href="https://github.com/jinjiefan2020/mimac2026"><span lang="en">Simulator repository</span><span lang="zh-CN">模拟器仓库</span></a> <a href="https://github.com/jinjiefan2020/mimac2026/releases/tag/v1.0.1"><span lang="en">Release 1.0.1</span><span lang="zh-CN">正式版 1.0.1</span></a> <a href="https://github.com/jinjiefan2020/mimac2026/blob/v1.0.1/LICENSING.md"><span lang="en">Terms by file</span><span lang="zh-CN">逐文件许可</span></a></div>
+        </div>
+      </section>
+
+      <section id="schema" aria-labelledby="schema-heading">
+        <div class="heading">
+          <div class="number">03</div>
+          <h2 id="schema-heading"><span lang="en">Equipment schema and validator</span><span lang="zh-CN">设备规范与验证器</span></h2>
+          <div class="terms">Apache-2.0 · MIT · CC BY 4.0</div>
+        </div>
+        <div class="scope"><p><span lang="en">The Equipment JSON Schema 1.0 is open source under Apache-2.0. The validator code is MIT licensed. Both Python distributions contain both components, so their license expression is <code>MIT AND Apache-2.0</code>.</span><span lang="zh-CN">设备 JSON Schema 1.0 按 Apache-2.0 开源，验证器代码采用 MIT 许可。两种 Python 发行包均含这两个部分，因此许可表达式为 <code>MIT AND Apache-2.0</code>。</span></p><p><span lang="en">The specification text and diagram in the upstream documentation use CC BY 4.0. Credit SemiconFab.org and identify any changes. The schema describes the record format; it does not license records that use the format.</span><span lang="zh-CN">上游规范正文与分层图采用 CC BY 4.0。复用时请署名 SemiconFab.org 并标明改动。Schema 只定义记录格式，不授予使用该格式的设备记录的权利。</span></p>
+          <div class="links"><a href="https://github.com/jinjiefan2020/semiconfab-equipment-schema"><span lang="en">Schema repository</span><span lang="zh-CN">规范仓库</span></a> <a href="https://github.com/jinjiefan2020/semiconfab-equipment-schema/releases/tag/v1.0.1"><span lang="en">Release 1.0.1</span><span lang="zh-CN">正式版 1.0.1</span></a> <a href="https://github.com/jinjiefan2020/semiconfab-equipment-schema/blob/v1.0.1/LICENSING.md"><span lang="en">Terms by file</span><span lang="zh-CN">逐文件许可</span></a></div>
+        </div>
+      </section>
+
+      <section id="data" aria-labelledby="data-heading">
+        <div class="heading">
+          <div class="number">04</div>
+          <h2 id="data-heading"><span lang="en">Catalog and estimates</span><span lang="zh-CN">设备目录与估价</span></h2>
+          <div class="terms"><span lang="en">Existing terms</span><span lang="zh-CN">沿用原条款</span></div>
+        </div>
+        <div class="scope"><p><span lang="en">The October 2026 snapshot of <strong>167 published estimates</strong> remains publicly accessible under its existing terms: 36 reported ranges with source links and 131 category estimates. A missing estimate is not a zero price.</span><span lang="zh-CN">2026 年 10 月快照中的 <strong>167 条估价</strong>继续公开可查，沿用原条款。其中 36 条有公开来源链接，131 条按类别估算。暂无估价不代表价格为零。</span></p><p><span lang="en">Public access does not put the snapshot or the full commercial database under CC BY. It grants no additional rights to quote histories, evidence packages, pricing models, bulk products or APIs. New submissions require permission for verification and public display; commercial database use requires separate, explicit permission.</span><span lang="zh-CN">公开可查不表示估价快照或完整商业数据库采用 CC BY，也不额外授权使用询价历史、证据包、定价模型、批量数据产品或 API。新提交记录需要获得核验和公开展示许可，商业数据库使用须另行明确授权。</span></p>
+          <div class="links"><a href="/catalog-demo"><span lang="en">Browse the catalog</span><span lang="zh-CN">浏览设备目录</span></a> <a href="/verification"><span lang="en">Verification policy</span><span lang="zh-CN">核验政策</span></a> <a href="https://github.com/jinjiefan2020/SemiconFab/blob/main/CONTRIBUTING.md"><span lang="en">Submission terms</span><span lang="zh-CN">提交条款</span></a></div>
+        </div>
+      </section>
+
+      <section id="trademarks" aria-labelledby="trademarks-heading">
+        <div class="heading">
+          <div class="number">05</div>
+          <h2 id="trademarks-heading"><span lang="en">Name and marks</span><span lang="zh-CN">名称与商标</span></h2>
+          <div class="terms"><span lang="en">Rights retained</span><span lang="zh-CN">保留权利</span></div>
+        </div>
+        <div class="scope"><p><span lang="en">Use the SemiconFab name for accurate references such as “compatible with SemiconFab Equipment Schema 1.0”. Give forks a distinct name, logo and domain. Do not imply endorsement. Manufacturer names and marks belong to their respective owners.</span><span lang="zh-CN">可如实引用 SemiconFab 名称，例如“兼容 SemiconFab 设备 Schema 1.0”。分支项目请使用独立的名称、标志与域名，不得暗示官方背书。厂商名称与商标归各权利人所有。</span></p>
+          <div class="links"><a href="https://github.com/jinjiefan2020/mimac2026/blob/v1.0.1/THIRD-PARTY-NOTICES.md"><span lang="en">Simulator notices</span><span lang="zh-CN">模拟器第三方声明</span></a> <a href="https://github.com/jinjiefan2020/semiconfab-equipment-schema/blob/v1.0.1/THIRD-PARTY-NOTICES.md"><span lang="en">Validator notices</span><span lang="zh-CN">校验器第三方声明</span></a></div>
+        </div>
+      </section>
+
+      <aside id="contact">
+        <h2><span lang="en">Commercial licensing</span><span lang="zh-CN">商业授权咨询</span></h2>
+        <p><span lang="en">Tell us which component you want to use and how you plan to use it.</span><span lang="zh-CN">请说明您想使用的内容及用途。</span> <a href="mailto:info@semiconfab.org">info@semiconfab.org</a></p>
+      </aside>
+    </main>
+    <div id="sc-footer-mount"></div>
+    <script src="/js/site-nav.js"></script>
+    <script>
+      if (window.SemiconSiteNav.getLang() === "zh") {
+        document.title = "许可与数据使用 · SemiconFab.org";
+      }
+    </script>
+  </body>
+</html>

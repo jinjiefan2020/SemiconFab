@@ -36,15 +36,15 @@ replacement = '''              ${
                     ${currentLang === "zh" ? "对比此机台 →" : "Compare this tool →"}
                   </a>
                 </div>
-                ${est && est.basis !== "unknown" && est.low_usd ? `
+                ${hasPriceRange(priceEstimatesData[item.record_id]) ? `
                   <div style="font-size: 0.875rem; font-weight: 800; color: #fff;">
-                    ${formatPriceUSD(est.low_usd)} – ${formatPriceUSD(est.high_usd)} USD
-                    <span class="basis-pill basis-${est.basis || 'category_estimate'}" style="margin-left: 6px;">● ${est.basis === 'reported' ? t.basisReported : (est.basis === 'observed_listing' ? t.basisObserved : t.basisEstimate)}</span>
-                    <span class="cond-pill">${est.condition === 'used' ? t.condUsed : (est.condition === 'refurbished' ? t.condRefurbished : t.condNew)}</span>
+                    ${formatPriceUSD(priceEstimatesData[item.record_id].low_usd)} – ${formatPriceUSD(priceEstimatesData[item.record_id].high_usd)} USD
+                    <span class="basis-pill basis-${priceEstimatesData[item.record_id].basis || 'category_estimate'}" style="margin-left: 6px;">● ${priceEstimatesData[item.record_id].basis === 'reported' ? t.basisReported : (priceEstimatesData[item.record_id].basis === 'observed_listing' ? t.basisObserved : t.basisEstimate)}</span>
+                    <span class="cond-pill">${priceEstimatesData[item.record_id].condition === 'used' ? t.condUsed : (priceEstimatesData[item.record_id].condition === 'refurbished' ? t.condRefurbished : t.condNew)}</span>
                   </div>
-                  ${est.note ? `<div style="font-size: 0.75rem; color: #94a3b8; line-height: 1.4;">${escapeHtml(est.note)}</div>` : ''}
-                  ${est.source_url ? `<div><a href="${escapeHtml(est.source_url)}" target="_blank" rel="noopener noreferrer" style="font-size: 0.75rem; color: #38bdf8; text-decoration: underline;">🔗 ${currentLang === 'zh' ? '公开来源出处 / 报道' : 'Public Source Citation'}</a></div>` : ''}
-                ` : `<div style="color: #64748b; font-size: 0.75rem;">${t.fields.notAvailable}</div>`}
+                  ${priceEstimatesData[item.record_id].note ? `<div style="font-size: 0.75rem; color: #94a3b8; line-height: 1.4;">${escapeHtml(priceEstimatesData[item.record_id].note)}</div>` : ''}
+                  ${priceEstimatesData[item.record_id].source_url ? `<div><a href="${escapeHtml(priceEstimatesData[item.record_id].source_url)}" target="_blank" rel="noopener noreferrer" style="font-size: 0.75rem; color: #38bdf8; text-decoration: underline;">🔗 ${currentLang === 'zh' ? '公开来源出处 / 报道' : 'Public Source Citation'}</a></div>` : ''}
+                ` : `<div style="color: #64748b; font-size: 0.75rem;">${missingPrice(currentLang)}</div>`}
               </div>
             </div>'''
 

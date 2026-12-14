@@ -3,8 +3,7 @@ export default [
     ignores: [
       "node_modules/**",
       ".venv/**",
-      "benchmark/simulator/**",
-      "tools/validator/**",
+      "vendor/**",
       "output/**",
       "**/*.html",
     ],
