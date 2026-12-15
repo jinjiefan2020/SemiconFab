@@ -3,22 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title data-i18n="site_title">
-      SemiconFab.org — Open Semiconductor Fab Digital Twin Platform
+    <title data-i18n="home_site_title">
+      Inside a Semiconductor Fab: Interactive 3D Tour | SemiconFab
     </title>
 
     <!-- Primary SEO Meta Tags -->
     <meta
       name="title"
-      content="SemiconFab.org — Open Semiconductor Fab Digital Twin Platform"
+      content="Inside a Semiconductor Fab: Interactive 3D Tour | SemiconFab"
     />
     <meta
       name="description"
-      content="SemiconFab.org is an open-access 300mm (12-inch) semiconductor wafer fabrication digital twin platform. Explore FOUP mini-environment (ISO Class 1) & ISO Class 4/5 cleanroom 3D architecture, subfab MEP infrastructure, 253 OEM equipment engineering taxonomy, SECS/GEM SEMI E10 telemetry, cascading yield simulation, and STDF / WM-811K spatial wafer map defect analytics."
-    />
-    <meta
-      name="keywords"
-      content="Semiconductor Fab, Digital Twin, 300mm Wafer, Cleanroom, Subfab, SEMI E10, SECS/GEM, Lithography, Etch, CVD, CMP, STDF, YMS, 半导体晶圆厂, 数字孪生, 洁净室, 先进制程, 晶圆地图, 半导体设备, WM-811K, MEP Piping"
+      content="Tour a simulated 300 mm semiconductor fab in 3D. Follow a wafer through the cleanroom, browse 253 equipment models and explore what a fab costs to build."
     />
     <meta name="author" content="SemiconFab.org Initiative" />
     <meta
@@ -27,18 +23,8 @@
     />
     <meta name="theme-color" content="#090d16" />
 
-    <!-- Canonical URL & Hreflang for International SEO -->
+    <!-- Canonical URL -->
     <link rel="canonical" href="https://semiconfab.org/" />
-    <link rel="alternate" hreflang="x-default" href="https://semiconfab.org/" />
-    <link rel="alternate" hreflang="en" href="https://semiconfab.org/" />
-    <link rel="alternate" hreflang="zh-CN" href="https://semiconfab.org/" />
-    <link rel="alternate" hreflang="zh-TW" href="https://semiconfab.org/" />
-    <link rel="alternate" hreflang="ja" href="https://semiconfab.org/" />
-    <link rel="alternate" hreflang="ko" href="https://semiconfab.org/" />
-    <link rel="alternate" hreflang="de" href="https://semiconfab.org/" />
-    <link rel="alternate" hreflang="fr" href="https://semiconfab.org/" />
-    <link rel="alternate" hreflang="es" href="https://semiconfab.org/" />
-    <link rel="alternate" hreflang="it" href="https://semiconfab.org/" />
 
     <!-- Open Graph / Facebook / LinkedIn / WeChat -->
     <meta property="og:type" content="website" />
@@ -46,11 +32,11 @@
     <meta property="og:site_name" content="SemiconFab.org" />
     <meta
       property="og:title"
-      content="SemiconFab.org — Open Semiconductor Fab Digital Twin Platform"
+      content="Inside a Semiconductor Fab: Interactive 3D Tour | SemiconFab"
     />
     <meta
       property="og:description"
-      content="Explore a source-available 300mm semiconductor fab digital twin: architectural cleanroom layout, subfab utility loops, 253 OEM equipment taxonomy, cascading yield modeling, and real-time SECS/GEM telemetry."
+      content="Tour a simulated 300 mm semiconductor fab in 3D. Follow a wafer through the cleanroom, browse 253 equipment models and explore what a fab costs to build."
     />
     <meta property="og:image" content="https://semiconfab.org/og-image.png" />
     <meta
@@ -72,11 +58,11 @@
     <meta name="twitter:url" content="https://semiconfab.org/" />
     <meta
       name="twitter:title"
-      content="SemiconFab.org — Open Semiconductor Fab Digital Twin Platform"
+      content="Inside a Semiconductor Fab: Interactive 3D Tour | SemiconFab"
     />
     <meta
       name="twitter:description"
-      content="Explore a source-available 300mm semiconductor fab digital twin: architectural cleanroom layout, subfab utility loops, 253 OEM equipment taxonomy, cascading yield modeling, and real-time SECS/GEM telemetry."
+      content="Tour a simulated 300 mm semiconductor fab in 3D. Follow a wafer through the cleanroom, browse 253 equipment models and explore what a fab costs to build."
     />
     <meta name="twitter:image" content="https://semiconfab.org/og-image.png" />
     <meta
@@ -102,7 +88,7 @@
       href="https://semiconfab.org/sitemap.xml"
     />
 
-    <!-- JSON-LD Structured Data (Schema.org) for Rich Results & AI Search Synthesizers -->
+    <!-- Site, homepage and interactive models -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -112,18 +98,9 @@
             "@id": "https://semiconfab.org/#website",
             "url": "https://semiconfab.org/",
             "name": "SemiconFab.org",
-            "description": "Open Semiconductor Fab Digital Twin Platform",
-            "inLanguage": [
-              "en",
-              "zh-CN",
-              "zh-TW",
-              "ja",
-              "ko",
-              "de",
-              "fr",
-              "es",
-              "it"
-            ]
+            "description": "Open-access teaching and research platform for semiconductor manufacturing.",
+            "publisher": { "@id": "https://semiconfab.org/#organization" },
+            "inLanguage": ["en", "zh-CN"]
           },
           {
             "@type": "Organization",
@@ -149,14 +126,15 @@
             "url": "https://semiconfab.org/twin",
             "applicationCategory": "EngineeringApplication",
             "operatingSystem": "All Web Browsers (WebGL 2.0)",
-            "description": "Interactive 2D blueprint and 3D cleanroom digital twin simulation for 300mm advanced semiconductor wafer fabrication.",
+            "description": "Explore a 2D floor plan and a 3D model of a 300 mm fab. This teaching simulation uses no live production data.",
             "browserRequirements": "Requires WebGL support",
             "featureList": [
               "300mm Cleanroom FOUP Mini-Environment (ISO Class 1) Spatial Simulation",
               "Subfab MEP Piping X-Ray (UPW, Process Gas, Vacuum, Exhaust)",
-              "253 OEM Tool Engineering Taxonomy & 55+ 3D OEM Equipment Models",
-              "SECS/GEM & SEMI E10 Real-Time Telemetry Streaming",
-              "Level 4 YMS STDF Datalog Parsing and WM-811K Defect Heatmaps"
+              "Equipment models with source labels",
+              "Simulated SECS/GEM telemetry and SEMI E10 equipment states",
+              "Illustrative yield models and Cp/Cpk calculations using simulated data",
+              "STDF log examples and WM-811K defect heatmaps"
             ]
           },
           {
@@ -205,63 +183,65 @@
             "description": "Interactive 10-step 3D CAD fabrication evolution of HBM3E/HBM4 high-bandwidth memory 3D TSV stacking and 2.5D CoWoS packaging."
           },
           {
+            "@type": "WebPage",
+            "@id": "https://semiconfab.org/#homepage",
+            "url": "https://semiconfab.org/",
+            "name": "Inside a Semiconductor Fab: Interactive 3D Tour | SemiconFab",
+            "description": "Tour a simulated 300 mm semiconductor fab in 3D. Follow a wafer through the cleanroom, browse 253 equipment models and explore what a fab costs to build.",
+            "isPartOf": { "@id": "https://semiconfab.org/#website" },
+            "about": { "@id": "https://semiconfab.org/#application" }
+          },
+          {
             "@type": "FAQPage",
             "@id": "https://semiconfab.org/#faq",
+            "inLanguage": "en",
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "Does SemiconFab.org provide 3D fabrication models for advanced transistors and memory cells?",
+                "name": "Is SemiconFab a real fab or foundry?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. SemiconFab.org features dedicated, interactive 10-step 3D CAD digital twins for the four cornerstone semiconductor devices: 14nm/7nm FinFET (Tri-Gate RMG), sub-3nm/2nm GAAFET (Gate-All-Around Nanosheet), 6F² DRAM 1T1C (Buried Wordline & MIM Capacitor), and 3D NAND Charge Trap Flash (ONON Stack & Replacement Gate)."
+                  "text": "No. SemiconFab is an open-access teaching and research platform. Its 300 mm fab model uses simulated equipment signals and has no live connection to a commercial fab."
                 }
               },
               {
                 "@type": "Question",
-                "name": "What is SemiconFab.org?",
+                "name": "What cleanroom and architectural standards are modeled?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "SemiconFab.org is an open-access engineering digital twin platform for 300mm (12-inch) semiconductor wafer fabrication plants. It provides 3D cleanroom models, subfab MEP utility infrastructure, a 253-model OEM equipment engineering taxonomy across 24 categories, SEMI E10 telemetry simulation, and yield management analytics directly in the browser."
+                  "text": "The teaching model assumes ISO Class 1 inside wafer carriers (FOUPs) and ISO Class 4–5 in the main cleanroom. The 3D view also shows the raised floor and the pumps and utilities in the subfab below. These are model assumptions, not requirements for every fab."
                 }
               },
               {
                 "@type": "Question",
-                "name": "What cleanroom standards are modeled in the digital twin?",
+                "name": "Which semiconductor equipment categories and OEM tools are included?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "The platform models modern 300mm SMIF / FOUP mini-environment architecture: ISO 14644-1 Class 1 (< 10 particles/m³ for particles ≥ 0.1 µm) is strictly maintained inside FOUP wafer pods, EFEMs, and process chambers, while the 4.5m cleanroom ballroom (Bay & Chase) maintains ISO Class 4 to Class 5 with laminar airflow through fan filter units (FFU), 600mm x 600mm raised waffle slab perforated flooring, an amber-lit photolithography core, and a 6.0m subfab utility basement (Class 10,000 / ISO 7)."
+                  "text": "The taxonomy covers 253 OEM equipment models (167 fab + 86 OSAT) across 24 semiconductor manufacturing categories: Photolithography (EUV 13.5nm, ArFi 193nm, KrF), Photoresist Track, Dry Etching (RIE, ICP, ALE), Thin Films (PECVD, LPCVD, ALD, PVD, ECD), Wet Cleaning, CMP, Thermal Processing, Ion Implantation, Metrology, Defect Inspection, Advanced Packaging, Test, and Other."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Which semiconductor equipment categories are covered?",
+                "name": "How does the Yield Management System (YMS) & Defect Simulator work?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "The platform includes 253 OEM equipment models (167 fab + 86 OSAT) across 24 semiconductor manufacturing categories: Photolithography (EUV, ArFi, KrF), Photoresist Track, Dry Etching (RIE, ICP, ALE), Thin Films (PECVD, LPCVD, ALD, PVD, ECD), Wet Cleaning, CMP, Thermal Processing, Ion Implantation, Metrology, Defect Inspection, Advanced Packaging, Test, and Other."
+                  "text": "The YMS simulator implements Poisson (Y = exp(-D0 · A)) and Murphy yield models across an 8-stage cascading wafer flow. It includes interactive WebGL 300mm wafer maps that render WM-811K benchmark spatial defect fingerprints (Edge-Ring, Center, Scratch, Donut, Random) and STDF V4 datalog parsing."
                 }
               },
               {
                 "@type": "Question",
-                "name": "How does the Yield Management System (YMS) simulation work?",
+                "name": "What industrial standards and telemetry protocols are supported?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "The YMS engine implements classical Poisson (Y = exp(-D0 * A)) and Murphy yield models across an 8-stage cascading process flow. It also includes an interactive 300mm wafer map renderer that visualizes WM-811K spatial defect patterns (Edge-Ring, Center, Scratch, Donut) and parses STDF V4 datalogs."
+                  "text": "The model simulates equipment states based on SEMI E10 and shows examples of SECS/GEM events and status variables. It does not read data from production equipment."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Does SemiconFab.org support SECS/GEM and SEMI E10 industrial telemetry?",
+                "name": "Can I use SemiconFab for teaching and research?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. The digital twin simulates SEMI E10 RAM (Reliability, Availability, Maintainability) equipment states (Productive, Standby, Scheduled Down, Unscheduled Down) and SECS/GEM (SEMI E30/E37) real-time sensor variables such as chamber pressure, RF power, gas flow rates, and pedestal temperatures."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Is SemiconFab.org free and accessible without installation?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. SemiconFab.org runs entirely in modern web browsers using WebGL/Three.js without plugins or local installation, and is built as an open initiative for engineers, researchers, educators, and industry professionals."
+                  "text": "Yes, you can explore the site in your browser. The platform source is available under PolyForm Noncommercial 1.0.0. The MIMAC-2026 simulator and equipment schema are open source under Apache-2.0. Separate terms apply to catalog data and price estimates."
                 }
               }
             ]
@@ -469,13 +449,14 @@
     <section class="home-hero" aria-labelledby="home-title">
       <div class="home-intro">
         <p class="home-kicker">300 mm · FAB / OSAT</p>
-        <h1 id="home-title" data-i18n="home_title">Inside a wafer fab</h1>
-        <p class="home-description" data-i18n="home_description">Follow a wafer through the cleanroom and see how process tools and overhead transport work together.</p>
+        <h1 id="home-title" data-i18n="home_title">Inside a Semiconductor Fab</h1>
+        <p class="home-description" data-i18n="home_description">A semiconductor fab is a factory that builds integrated circuits on silicon wafers. SemiconFab is a teaching and research platform where you can follow a wafer through a 300 mm fab in 3D.</p>
         <div class="home-actions">
           <a class="home-primary" href="/twin" data-i18n="home_enter">Enter the 3D fab</a>
-          <a class="home-secondary" href="/catalog-demo" data-i18n="home_catalog">Browse equipment</a>
+          <a class="home-secondary" href="/semiconductor-fab" data-i18n="home_fab_guide">What is a semiconductor fab?</a>
         </div>
         <div class="home-twins">
+          <a href="/catalog-demo" data-i18n="home_catalog">Browse equipment</a>
           <a href="/twin-osat" data-i18n="home_osat">OSAT packaging &amp; test ↗</a>
           <a href="/twin-mega" data-i18n="home_mega">3 nm Mega Fab ↗</a>
         </div>
@@ -523,7 +504,7 @@
     </section>
     ================= -->
 
-    <!-- ================= OPEN DATA & RESEARCH PLATFORM ================= -->
+    <!-- ================= DATA & RESEARCH TOOLS ================= -->
     <section
       id="open-data-research"
       class="py-16 border-t border-slate-200 dark:border-slate-800/80 bg-slate-50/60 dark:bg-[#070b14]/70 relative z-10"
@@ -539,27 +520,27 @@
               class="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400"
             ></i>
             <span data-i18n="odr_badge"
-              >Open Data & Research Infrastructure</span
+              >TEACHING &amp; RESEARCH</span
             >
           </div>
           <h2
             data-i18n="odr_title"
             class="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3"
           >
-            Open Semiconductor Data & Research Platform
+            Semiconductor Fab Data &amp; Research Tools
           </h2>
           <p
             data-i18n="odr_subtitle"
             class="text-sm text-slate-600 dark:text-slate-400 max-w-2xl mx-auto"
           >
-            Transparent OEM machine specifications, reproducible 300mm fab
-            scheduling benchmarks, and an open equipment schema.
+            Explore equipment records, a reproducible 300 mm fab scheduling
+            benchmark and an open equipment schema.
           </p>
         </div>
 
         <!-- Strategic Cards Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-          <!-- Card 1: Open Equipment Catalog -->
+          <!-- Card 1: Equipment Catalog -->
           <div
             class="glass-card rounded-2xl p-6 border border-slate-200/90 dark:border-slate-800 hover:border-cyan-500/60 dark:hover:border-cyan-500/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col justify-between"
           >
@@ -569,7 +550,7 @@
                   data-i18n="odr_catalog_badge"
                   class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-cyan-100 dark:bg-cyan-950/80 text-cyan-700 dark:text-cyan-300 border border-cyan-300 dark:border-cyan-800/80"
                 >
-                  253 OEM SPECIFICATIONS
+                  253 OEM MODELS
                 </span>
                 <div
                   class="w-9 h-9 rounded-xl bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-200/60 dark:border-cyan-800/50 flex items-center justify-center text-cyan-600 dark:text-cyan-400"
@@ -582,18 +563,18 @@
                 data-i18n="odr_catalog_title"
                 class="text-lg font-bold text-slate-900 dark:text-white mb-2"
               >
-                Open Equipment Catalog
+                Semiconductor Equipment Catalog
               </h3>
               <p
                 data-i18n="odr_catalog_desc"
                 class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-5"
               >
-                Machine-readable specifications for 253 production tools from
-                global OEM vendors across 24 process categories. Built on the
-                7-layer open schema.
+                Browse 167 fab and 86 OSAT equipment models across 24 categories.
+                Check the source and completeness of the specifications before
+                using them.
               </p>
 
-              <!-- Completeness Funnel Breakdown (Real Data: 7 L1 Verified / 114 Draft) -->
+              <!-- Record completeness (catalog.json conformance_level) -->
               <div
                 class="bg-slate-50 dark:bg-slate-900/60 rounded-xl p-3.5 border border-slate-200/70 dark:border-slate-800/70 mb-5"
               >
@@ -608,7 +589,7 @@
                       data-lucide="layers"
                       class="w-3.5 h-3.5 text-cyan-500"
                     ></i>
-                    Catalog Maturity &amp; Contribution Funnel
+                    Record completeness
                   </span>
                   <span
                     class="font-mono text-[11px] text-cyan-600 dark:text-cyan-400"
@@ -616,13 +597,13 @@
                   >
                 </div>
 
-                <!-- Tier 1: L1 Verified -->
+                <!-- L1: Minimum listing -->
                 <div class="mb-2">
                   <div
                     class="flex justify-between text-[11px] text-slate-600 dark:text-slate-400 mb-1"
                   >
                     <span data-i18n="odr_catalog_l1_label"
-                      >L1 Verified (Footprint &amp; Manual)</span
+                      >L1 (minimum listing)</span
                     >
                     <span
                       id="funnel-l1-stat"
@@ -639,13 +620,13 @@
                   </div>
                 </div>
 
-                <!-- Tier 2: Draft / Awaiting Footprint (Community Funnel) -->
+                <!-- Draft records -->
                 <div>
                   <div
                     class="flex justify-between text-[11px] text-slate-600 dark:text-slate-400 mb-1"
                   >
                     <span data-i18n="odr_catalog_draft_label"
-                      >Draft (Awaiting Dimensions &amp; Hookups)</span
+                      >Draft records</span
                     >
                     <span
                       id="funnel-draft-stat"
@@ -838,8 +819,9 @@
                 data-i18n="odr_fabcost_desc"
                 class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-5"
               >
-                Where the money goes beyond process equipment — building,
-                cleanroom, UPW, power, gases, and parametric cost estimation.
+                Estimate construction costs by node and capacity. The figures
+                below illustrate a large advanced fab with over $20 billion in
+                total investment.
               </p>
 
               <!-- Cost Metrics Box -->
@@ -859,7 +841,7 @@
                       class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-medium"
                       data-i18n="odr_fabcost_stat1_lbl"
                     >
-                      Process Tools Share
+                      Process tools share
                     </div>
                   </div>
                   <div
@@ -874,7 +856,7 @@
                       class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-medium"
                       data-i18n="odr_fabcost_stat2_lbl"
                     >
-                      Facilities Portion
+                      Estimated facility cost
                     </div>
                   </div>
                 </div>
@@ -1530,8 +1512,7 @@
             data-i18n="feat_subtitle"
             class="text-sm text-slate-600 dark:text-slate-400"
           >
-            Bridging physical cleanroom architecture with microscopic
-            semiconductor physics in an open digital framework.
+            The teaching model uses simulated signals, not live data from a working fab.
           </p>
         </div>
 
@@ -1555,15 +1536,13 @@
                 data-i18n="feat_1_desc"
                 class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed"
               >
-                Instant toggle between architectural 2D floor plans and
-                high-precision 3D cleanroom digital twin with raised perforated
-                flooring and amber lithography core.
+                Switch from a 2D floor plan to a 3D model to see the raised floor and the amber-lit lithography area.
               </p>
             </div>
             <div
               class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] font-mono text-emerald-600 dark:text-emerald-400"
             >
-              <span data-i18n="feat_1_tag">CLEANROOM CLASS 1 / ISO 3</span>
+              <span data-i18n="feat_1_tag">MODEL · ISO 4–5 ROOM</span>
               <a
                 href="/twin"
                 data-i18n="feat_1_cta"
@@ -1585,14 +1564,14 @@
                 data-i18n="feat_2_title"
                 class="text-base font-bold text-slate-900 dark:text-white mb-2"
               >
-                Verified OEM Equipment Taxonomy
+                Provenance-labelled OEM equipment catalog
               </h3>
               <p
                 data-i18n="feat_2_desc"
                 class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed"
               >
-                Accurate physical dimensions (W×L×H) and elevation drawings for
-                leading brands: ASML, Lam, AMAT, TEL, KLA, Screen, and DISCO.
+                Review available tool dimensions and elevation drawings. Source
+                labels distinguish confirmed values from estimates.
               </p>
             </div>
             <div
@@ -1626,9 +1605,7 @@
                 data-i18n="feat_3_desc"
                 class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed"
               >
-                Surrogate physics model linking material purity, equipment
-                aging, and inter-step queue times into real-time Fab yield and
-                monthly capacity.
+                See how material purity, tool aging and queue times affect simulated wafer yield and monthly capacity.
               </p>
             </div>
             <div
@@ -1656,15 +1633,14 @@
                 data-i18n="feat_4_title"
                 class="text-base font-bold text-slate-900 dark:text-white mb-2"
               >
-                SECS/GEM Real-Time Telemetry & FDC
+                Simulated SECS/GEM Telemetry &amp; FDC
               </h3>
               <p
                 data-i18n="feat_4_desc"
                 class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed"
               >
-                SEMI E10 equipment operational state machine (Running, Idle,
-                Down, Maintenance) with live sensor sparklines and fault
-                injection scenarios.
+                Inject a fault and watch simulated sensor traces change as tools
+                move between SEMI E10 states.
               </p>
             </div>
             <div
@@ -1683,7 +1659,7 @@
       </div>
     </section>
 
-    <!-- ================= OPEN SEMICONDUCTOR MANUFACTURING STACK ================= -->
+    <!-- ================= SEMICONDUCTOR MANUFACTURING SOFTWARE ================= -->
     <section
       id="open-stack"
       class="py-20 border-t border-slate-200 dark:border-slate-800/80 relative z-10 bg-slate-50/60 dark:bg-[#070c16]/60"
@@ -1702,15 +1678,14 @@
             data-i18n="stack_title"
             class="text-2xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4"
           >
-            Open Semiconductor Manufacturing Stack
+            Semiconductor Manufacturing Software
           </h2>
           <p
             data-i18n="stack_sub"
             class="text-sm text-slate-600 dark:text-slate-400"
           >
-            Integrating open-source industrial tools, SEMI communication
-            protocols, and physics-based models into an open semiconductor
-            digital ecosystem.
+            Explore how software and SEMI standards support fab operations,
+            process control and yield analysis.
           </p>
         </div>
 
@@ -1803,8 +1778,7 @@
                 data-i18n="stack_spc_desc"
                 class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4"
               >
-                Shewhart control charts, Nelson 8 run rules, real-time Cp/Cpk
-                capability, and chamber sensor fault detection.
+                Explore Shewhart charts, the eight Nelson rules, Cp/Cpk calculations and fault detection using simulated sensor data.
               </p>
               <div
                 class="space-y-1.5 font-mono text-[11px] text-slate-700 dark:text-slate-300 bg-white/60 dark:bg-slate-900/60 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800"
@@ -1920,7 +1894,7 @@
               <span
                 data-i18n="stack_banner_badge"
                 class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
-                >LIVE DEMO</span
+                >SIMULATION</span
               >
             </h4>
             <p
@@ -1954,7 +1928,7 @@
       </div>
     </section>
 
-    <!-- ================= FREQUENTLY ASKED QUESTIONS (FAQ & GEO) ================= -->
+    <!-- ================= FREQUENTLY ASKED QUESTIONS ================= -->
     <section
       id="faq"
       class="py-20 border-t border-slate-200 dark:border-slate-800/80 relative z-10 bg-slate-50/50 dark:bg-slate-900/20"
@@ -1999,7 +1973,7 @@
                   class="w-6 h-6 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs font-mono font-bold"
                   >01</span
                 >
-                <span data-i18n="faq_q1">What is SemiconFab.org?</span>
+                <span data-i18n="faq_q1">Is SemiconFab a real fab or foundry?</span>
               </span>
               <i
                 data-lucide="chevron-down"
@@ -2010,13 +1984,9 @@
               class="mt-4 pt-3 border-t border-slate-200/80 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed space-y-2"
             >
               <p data-i18n="faq_a1">
-                SemiconFab.org is an open-access engineering digital twin
-                platform for 300mm (12-inch) semiconductor wafer fabrication
-                cleanrooms. It models architectural cleanroom elevations, subfab
-                MEP (mechanical, electrical, plumbing) utility networks, a
-                253-model OEM equipment engineering taxonomy across 24 process
-                categories, real-time SECS/GEM & SEMI E10 industrial telemetry,
-                and microscopic yield analytics directly in the browser.
+                No. SemiconFab is an open-access teaching and research platform.
+                Its 300 mm fab model uses simulated equipment signals and has no
+                live connection to a commercial fab.
               </p>
             </div>
           </details>
@@ -2046,7 +2016,11 @@
               class="mt-4 pt-3 border-t border-slate-200/80 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed space-y-2"
             >
               <p data-i18n="faq_a2">
-                The platform follows SEMI standards and modern 300mm SMIF / FOUP mini-environment specifications: ISO 14644-1 Class 1 (&lt; 10 particles/m³ for particles ≥ 0.1 µm) is maintained inside FOUP pods, EFEMs, and process chambers, while the 4.5m process cleanroom ballroom (Bay &amp; Chase) operates at ISO Class 4 to Class 5 for sustainable HVAC energy efficiency. It models raised waffle-slab access flooring (600mm × 600mm perforated tiles), an amber-lit photolithography core, fan filter units (FFU), and a 6.0m subfab utility basement (Class 10,000 / ISO 7) for vacuum pumps, RF generators, and scrubbers.
+                The teaching model assumes ISO Class 1 inside wafer carriers
+                (FOUPs) and ISO Class 4–5 in the main cleanroom. The 3D view also
+                shows the raised floor and the pumps and utilities in the subfab
+                below. These are model assumptions, not requirements for every
+                fab.
               </p>
             </div>
           </details>
@@ -2151,11 +2125,9 @@
               class="mt-4 pt-3 border-t border-slate-200/80 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed space-y-2"
             >
               <p data-i18n="faq_a5">
-                The platform supports SEMI E10 equipment reliability states
-                (Productive, Standby, Scheduled Down, Unscheduled Down),
-                SECS/GEM (SEMI E30/E37 HSMS) equipment communication variables
-                (SVID/CEID), and standard semiconductor factory automation
-                interfaces.
+                The model simulates equipment states based on SEMI E10 and shows
+                examples of SECS/GEM events and status variables. It does not read
+                data from production equipment.
               </p>
             </div>
           </details>
@@ -2173,8 +2145,7 @@
                   >06</span
                 >
                 <span data-i18n="faq_q6"
-                  >Is SemiconFab.org free and open to universities and research
-                  institutions?</span
+                  >Can I use SemiconFab for teaching and research?</span
                 >
               </span>
               <i
@@ -2186,11 +2157,10 @@
               class="mt-4 pt-3 border-t border-slate-200/80 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed space-y-2"
             >
               <p data-i18n="faq_a6">
-                Yes. SemiconFab.org is committed to open access for
-                semiconductor engineering education, cleanroom workforce
-                training, and digital twin research. It runs entirely inside
-                standard web browsers without downloads or proprietary CAD
-                software required.
+                Yes, you can explore the site in your browser. The platform source
+                is available under PolyForm Noncommercial 1.0.0. The MIMAC-2026
+                simulator and equipment schema are open source under Apache-2.0.
+                Separate terms apply to catalog data and price estimates.
               </p>
             </div>
           </details>
@@ -2285,15 +2255,17 @@
       <div
         class="max-w-7xl mx-auto px-5 mt-4 pt-3 border-t border-slate-200/60 dark:border-slate-800/60 text-center sm:text-left text-[11px] text-slate-500 dark:text-slate-400"
       >
-        <p class="home-language"><label>Language / 语言 <select id="home-language"></select></label></p>
+        <p class="home-language">
+          <label><span data-i18n="home_language">Language</span> <select id="home-language"></select></label>
+        </p>
         <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem 1rem;margin-bottom:.5rem">
+          <a href="/semiconductor-fab" data-i18n="home_fab_guide" class="font-semibold underline underline-offset-2 text-slate-700 dark:text-slate-300">What is a semiconductor fab?</a>
           <a href="https://github.com/jinjiefan2020/mimac2026">MIMAC-2026 · GitHub</a>
           <a href="https://github.com/jinjiefan2020/semiconfab-equipment-schema">Equipment Schema · GitHub</a>
           <span>SemiconFab.org v2.0</span>
         </div>
         <a href="/licensing" style="color:inherit;text-decoration:underline;text-underline-offset:3px" data-i18n="footer_license">
-          Source-available · PolyForm Noncommercial 1.0.0 · Free for education
-          and personal use · Commercial licensing funds ongoing development.
+          Platform: PolyForm Noncommercial 1.0.0 · Licensing and data use
         </a>
       </div>
     </footer>
@@ -2349,6 +2321,8 @@
           history.replaceState({}, "", url);
           setLanguage(picker.value);
           window.SemiconSiteNav.refresh();
+          // The shared navigation has only two locales; keep the page’s full language tag.
+          document.documentElement.lang = currentLang;
         });
         initI18n();
         picker.value = currentLang;

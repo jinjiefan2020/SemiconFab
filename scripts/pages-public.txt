@@ -64,6 +64,7 @@ og-image.svg
 robots.txt
 schema.json
 schema/equipment/1.0/schema.json
+semiconductor-fab.html
 sitemap.xml
 submit-equipment.html
 twin-mega.html

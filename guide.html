@@ -1141,16 +1141,16 @@
                     A 3D twin of an advanced 300mm fab: the L1 process cleanroom
                     (lithography, etch, thin film, Cu, implant, diffusion, CMP
                     &amp; clean, metrology bays) plus the B1 subfab below it
-                    (vacuum pumps, gas manifolds, UPW piping), running a live
+                    (vacuum pumps, gas manifolds, UPW piping), with an
                     operations simulation (yield waterfall, tool OEE, AMHS
-                    logistics, MES / SECS-GEM telemetry).
+                    logistics, simulated MES / SECS-GEM telemetry).
                   </span>
                   <span class="lang-zh">
                     一座 300mm 先进晶圆厂的 3D 双子：L1
                     工艺洁净室（光刻、刻蚀、薄膜、铜、注入、扩散、CMP、量测等
                     bay）+ B1 地下
-                    subfab（真空泵、气体、超纯水管网），并带实时运行仿真（良率瀑布、设备
-                    OEE、AMHS 物流、MES/SECS-GEM 遥测）。
+                    subfab（真空泵、气体、超纯水管网），并带运行仿真（良率瀑布、设备
+                    OEE、AMHS 物流、模拟 MES/SECS-GEM 遥测）。
                   </span>
                 </p>
 
@@ -1172,7 +1172,7 @@
                   <li>
                     <strong>Inspect a tool</strong>: click a tool in the left
                     list or in the 3D scene. The inspector shows its footprint
-                    (SEMI E72), weight, SECS/GEM telemetry, OEE, and SPC/Cpk;
+                    (SEMI E72), weight, simulated SECS/GEM telemetry, simulated OEE and SPC/Cpk;
                     you can override its state (Running / Idle / Down / PM) and
                     run MES Track-In / Track-Out.
                   </li>
@@ -1204,8 +1204,8 @@
                   <li>
                     <strong>看设备</strong>：点左侧设备列表或 3D
                     场景中的机台，右侧 inspector 显示尺寸（SEMI
-                    E72）、重量、SECS/GEM
-                    遥测、OEE、SPC/Cpk；还可以手动切换设备状态（Running / Idle /
+                    E72）、重量、模拟 SECS/GEM 遥测、
+                    模拟 OEE 和 SPC/Cpk；还可以手动切换设备状态（Running / Idle /
                     Down / PM）和 MES Track-In/Track-Out。
                   </li>
                   <li>
@@ -1306,16 +1306,16 @@
                     redundancy.
                   </li>
                   <li>
-                    <strong>Heatmap modes &amp; live inspection</strong>:
+                    <strong>Heatmaps &amp; simulated tool inspection</strong>:
                     Cleanroom realistic, SEMI E10 state, OEM vendor spectrum,
-                    process category, and thermal/power density. Clicking any of
-                    the 3,000 machines opens live specs, SEMI E10 state, and
-                    wafer lot telemetry.
+                    process category, and thermal/power density. Click any of the 3,000 tools
+                    to view its simulated SEMI E10 state and simulated wafer lot telemetry.
+                    Select “View in Catalog” for equipment specifications and provenance labels.
                   </li>
                   <li>
                     <strong>Cinematic tour &amp; radar</strong>: 5-stop guided
-                    macro tour plus a live 2D radar minimap tracking all 86
-                    circulating OHT vehicles in real time.
+                    macro tour plus a 2D radar minimap tracking all 86
+                    simulated OHT vehicles.
                   </li>
                 </ul>
 
@@ -1337,12 +1337,12 @@
                   <li>
                     <strong>热力图模式与机台探查</strong>：支持洁净室原貌、SEMI
                     E10 状态、OEM 厂商谱系、工艺大类与功耗热力 5
-                    种着色；任意点击 3,000
-                    台机台中的任一台均可唤起实时遥测与工件批次（Lot ID）详情。
+                    种着色。点击任一机台可查看模拟 SEMI E10 状态和模拟晶圆批次遥测；
+                    选择“在设备库查看”可查阅设备规格及来源标签。
                   </li>
                   <li>
                     <strong>巡检导览与微型雷达</strong>：5
-                    站宏观巡检导览，右上角雷达动态呈现全厂 86 辆天车流转轨迹。
+                    站宏观巡检导览，右上角雷达动态呈现全厂 86 辆模拟天车的流转轨迹。
                   </li>
                 </ul>
               </div>
@@ -2434,7 +2434,7 @@
               demonstrate the macroscopic spatial scale, process bay
               distribution, and automated AMHS closed-loop logistics of a
               multi-billion-dollar dual-phase manufacturing complex. For
-              micro-level 1:1 equipment inspection and subfab utility details,
+              a closer look at simulated equipment and subfab utilities,
               please explore the dedicated
               <a href="/twin">300mm Fab Twin</a> (121 tools) and
               <a href="/twin-osat">OSAT Twin</a> (86 tools).
@@ -2524,8 +2524,8 @@
               <code>InstancedMesh</code> 架构定位为<strong
                 >概念布局推演示意模型（Conceptual Layout Model）</strong
               >，旨在让用户宏观直观感知超级晶圆厂的宏大空间尺度、双期工艺湾分区与
-              AMHS 闭环天车物流体系。若需要体验 1:1
-              精细度机台与动力层（Subfab）管网，请进入专门的
+              AMHS 闭环天车物流体系。若想进一步查看
+              模拟机台与动力层（Subfab）管网，请进入专门的
               <a href="/twin">300mm 洁净室孪生</a>（121台）与
               <a href="/twin-osat">OSAT 封测厂孪生</a>（86台）。
             </p>

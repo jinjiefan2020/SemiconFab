@@ -14,7 +14,7 @@
     />
     <meta
       name="description"
-      content="Interactive 3D cleanroom and subfab digital twin for 300mm wafer fabrication. Features FOUP mini-environment (ISO Class 1) & ISO Class 4/5 cleanroom models, subfab MEP piping (UPW, gas, vacuum, exhaust), AMHS OHT ceiling track, SEMI E10 equipment telemetry, cascading yield simulation, and WM-811K wafer map analytics."
+      content="Interactive 3D cleanroom and subfab model for 300mm wafer fabrication. This teaching simulation features simulated SEMI E10 equipment telemetry, an ISO Class 1 FOUP mini-environment and an ISO Class 4/5 cleanroom. No live production data."
     />
     <meta
       name="keywords"
@@ -47,7 +47,7 @@
     />
     <meta
       property="og:description"
-      content="Explore an interactive 3D cleanroom Class 1 wafer fabrication digital twin with subfab MEP utility loops, SEMI E10 equipment telemetry, and spatial wafer map analytics."
+      content="Explore a 3D cleanroom and subfab teaching model for 300mm wafer fabrication with simulated SEMI E10 equipment telemetry. No live production data."
     />
     <meta property="og:image" content="https://semiconfab.org/og-image.png" />
     <meta
@@ -71,7 +71,7 @@
     />
     <meta
       name="twitter:description"
-      content="Interactive 3D cleanroom and subfab digital twin: SEMI E10 telemetry, MEP piping X-ray, and cascading yield simulator."
+      content="Explore a 3D cleanroom and subfab teaching model for 300mm wafer fabrication with simulated SEMI E10 equipment telemetry. No live production data."
     />
     <meta name="twitter:image" content="https://semiconfab.org/og-image.png" />
 
@@ -103,7 +103,7 @@
         "url": "https://semiconfab.org/twin",
         "applicationCategory": "EngineeringApplication",
         "operatingSystem": "All Web Browsers (WebGL 2.0)",
-        "description": "High-precision 3D cleanroom and subfab digital twin simulation for 300mm advanced semiconductor wafer fabrication.",
+        "description": "Interactive 3D cleanroom and subfab teaching simulation for 300mm wafer fabrication, with simulated equipment telemetry and no live production data.",
         "creator": {
           "@type": "Organization",
           "name": "SemiconFab.org",
@@ -120,7 +120,7 @@
           "Exploded multi-tier cleanroom deconstruction",
           "Dynamic 3D section clipping (X, Y, Z axes)",
           "Holographic MEP X-Ray mode",
-          "SECS/GEM & SEMI E10 real-time equipment state telemetry",
+          "Simulated SECS/GEM & SEMI E10 equipment state telemetry (teaching model, no live data)",
           "WM-811K spatial wafer defect classifier and STDF V4 datalog parsing",
           "8-Stage cascading yield engine with Poisson & Murphy models"
         ]
@@ -1591,11 +1591,11 @@
         </a>
         <div class="flex flex-col justify-center">
           <h1
-            class="text-[11px] font-bold text-slate-900 tracking-tight whitespace-nowrap cursor-help leading-tight"
-            data-i18n="twin_header_title"
-            title="Concept &amp; catalog twin sandbox with balanced pilot line ratios; machine count is significantly lower than actual megafabs"
+            class="text-[11px] font-bold text-slate-900 tracking-tight whitespace-nowrap leading-tight"
           >
-            300mm Semiconductor Fab
+            <a href="/semiconductor-fab" data-i18n="twin_header_title"
+              title="Concept &amp; catalog twin sandbox with balanced pilot line ratios; machine count is significantly lower than actual megafabs"
+              class="underline decoration-dotted underline-offset-2 hover:decoration-solid">300mm Semiconductor Fab</a>
           </h1>
           <span
             class="text-[8.5px] font-semibold text-emerald-600 dark:text-emerald-400 tracking-tight whitespace-nowrap leading-none mt-0.5"
@@ -2366,7 +2366,7 @@
           </span>
         </div>
 
-        <!-- High-Fidelity 2D Technical Whiteprint (CAD Elevation View) -->
+        <!-- 2D Technical Whiteprint (CAD Elevation View) -->
         <div
           class="whiteprint-grid rounded-lg p-2 border border-slate-300/80 shadow-inner relative overflow-hidden"
         >
@@ -2392,7 +2392,7 @@
             id="line-art-svg-container"
             class="w-full h-32 flex items-center justify-center"
           >
-            <!-- High-fidelity dynamic SVG line art injected here -->
+            <!-- Dynamic SVG line art injected here -->
           </div>
 
           <!-- Dimension & Weight Badges (2-row stacked layout for cross-browser safety) -->
@@ -2422,7 +2422,7 @@
           </div>
         </div>
 
-        <!-- Real-Time Process Telemetry & FDC Dashboard (SECS/GEM Chamber Telemetry) -->
+        <!-- Simulated SECS/GEM chamber telemetry & FDC dashboard -->
         <div
           class="glass-card p-2 rounded-lg border border-slate-200 space-y-1.5"
         >
@@ -2432,7 +2432,7 @@
             >
               <i data-lucide="activity" class="w-3 h-3 text-slate-700"></i>
               <span data-i18n="telemetry_title"
-                >SECS/GEM Chamber Telemetry</span
+                >Simulated SECS/GEM Chamber Telemetry</span
               >
             </div>
             <!-- Status Tag -->
@@ -2668,7 +2668,7 @@
               class="text-[9px] font-semibold text-slate-900 flex items-center gap-1"
             >
               <i data-lucide="bar-chart-2" class="w-3 h-3 text-emerald-600"></i>
-              <span>Process Capability (SPC & Cpk)</span>
+              <span>Simulated Process Capability (SPC &amp; Cpk)</span>
             </div>
             <span
               id="spc-status-badge"
@@ -2680,11 +2680,11 @@
             class="grid grid-cols-3 gap-1 text-[8.5px] font-mono text-center"
           >
             <div class="bg-slate-50 rounded p-1 border border-slate-200">
-              <span class="text-slate-400 block text-[7px]">Cp</span>
+              <span class="text-slate-400 block text-[7px]">Simulated Cp</span>
               <span id="spc-cp-val" class="font-bold text-slate-800">1.82</span>
             </div>
             <div class="bg-slate-50 rounded p-1 border border-slate-200">
-              <span class="text-slate-400 block text-[7px]">Cpk</span>
+              <span class="text-slate-400 block text-[7px]">Simulated Cpk</span>
               <span id="spc-cpk-val" class="font-bold text-emerald-700"
                 >1.68</span
               >
@@ -11089,7 +11089,7 @@
         };
       }
 
-      // 绘制微环境流线热力图高精度画布贴图 (Airflow Streamline & Pressure Gradient CFD Canvas)
+      // 绘制微环境流线热力图画布贴图 (Airflow Streamline & Pressure Gradient CFD Canvas)
       function renderAirflowHeatmapCanvas(canvas, timeSec = 0) {
         canvas.width = 1024;
         canvas.height = 768;
@@ -11615,10 +11615,10 @@
         return foupGroup;
       }
 
-      // 构建实测级高逼真度 3D 机台模型 (高级象牙白机体与阳极氧化铝部件)
+      // 构建 3D 机台教学模型 (象牙白机体与阳极氧化铝部件)
       function createSingleEquipment3D(eq) {
         if (eq.svgType === "air_shower" || eq.id.startsWith("fac.airshower")) {
-          return null; // Handled by buildFacilityArchitecturalInterfaces() with custom high-fidelity air shower geometry
+          return null; // Handled by buildFacilityArchitecturalInterfaces() with custom air shower geometry
         }
         const isSubfab =
           eq.category === "subfab" ||
@@ -19231,7 +19231,7 @@
           }
         }
 
-        // 刷新 HUD 压差物理场实时遥测数值 (Real-time Telemetry Telemetry HUD Readout)
+        // 刷新 HUD 模拟压差遥测数值 (Simulated Pressure Telemetry HUD Readout)
         if (window._heatmapFrame && window._heatmapFrame % 12 === 0) {
           const nowSec = Date.now() * 0.001;
           const pLitho = 30.0 + Math.sin(nowSec * 1.2) * 0.25;
@@ -21536,7 +21536,7 @@
         }
       }
 
-      // 生成机台高精度物理量与 FDC 传感器指标
+      // 生成机台模拟物理量与 FDC 传感器指标
       function generateInitialTelemetry(eq) {
         const cat = eq.category;
         let sensors = [];
@@ -21545,7 +21545,7 @@
         let baseVal = 0;
 
         if (cat === "subfab") {
-          primaryName = "Subfab Operating Telemetry";
+          primaryName = "Simulated Subfab Telemetry";
           primaryUnit = eq.id.includes("laser")
             ? "kW"
             : eq.id.includes("pump")
@@ -22820,7 +22820,7 @@
             : `OEM Product Catalog reference (${item.segment} Process Sector)`;
         document.getElementById("inspect-desc").textContent =
           item.notes ||
-          `${item.vendor} ${item.model} high-precision semiconductor processing tool optimized for ${item.process_node} manufacturing nodes.`;
+          `${item.vendor} ${item.model} semiconductor processing tool for ${item.process_node} manufacturing nodes.`;
 
         // Datasheet link & notes
         const sourceCard = document.getElementById("inspect-source-card");
@@ -23822,6 +23822,8 @@
               if (typeof openOemDatabaseModal === "function") {
                 openOemDatabaseModal();
               }
+            } else if (modalParam === "wafer" && !waferFollowState.isActive) {
+              toggleWaferFollowPanel();
             } else if (modalParam === "yms") {
               toggleWaferMapModal(true);
             } else if (modalParam === "arch") {

@@ -25,7 +25,7 @@ const I18N_DICTIONARY = {
     stat_wafer: "12-Inch Wafer Standard",
     stat_tools: "Core OEM Tools",
     stat_yield: "8-Stage Yield Engine",
-    stat_secsgem: "Industrial Telemetry & FDC",
+    stat_secsgem: "Simulated telemetry & FDC",
     site_title: "SemiconFab.org — Open Semiconductor Fab Digital Twin Platform",
     level_l1: "L1",
     level_b1: "B1",
@@ -133,17 +133,17 @@ const I18N_DICTIONARY = {
     nav_item_vision: "Vision",
     nav_item_vision_sub: "Open initiative manifesto",
 
-    odr_badge: "OPEN DATA & RESEARCH INFRASTRUCTURE",
-    odr_title: "Open Semiconductor Data & Research Platform",
+    odr_badge: "TEACHING & RESEARCH",
+    odr_title: "Semiconductor Fab Data & Research Tools",
     odr_subtitle:
-      "Transparent OEM machine specifications, reproducible 300mm fab scheduling benchmarks, and an open equipment schema.",
-    odr_catalog_badge: "253 OEM SPECIFICATIONS",
-    odr_catalog_title: "Open Equipment Catalog",
+      "Explore equipment records, a reproducible 300 mm fab scheduling benchmark and an open equipment schema.",
+    odr_catalog_badge: "253 OEM MODELS",
+    odr_catalog_title: "Semiconductor Equipment Catalog",
     odr_catalog_desc:
-      "Machine-readable specifications for 253 production tools (167 front-end fab + 86 OSAT) from global OEM vendors across 24 process categories. Built on the 7-layer open schema.",
-    odr_catalog_funnel_label: "Catalog Maturity & Contribution Funnel",
-    odr_catalog_l1_label: "L1 Verified (Footprint & Manual)",
-    odr_catalog_draft_label: "Draft (Awaiting Dimensions & Hookups)",
+      "Browse 167 fab and 86 OSAT equipment models across 24 categories. Check the source and completeness of the specifications before using them.",
+    odr_catalog_funnel_label: "Record completeness",
+    odr_catalog_l1_label: "L1 (minimum listing)",
+    odr_catalog_draft_label: "Draft records",
     odr_catalog_cta: "Browse 253 Tools →",
     odr_benchmark_badge: "CITABLE RESEARCH TESTBED",
     odr_benchmark_title: "MIMAC-2026 Benchmark Testbed",
@@ -154,11 +154,11 @@ const I18N_DICTIONARY = {
     odr_fabcost_badge: "PARAMETRIC COST MODEL",
     odr_fabcost_title: "Fab Construction Cost",
     odr_fabcost_desc:
-      "Where the money goes beyond process equipment — building, cleanroom, UPW, power, gases, and parametric cost estimation.",
+      "Estimate construction costs by node and capacity. The figures below illustrate a large advanced fab with over $20 billion in total investment.",
     odr_fabcost_stat1_num: "70–80%",
     odr_fabcost_stat1_lbl: "Process tools share",
     odr_fabcost_stat2_num: "$4–6B",
-    odr_fabcost_stat2_lbl: "Facilities portion",
+    odr_fabcost_stat2_lbl: "Estimated facility cost",
     odr_fabcost_feat1: "Parametric Estimator (Node × WSPM)",
     odr_fabcost_feat2: "10 Reference Projects · 27 Sources",
     odr_fabcost_cta: "Explore Fab Cost Breakdown →",
@@ -924,8 +924,12 @@ const I18N_DICTIONARY = {
     add_eq_success_btn_twin: "Explore 3D Cleanroom",
     hero_badge:
       "SEMI STANDARDS · 300MM FAB DIGITAL TWIN · TCAD PROCESS KINEMATICS",
-    home_title: "Inside a wafer fab",
-    home_description: "Follow a wafer through the cleanroom and see how process tools and overhead transport work together.",
+    home_site_title: "Inside a Semiconductor Fab: Interactive 3D Tour | SemiconFab",
+    home_title: "Inside a Semiconductor Fab",
+    home_description:
+      "A semiconductor fab is a factory that builds integrated circuits on silicon wafers. SemiconFab is a teaching and research platform where you can follow a wafer through a 300 mm fab in 3D.",
+    home_fab_guide: "What is a semiconductor fab?",
+    home_language: "Language",
     home_enter: "Enter the 3D fab",
     home_catalog: "Browse equipment",
     home_osat: "OSAT packaging & test ↗",
@@ -937,35 +941,33 @@ const I18N_DICTIONARY = {
     hero_title_1: "300mm Semiconductor Manufacturing",
     hero_title_2: "Fab Digital Twin Platform",
     hero_desc:
-      "Architectural cleanroom layout, 253-model OEM equipment engineering taxonomy (167 fab + 86 OSAT), cascading process yield simulation, and SEMI E10 equipment telemetry.",
+      "Architectural cleanroom layout, 253-model OEM equipment engineering taxonomy (167 fab + 86 OSAT), cascading process yield simulation, and simulated SEMI E10 equipment telemetry.",
     cta_launch: "Enter 3D Digital Twin",
     cta_explore: "Explore Equipment Catalog",
-    stat_cad: "Precision CAD Elevations",
+    stat_cad: "CAD Elevations",
     stat_processes: "8-Stage Cascading Yield Model",
     stat_amhs: "Dual-Loop OHT Automated Logistics",
     feat_title: "Core Digital Twin Capabilities",
     feat_subtitle:
-      "Bridging physical cleanroom architecture with microscopic semiconductor physics",
+      "The teaching model uses simulated signals, not live data from a working fab.",
     feat_1_title: "2D / 3D Seamless Engineering View",
     feat_1_desc:
-      "Instant toggle between architectural whiteprint floor plan and high-fidelity 3D cleanroom with realistic perforated flooring and amber litho bay.",
-    feat_2_title: "Verified OEM Equipment Footprints",
+      "Switch from a 2D floor plan to a 3D model to see the raised floor and the amber-lit lithography area.",
+    feat_2_title: "Provenance-labelled OEM equipment catalog",
     feat_2_desc:
-      "Accurate physical dimensions (W×L×H) and elevation drawings for leading brands: ASML, Lam, AMAT, TEL, KLA, Screen, and DISCO.",
+      "Review available tool dimensions and elevation drawings. Source labels distinguish confirmed values from estimates.",
     feat_3_title: "Cascading Process Yield Engine",
     feat_3_desc:
-      "Surrogate physics model linking material purity, equipment aging, and inter-step queue times into real-time Fab yield and monthly capacity.",
-    feat_4_title: "Live SECS/GEM Telemetry & FDC",
+      "See how material purity, tool aging and queue times affect simulated wafer yield and monthly capacity.",
+    feat_4_title: "Simulated SECS/GEM Telemetry & FDC",
     feat_4_desc:
-      "SEMI E10 equipment operational state machine (Running, Idle, Down, Maintenance) with live sensor sparklines and fault injection scenarios.",
+      "Inject a fault and watch simulated sensor traces change as tools move between SEMI E10 states.",
     footer_copy: "© 2026 SemiconFab.org. All rights reserved.",
     footer_contact: "Contact:",
     footer_license:
       "Platform: PolyForm Noncommercial 1.0.0 · Licensing and data use",
     twin_header_title: "300mm Semiconductor Fab",
     twin_header_pilot_line: "Advanced Pilot Line",
-    twin_header_sub:
-      "Core Equipment 2D Architectural Layout / 3D High-Fidelity Cleanroom Digital Twin",
     mode_3d: "3D",
     mode_label: "Mode:",
     scenario_label: "Simulation Scenario",
@@ -1027,22 +1029,22 @@ const I18N_DICTIONARY = {
     waterfall_title: "8-Stage Cascading Yield Waterfall",
     waterfall_sub:
       "Physics surrogate model · Cumulative yield: Y_fab = ∏ Y_i · Bottleneck cycle estimation",
-    telemetry_title: "SECS/GEM Process Telemetry (FDC)",
+    telemetry_title: "Simulated SECS/GEM Chamber Telemetry",
     telemetry_soh: "Health (SOH)",
     telemetry_lot: "Lot ID",
-    telemetry_wave: "Primary Sensor Rolling Wave",
+    telemetry_wave: "Simulated sensor waveform",
     btn_focus_3d: "Focus 3D Camera on Tool",
     nav_yms: "YMS Wafer Map",
     nav_arch: "Open Architecture",
-    stack_title: "Open Semiconductor Manufacturing Stack",
+    stack_title: "Semiconductor Manufacturing Software",
     stack_sub:
-      "Modern open-source tools & SEMI standards powering front-end fab execution, control, and yield analytics",
+      "Explore how software and SEMI standards support fab operations, process control and yield analysis.",
     stack_mes_title: "SEMI MES & AMHS Logistics",
     stack_mes_desc:
       "ISA-95 Level 3 execution with SEMI E40/E87/E90/E94 standards, FOUP carrier tracking, and automated fab dispatching.",
     stack_spc_title: "Statistical Process Control (SPC/FDC)",
     stack_spc_desc:
-      "Shewhart control charts, Nelson 8 run rules, real-time Cp/Cpk capability, and chamber sensor fault detection.",
+      "Explore Shewhart charts, the eight Nelson rules, Cp/Cpk calculations and fault detection using simulated sensor data.",
     stack_yms_title: "Yield Management & Spatial Defects",
     stack_yms_desc:
       "WM-811K benchmark defect patterns, 300mm die bin maps, STDF V4 datalog parsing, and Poisson/Murphy yield models.",
@@ -1069,7 +1071,7 @@ const I18N_DICTIONARY = {
     tab_fab_tools: "Fab Tools",
     tab_oem_catalog: "OEM Catalog",
     drawer_header_title: "EQUIPMENT SPECIFICATION",
-    drawer_header_telemetry: "SECS/GEM FDC",
+    drawer_header_telemetry: "Simulated SECS/GEM telemetry",
     drawer_elevation_title: "SEMI-E72 ELEVATION BLUEPRINT",
     drawer_dim_label: "Footprint (W×L×H):",
     drawer_weight_label: "Gross Weight:",
@@ -1156,7 +1158,7 @@ const I18N_DICTIONARY = {
     nav_capabilities: "Capabilities",
     hero_wafer_spec: "300mm Patterned Wafer · Stepper Die Grid",
     device_models_badge: "FEOL Device Physics & 3D Fabrication Twins",
-    feat_1_tag: "CLEANROOM CLASS 1 / ISO 3",
+    feat_1_tag: "MODEL · ISO 4–5 ROOM",
     feat_1_cta: "Explore 3D →",
     feat_2_tag: "253 OEM TOOLS · 24 CATEGORIES",
     feat_2_cta: "View Elevations →",
@@ -1170,7 +1172,7 @@ const I18N_DICTIONARY = {
     stack_yms_cta: "Launch Wafer Map Analytics",
     stack_banner_title:
       "Interactive 300mm Wafer Map & Spatial Defect Classifier",
-    stack_banner_badge: "LIVE DEMO",
+    stack_banner_badge: "SIMULATION",
     stack_banner_desc:
       "Test Edge-Ring, Center, Scratch, and Donut defect fingerprints, observe theoretical Poisson vs. Murphy yield calculations, and inspect STDF logs.",
     stack_banner_btn_yms: "Open YMS Wafer Map",
@@ -1179,27 +1181,26 @@ const I18N_DICTIONARY = {
     faq_title: "Frequently Asked Questions",
     faq_sub:
       "Direct technical definitions, cleanroom standards, and architectural specifications of the SemiconFab.org platform.",
-    faq_q1: "What is SemiconFab.org?",
+    faq_q1: "Is SemiconFab a real fab or foundry?",
     faq_a1:
-      "SemiconFab.org is an open-access engineering digital twin platform for 300mm (12-inch) semiconductor wafer fabrication cleanrooms. It models architectural cleanroom elevations, subfab MEP utility networks, a 253-model OEM equipment engineering taxonomy (167 fab + 86 OSAT), real-time SECS/GEM & SEMI E10 industrial telemetry, and microscopic yield analytics directly in the browser.",
+      "No. SemiconFab is an open-access teaching and research platform. Its 300 mm fab model uses simulated equipment signals and has no live connection to a commercial fab.",
     faq_q2: "What cleanroom and architectural standards are modeled?",
     faq_a2:
-      "The platform follows SEMI standards and modern 300mm SMIF / FOUP mini-environment specifications: ISO 14644-1 Class 1 (< 10 particles/m³ for particles ≥ 0.1 µm) is strictly maintained inside FOUP wafer pods, EFEMs, and process chambers, while the 4.5m process cleanroom ballroom (Bay & Chase) operates at ISO Class 4 to Class 5 for sustainable HVAC energy efficiency. It models raised waffle-slab access flooring (600mm × 600mm perforated tiles), an amber-lit photolithography core, fan filter units (FFU), and a 6.0m subfab utility basement (Class 10,000 / ISO 7) for vacuum pumps, RF generators, and scrubbers.",
+      "The teaching model assumes ISO Class 1 inside wafer carriers (FOUPs) and ISO Class 4–5 in the main cleanroom. The 3D view also shows the raised floor and the pumps and utilities in the subfab below. These are model assumptions, not requirements for every fab.",
     faq_q3:
       "Which semiconductor equipment categories and OEM tools are included?",
     faq_a3:
-      "The taxonomy covers 253 OEM equipment models (167 front-end fab + 86 OSAT) across 24 process categories: Photolithography (EUV 13.5nm, ArFi 193nm Immersion, KrF), Photoresist Track (Coater/Developer), Dry Etching (RIE, ICP, ALE), Thin Films (PECVD, LPCVD, ALD, PVD, ECD), Wet Cleaning, CMP, Thermal Processing & Ion Implantation, and Metrology/Inspection (CD-SEM, DR-SEM, Ellipsometry).",
+      "The taxonomy covers 253 OEM equipment models (167 fab + 86 OSAT) across 24 semiconductor manufacturing categories: Photolithography (EUV 13.5nm, ArFi 193nm, KrF), Photoresist Track, Dry Etching (RIE, ICP, ALE), Thin Films (PECVD, LPCVD, ALD, PVD, ECD), Wet Cleaning, CMP, Thermal Processing, Ion Implantation, Metrology, Defect Inspection, Advanced Packaging, Test, and Other.",
     faq_q4:
       "How does the Yield Management System (YMS) & Defect Simulator work?",
     faq_a4:
       "The YMS simulator implements Poisson (Y = exp(-D0 · A)) and Murphy yield models across an 8-stage cascading wafer flow. It includes interactive WebGL 300mm wafer maps that render WM-811K benchmark spatial defect fingerprints (Edge-Ring, Center, Scratch, Donut, Random) and STDF V4 datalog parsing.",
     faq_q5: "What industrial standards and telemetry protocols are supported?",
     faq_a5:
-      "The platform supports SEMI E10 equipment reliability states (Productive, Standby, Scheduled Down, Unscheduled Down), SECS/GEM (SEMI E30/E37 HSMS) equipment communication variables (SVID/CEID), and standard semiconductor factory automation interfaces.",
-    faq_q6:
-      "Is SemiconFab.org free and open to universities and research institutions?",
+      "The model simulates equipment states based on SEMI E10 and shows examples of SECS/GEM events and status variables. It does not read data from production equipment.",
+    faq_q6: "Can I use SemiconFab for teaching and research?",
     faq_a6:
-      "Yes. SemiconFab.org is committed to open access for semiconductor engineering education, cleanroom workforce training, and digital twin research. It runs entirely inside standard web browsers without downloads or proprietary CAD software required.",
+      "Yes, you can explore the site in your browser. The platform source is available under PolyForm Noncommercial 1.0.0. The MIMAC-2026 simulator and equipment schema are open source under Apache-2.0. Separate terms apply to catalog data and price estimates.",
 
     toggle_roof: "Roof",
     toggle_roof_title: "Roof & HVAC Infrastructure Layer",
@@ -1290,7 +1291,7 @@ const I18N_DICTIONARY = {
     stat_wafer: "12英寸先进晶圆标准",
     stat_tools: "核心制造设备图鉴",
     stat_yield: "前道级联良率模拟引擎",
-    stat_secsgem: "工业标准故障注入仿真",
+    stat_secsgem: "模拟遥测与 FDC",
     site_title: "SemiconFab.org — 全球开放半导体晶圆制造数字孪生平台",
     level_l1: "L1",
     level_b1: "B1",
@@ -1397,17 +1398,15 @@ const I18N_DICTIONARY = {
     nav_item_vision: "愿景",
     nav_item_vision_sub: "倡议宣言",
 
-    odr_badge: "开放半导体数据与科研基建",
-    odr_title: "开放半导体数据与科研创新平台",
-    odr_subtitle:
-      "真实透明的设备工程规范、可复现的 300mm 晶圆厂排程基准、以及共建的开放数据漏斗。",
-    odr_catalog_badge: "253 款 OEM 真实机台规格",
-    odr_catalog_title: "开放半导体设备目录",
-    odr_catalog_desc:
-      "收录覆盖全球 24 大半导体制造分类、253 款生产级机台（167 前道 + 86 封测）的机器可读参数，基于 7 层开放数据模式构建。",
-    odr_catalog_funnel_label: "数据标准成熟度与社区贡献漏斗",
-    odr_catalog_l1_label: "L1 已核验（含几何尺寸与原厂手册）",
-    odr_catalog_draft_label: "草稿待补充（占地与厂务待社区提报）",
+    odr_badge: "教学与研究",
+    odr_title: "晶圆厂数据与研究工具",
+    odr_subtitle: "查阅设备记录、可复现的 300 毫米晶圆厂排程基准和开源设备规范。",
+    odr_catalog_badge: "253 款 OEM 设备",
+    odr_catalog_title: "半导体设备目录",
+    odr_catalog_desc: "目录涵盖 24 个类别，收录 167 款前道设备和 86 款封测设备。使用前请核对参数来源与完整性。",
+    odr_catalog_funnel_label: "记录完整度",
+    odr_catalog_l1_label: "L1（满足最低上架要求）",
+    odr_catalog_draft_label: "草稿记录",
     odr_catalog_cta: "浏览 253 款设备目录 →",
     odr_benchmark_badge: "可学术引用的科研基准测试集",
     odr_benchmark_title: "MIMAC-2026 基准测试集",
@@ -1417,12 +1416,11 @@ const I18N_DICTIONARY = {
     odr_benchmark_cta: "探索基准测试与基线结果 →",
     odr_fabcost_badge: "参数化成本模型",
     odr_fabcost_title: "Fab 建设成本",
-    odr_fabcost_desc:
-      "拆解先进制程 Fab 设备之外的 20–30% 建设成本：厂房、洁净室、超纯水、动力、大宗气体与参数化估算器。",
+    odr_fabcost_desc: "按制程和产能估算建设成本。下方以总投资超过 200 亿美元的大型先进制程晶圆厂为例。",
     odr_fabcost_stat1_num: "70–80%",
-    odr_fabcost_stat1_lbl: "工艺设备占比",
+    odr_fabcost_stat1_lbl: "工艺设备投资占比",
     odr_fabcost_stat2_num: "$4–6B",
-    odr_fabcost_stat2_lbl: "厂房设施占比",
+    odr_fabcost_stat2_lbl: "厂房与厂务设施估算",
     odr_fabcost_feat1: "参数化估算器 (制程 × 产能)",
     odr_fabcost_feat2: "10 个参考项目 · 27 处公开来源",
     odr_fabcost_cta: "探索 Fab 建设成本构成 →",
@@ -2152,8 +2150,12 @@ const I18N_DICTIONARY = {
     add_eq_success_btn_done: "继续提交其他设备",
     add_eq_success_btn_twin: "前往 3D 洁净厂房",
     hero_badge: "SEMI 标准 · 300mm 晶圆制造工程仿真 · TCAD 工艺流",
+    home_site_title: "走进半导体晶圆厂：3D 互动导览 | SemiconFab",
     home_title: "走进半导体晶圆厂",
-    home_description: "跟随一片晶圆穿过洁净室，看看工艺机台与空中运输系统如何协作。",
+    home_description:
+      "半导体晶圆厂在硅片上制造集成电路。在 SemiconFab 教学与研究平台上，你可以跟随一片晶圆，走进 300 毫米晶圆厂的 3D 模型。",
+    home_fab_guide: "什么是半导体晶圆厂？",
+    home_language: "语言",
     home_enter: "进入 3D 晶圆厂",
     home_catalog: "查设备",
     home_osat: "封装与测试 ↗",
@@ -2165,33 +2167,30 @@ const I18N_DICTIONARY = {
     hero_title_1: "300mm 晶圆制造数字工程平台",
     hero_title_2: "晶圆制造厂 (Fab) 数字化孪生平台",
     hero_desc:
-      "真实洁净室建筑空间布局、253款核心半导体设备工程图鉴（167前道 + 86封测）、前道8大工序级联良率模型与SECS/GEM工业设备遥测系统。",
+      "真实洁净室建筑空间布局、253款核心半导体设备工程图鉴（167前道 + 86封测）、前道8大工序级联良率模型与模拟 SECS/GEM 设备遥测。",
     cta_launch: "进入 3D 洁净厂房",
     cta_explore: "浏览半导体设备图鉴",
-    stat_cad: "精密标定立面线图",
+    stat_cad: "CAD 立面图",
     stat_processes: "前道 8 大工序级联良率模型",
     stat_amhs: "双回路 AMHS 天车天轨物流",
     feat_title: "核心数字孪生工程能力",
-    feat_subtitle: "打通宏观洁净室物理空间布局与微观半导体工艺机理",
+    feat_subtitle: "教学模型使用模拟信号，不接入真实晶圆厂的实时数据。",
     feat_1_title: "2D CAD / 3D 洁净厂房无缝切换",
     feat_1_desc:
-      "支持 2D 建筑白图与 3D 高精数字孪生自由切换，真实还原铝合金穿孔高架地板与黄光区琥珀金地坪。",
-    feat_2_title: "实测级 OEM 领军品牌设备库",
-    feat_2_desc:
-      "精确采集 ASML、Lam、AMAT、TEL、KLA、Screen、DISCO 等标杆品牌的真实占地（长宽深）与立面 CAD 结构。",
+      "从 2D 平面图切换到 3D 洁净室模型，查看高架地板和光刻黄光区。",
+    feat_2_title: "标注来源的 OEM 设备目录",
+    feat_2_desc: "查看已有的设备尺寸和立面图，依据来源标记区分已确认的参数与推算值。",
     feat_3_title: "前道 8 大工序级联良率引擎",
     feat_3_desc:
-      "采用代理物理动力学模型，量化材料纯度、机台老化度与工序间滞留时间对晶圆累积良率和月产能的动态影响。",
-    feat_4_title: "SECS/GEM 实时遥测与故障仿真",
-    feat_4_desc:
-      "符合 SEMI E10 工业标准设备状态机（运行/待料/告警/维护），支持 6 大预设生产故障场景与一键注入演练。",
+      "在模拟中观察材料纯度、设备老化和工序间等待时间如何影响晶圆良率和月产能。",
+    feat_4_title: "SECS/GEM 模拟遥测与故障检测",
+    feat_4_desc: "注入模拟故障，观察设备切换 SEMI E10 状态时传感器曲线的变化。",
     footer_copy: "© 2026 SemiconFab.org. 版权所有.",
     footer_contact: "联系方式:",
     footer_license:
       "平台：PolyForm Noncommercial 1.0.0 · 许可与数据使用",
     twin_header_title: "300mm晶圆制造厂 (Fab)",
     twin_header_pilot_line: "先进试验线",
-    twin_header_sub: "半导体核心制造设备 2D 建筑布局 / 3D 高精度数字孪生车间",
     mode_3d: "3D",
     mode_label: "模式:",
     scenario_label: "仿真场景",
@@ -2252,22 +2251,21 @@ const I18N_DICTIONARY = {
     waterfall_title: "前道 8 大核心工序级联良率瀑布",
     waterfall_sub:
       "工艺物理代理模型驱动 · 级联乘积 Y_fab = ∏ Y_i · 实时工序瓶颈与综合产能评估",
-    telemetry_title: "SECS/GEM 腔体工艺遥测 (FDC 监控)",
+    telemetry_title: "SECS/GEM 腔体模拟遥测",
     telemetry_soh: "机台健康度",
     telemetry_lot: "在制批次",
-    telemetry_wave: "核心工艺传感器实时波动",
+    telemetry_wave: "模拟传感器波形",
     btn_focus_3d: "3D 视角聚焦定位此机台",
     nav_yms: "YMS 晶圆图谱",
     nav_arch: "开放软件架构",
-    stack_title: "现代半导体制造开放软件技术生态",
-    stack_sub:
-      "借鉴工业级开源组件与 SEMI 标准，构建前道制造执行、制程控制与良率分析的数字基底",
+    stack_title: "半导体制造软件架构",
+    stack_sub: "了解软件与 SEMI 标准如何支持晶圆厂运营、过程控制和良率分析。",
     stack_mes_title: "SEMI MES 制造执行与物料追溯",
     stack_mes_desc:
       "基于 ISA-95 与 SEMI E40/E87/E90/E94 规范，覆盖 FOUP 晶圆载具跟踪、工步派工与 Track-In/Out 状态机闭环。",
     stack_spc_title: "统计过程控制 (SPC) 与 FDC 故障侦测",
     stack_spc_desc:
-      "集成 Shewhart 控制图、Nelson 8 大判异准则、实时 Cp/Cpk 工艺能力指数与腔体传感器时序异常识别。",
+      "用模拟传感器数据查看 Shewhart 控制图、Nelson 八项判异规则、Cp/Cpk 计算和故障检测示例。",
     stack_yms_title: "良率管理 (YMS) 与晶圆缺陷图谱",
     stack_yms_desc:
       "支持 WM-811K 工业空间缺陷形态（环状、划痕、中心斑）、STDF V4 测试数据流解析与泊松/墨菲理论良率模型。",
@@ -2290,7 +2288,7 @@ const I18N_DICTIONARY = {
     tab_fab_tools: "车间机台",
     tab_oem_catalog: "全球图鉴",
     drawer_header_title: "半导体机台工程档案",
-    drawer_header_telemetry: "SECS/GEM 工业遥测",
+    drawer_header_telemetry: "SECS/GEM 模拟遥测",
     drawer_elevation_title: "SEMI-E72 精密工程立面矢量线图",
     drawer_dim_label: "占地 (宽×长×高):",
     drawer_weight_label: "设备自重:",
@@ -2349,7 +2347,7 @@ const I18N_DICTIONARY = {
     footer_full_db: "全量数据库",
     device_models_title: "先进制程晶体管与存储单元 3D 制造全流程数字孪生",
     device_models_subtitle:
-      "从微观材料沉积、光刻对准、原子层干法刻蚀到金属化互连，以高精度交互式三维立体几何解构现代半导体微观工艺核心演进。",
+      "从微观材料沉积、光刻对准、原子层干法刻蚀到金属化互连，以交互式三维立体几何解构现代半导体微观工艺核心演进。",
     device_finfet_title: "FinFET 3D 晶体管",
     device_finfet_desc:
       "解构三栅极晶体管：从 SADP 鳍片刻蚀、STI 回退、菱形 SiGe 嵌入式源漏外延，到高-k 金属替换栅 (HKMG) 完整 10 步成形。",
@@ -2374,7 +2372,7 @@ const I18N_DICTIONARY = {
     nav_capabilities: "核心能力",
     hero_wafer_spec: "300mm 图形化晶圆 · 步进曝光裸片点阵",
     device_models_badge: "前道器件物理与三维微观制造工艺数字孪生",
-    feat_1_tag: "ISO 3 级 / 1 级洁净室标准",
+    feat_1_tag: "模型 · ISO 4–5 级洁净室",
     feat_1_cta: "探索 3D 洁净厂房 →",
     feat_2_tag: "253 款核心机台 · 24 大制程分类",
     feat_2_cta: "查看立面图工程数据 →",
@@ -2387,21 +2385,20 @@ const I18N_DICTIONARY = {
     stack_spc_cta: "查看机台 SPC 与 Cpk 分析",
     stack_yms_cta: "启动晶圆缺陷图谱分析",
     stack_banner_title: "交互式 300mm 晶圆图谱与空间缺陷分类器",
-    stack_banner_badge: "实时演练",
+    stack_banner_badge: "模拟演示",
     stack_banner_desc:
-      "演练边缘环状、中心斑、划痕与甜甜圈等典型缺陷指纹，实时计算泊松与墨菲理论良率，并解析标准 STDF 数据日志。",
+      "演练边缘环状、中心斑、划痕与甜甜圈等典型缺陷指纹，对比泊松与墨菲模型的理论良率，并解析标准 STDF 数据日志。",
     stack_banner_btn_yms: "启动 YMS 晶圆图谱分析",
     stack_banner_btn_arch: "完整架构与六大技术支柱",
     faq_badge: "知识库与架构技术规范 FAQ",
     faq_title: "常见工程与架构问题 (FAQ)",
     faq_sub:
       "关于 SemiconFab.org 平台的权威技术定义、洁净室工业标准与架构规范指南。",
-    faq_q1: "什么是 SemiconFab.org？",
-    faq_a1:
-      "SemiconFab.org 是一个面向 300mm（12英寸）半导体晶圆制造洁净室的全球开放工程级数字孪生平台。它在浏览器内直接建模洁净室物理建筑立体构造、Subfab 辅助动力管网系统、253 款半导体核心设备分类工程图鉴（167 前道 + 86 封测）、实时 SECS/GEM 与 SEMI E10 工业遥测系统，以及前道微观级联良率仿真分析。",
+    faq_q1: "SemiconFab 是实际运营的晶圆厂或代工厂吗？",
+    faq_a1: "不是。SemiconFab 是可免费访问的教学与研究平台。300 毫米晶圆厂模型使用模拟设备信号，不与真实工厂实时连接。",
     faq_q2: "平台遵循哪些洁净室与半导体工业标准？",
     faq_a2:
-      "平台遵循 SEMI 国际标准与现代 300mm 晶圆厂 SMIF / FOUP 局部微环境架构规范：在 FOUP 晶圆传送盒内部、设备前端模块 (EFEM) 及工艺反应腔内维持严格的 ISO Class 1 级别（对于 ≥ 0.1 µm 的微粒，微粒浓度小于 10 颗/m³）；而在 4.5 米高主洁净室大厅（Ballroom / Bay & Chase）维持 ISO Class 4 至 Class 5，以真实反映现代 Fab 的 HVAC 节能工程实践。三维模型包含铝合金穿孔高架抗静电地板、黄光微影曝光核心区、FFU 循环系统，以及 6.0 米高的下层动力 Subfab 地下室（Class 10,000 / ISO 7）。",
+      "教学模型将晶圆传送盒（FOUP）内部设为 ISO 1 级，主洁净室设为 ISO 4–5 级。3D 视图还展示高架地板和下方厂务层的泵与管网。这些是模型设定，并非所有晶圆厂的统一要求。",
     faq_q3: "平台涵盖了哪些半导体设备分类与领军 OEM 机台？",
     faq_a3:
       "工程设备库覆盖 24 大半导体制造分类的 253 款核心 OEM 设备（167 前道 + 86 封测）：光刻微影（13.5nm EUV、193nm 浸润式 ArFi、KrF）、涂胶显影机（Track）、等离子体干法刻蚀（RIE、ICP、ALE）、薄膜沉积（PECVD、LPCVD、ALD、PVD、超充铜电镀 ECD）、湿法清洗机、化学机械研磨（CMP）、高温退火氧化与离子注入机，以及量测检测机台（CD-SEM、缺陷复检 SEM、椭偏仪）。",
@@ -2409,11 +2406,10 @@ const I18N_DICTIONARY = {
     faq_a4:
       "YMS 模拟引擎在 8 大工序流中实现泊松模型 (Y = exp(-D0 · A)) 与墨菲良率模型。内嵌交互式 WebGL 300mm 晶圆图谱渲染，支持生成并分类 WM-811K 工业标准空间缺陷指纹（边缘环状、中心聚集、机械划痕、甜甜圈分布、随机分布），并提供 STDF V4 生产测试日志解析。",
     faq_q5: "平台支持哪些工业通信协议与自动化规范？",
-    faq_a5:
-      "平台支持 SEMI E10 设备可靠性状态机（运行、待料、计划停机、非计划故障停机）、SECS/GEM（SEMI E30 / E37 HSMS 高速消息服务）设备通信协议与参数采集（SVID/CEID），以及标准半导体工厂自动化调度接口。",
-    faq_q6: "SemiconFab.org 是否向高校与科研机构免费开放？",
+    faq_a5: "模型根据 SEMI E10 模拟设备状态，并展示 SECS/GEM 事件和状态变量示例，不读取生产机台的数据。",
+    faq_q6: "教学和研究可以使用 SemiconFab 吗？",
     faq_a6:
-      "是的。SemiconFab.org 致力于半导体制造工程教育、洁净室产业人才培训以及数字孪生前沿学术研究的全球开放访问。所有功能均在标准现代网页浏览器中以 WebGL 原生运行，无需安装专有商业 CAD 软件或昂贵插件。",
+      "可以直接在浏览器中使用。平台源码按 PolyForm Noncommercial 1.0.0 非商业许可提供。MIMAC-2026 模拟器与设备规范按 Apache-2.0 开源，目录数据与估价另有使用条款。",
 
     toggle_roof: "屋顶",
     toggle_roof_title: "屋顶与暖通 HVAC 设施层",
@@ -2509,10 +2505,9 @@ const I18N_DICTIONARY = {
     nav_standard: "數據標準",
     nav_verification: "數據核驗標準",
     nav_twins_dropdown: "3D 數位孿生",
-    odr_badge: "開放半導體數據與科研基建",
-    odr_title: "開放半導體數據與科研創新平台",
-    odr_subtitle:
-      "真實透明的設備工程規範、可復現的 300mm 晶圓廠排程基準、以及共建的開放數據漏斗。",
+    odr_badge: "教學與研究",
+    odr_title: "晶圓廠資料與研究工具",
+    odr_subtitle: "查閱設備紀錄、可重現的 300 毫米晶圓廠排程基準和開源設備規範。",
     // 5-Category Unified Navigation
     nav_cat_twins: "數位雙生",
     nav_cat_equipment: "設備",
@@ -2555,13 +2550,12 @@ const I18N_DICTIONARY = {
     nav_item_vision: "願景",
     nav_item_vision_sub: "倡議宣言",
 
-    odr_catalog_badge: "253 款 OEM 真实機台規格",
-    odr_catalog_title: "開放半導體設備目錄",
-    odr_catalog_desc:
-      "收錄覆蓋全球 24 大半導體製造分類、253 款生產級機台（167 前段 + 86 封測）的機器可讀參數，基於 7 層開放數據模式構建。",
-    odr_catalog_funnel_label: "數據標準成熟度與社區貢獻漏斗",
-    odr_catalog_l1_label: "L1 已核驗（含幾何尺寸與原廠手冊）",
-    odr_catalog_draft_label: "草稿待補充（佔地與廠務待社區提報）",
+    odr_catalog_badge: "253 款 OEM 設備",
+    odr_catalog_title: "半導體設備目錄",
+    odr_catalog_desc: "目錄涵蓋 24 個類別，收錄 167 款前段設備和 86 款封測設備。使用前請核對參數來源與完整性。",
+    odr_catalog_funnel_label: "紀錄完整度",
+    odr_catalog_l1_label: "L1（符合最低上架要求）",
+    odr_catalog_draft_label: "草稿紀錄",
     odr_catalog_cta: "瀏覽 253 款設備目錄 →",
     odr_benchmark_badge: "可學術引用的科研基準測試集",
     odr_benchmark_title: "MIMAC-2026 基準測試集",
@@ -2662,8 +2656,12 @@ const I18N_DICTIONARY = {
     add_eq_success_btn_done: "繼續提交其他設備",
     add_eq_success_btn_twin: "前往 3D 無塵廠房",
     hero_badge: "SEMI 標準 · 300mm 晶圓製造工程模擬 · TCAD 製程流",
+    home_site_title: "走進半導體晶圓廠：3D 互動導覽 | SemiconFab",
     home_title: "走進半導體晶圓廠",
-    home_description: "跟隨一片晶圓穿過無塵室，看看製程機台與空中運輸系統如何協作。",
+    home_description:
+      "半導體晶圓廠在矽晶圓上製造積體電路。在 SemiconFab 教學與研究平台上，你可以跟著一片晶圓，走進 300 毫米晶圓廠的 3D 模型。",
+    home_fab_guide: "什麼是半導體晶圓廠？",
+    home_language: "語言",
     home_enter: "進入 3D 晶圓廠",
     home_catalog: "查設備",
     home_osat: "封裝與測試 ↗",
@@ -2675,34 +2673,31 @@ const I18N_DICTIONARY = {
     hero_title_1: "300mm 晶圓製造數位工程平台",
     hero_title_2: "晶圓製造廠 (Fab) 數位孿生平台",
     hero_desc:
-      "真實無塵室建築空間布局、253款核心半導體設備工程圖鑑（167前段 + 86封測）、前段8大工序級聯良率模型與SECS/GEM工業設備遙測系統。",
+      "真實無塵室建築空間布局、253款核心半導體設備工程圖鑑（167前段 + 86封測）、前段8大工序級聯良率模型與模擬 SECS/GEM 設備遙測。",
     cta_launch: "進入 3D 無塵廠房",
     cta_explore: "瀏覽半導體設備圖鑑",
     stat_tools: "核心製造設備圖鑑",
-    stat_cad: "精密標定立面線圖",
+    stat_cad: "CAD 立面圖",
     stat_processes: "前段 8 大工序級聯良率模型",
     stat_amhs: "雙回路 AMHS 天車天軌物流",
     feat_title: "核心數位孿生工程能力",
-    feat_subtitle: "打通宏觀無塵室物理空間布局與微觀半導體工藝機理",
+    feat_subtitle: "教學模型使用模擬訊號，不接收實際晶圓廠的即時資料。",
     feat_1_title: "2D CAD / 3D 無塵廠房無縫切換",
     feat_1_desc:
-      "支援 2D 建築白圖與 3D 高精數位孿生自由切換，真實還原鋁合金穿孔高架地板與黃光區琥珀金地坪。",
-    feat_2_title: "實測級 OEM 領導品牌設備庫",
-    feat_2_desc:
-      "精確採集 ASML、Lam、AMAT、TEL、KLA、Screen、DISCO 等標桿品牌的真實占地與立面 CAD 結構。",
+      "從 2D 平面圖切換到 3D 無塵室模型，查看高架地板與微影黃光區。",
+    feat_2_title: "標註來源的 OEM 設備目錄",
+    feat_2_desc: "查看現有的設備尺寸和立面圖，依來源標記區分已確認的參數與推估值。",
     feat_3_title: "前段 8 大工序級聯良率引擎",
     feat_3_desc:
-      "採用代理物理動力學模型，量化材料純度、機臺老化度與工序間滯留時間對晶圓累積良率和月產能的動態影響。",
-    feat_4_title: "SECS/GEM 即時遙測與故障模擬",
-    feat_4_desc:
-      "符合 SEMI E10 工業標準設備狀態機（運行/待料/告警/維護），支援 6 大預設生產故障場景與一鍵注入演練。",
+      "在模擬中觀察材料純度、設備老化與製程間等待時間如何影響晶圓良率與月產能。",
+    feat_4_title: "SECS/GEM 模擬遙測與故障偵測",
+    feat_4_desc: "注入模擬故障，觀察設備切換 SEMI E10 狀態時感測器曲線的變化。",
     footer_copy: "© 2026 SemiconFab.org. 版權所有.",
     footer_contact: "聯絡方式:",
     footer_license:
       "平台：PolyForm Noncommercial 1.0.0 · 授權與資料使用",
     twin_header_title: "300mm晶圓製造廠 (Fab)",
     twin_header_pilot_line: "先進試驗線",
-    twin_header_sub: "半導體核心製造設備 2D 建築布局 / 3D 高精度數位孿生車間",
     mode_3d: "3D",
     mode_label: "模式:",
     scenario_label: "模擬場景",
@@ -2761,14 +2756,14 @@ const I18N_DICTIONARY = {
     waterfall_title: "前段 8 大核心工序級聯良率瀑布",
     waterfall_sub:
       "工藝物理代理模型驅動 · 級聯乘積 Y_fab = ∏ Y_i · 即時工序瓶頸與綜合產能評估",
-    telemetry_title: "SECS/GEM 腔體工藝遙測 (FDC 監控)",
+    telemetry_title: "SECS/GEM 腔體模擬遙測",
     telemetry_soh: "機臺健康度",
     telemetry_lot: "在製批次",
-    telemetry_wave: "核心工藝感測器即時波形",
+    telemetry_wave: "模擬感測器波形",
     btn_focus_3d: "3D 視角聚焦定位此機臺",
     device_models_title: "先進製程電晶體與記憶體單元 3D 製造全流程數位孿生",
     device_models_subtitle:
-      "從微觀材料沉積、光刻對準、原子層乾法刻蝕到金屬化互連，以高精度交互式三維立體幾何解構現代半導體微觀工藝核心演進。",
+      "從微觀材料沉積、光刻對準、原子層乾法刻蝕到金屬化互連，以交互式三維立體幾何解構現代半導體微觀工藝核心演進。",
     device_finfet_title: "FinFET 3D 電晶體",
     device_finfet_desc:
       "解構三柵極電晶體：從 SADP 鰭片刻蝕、STI 回退、菱形 SiGe 嵌入式源漏外延，到高-k 金屬替換柵 (HKMG) 完整 10 步成形。",
@@ -2793,7 +2788,7 @@ const I18N_DICTIONARY = {
     nav_capabilities: "核心能力",
     hero_wafer_spec: "300mm 圖形化晶圓 · 步進曝光晶粒陣列",
     device_models_badge: "前道元件物理與三維微觀製造工藝數位雙生",
-    feat_1_tag: "ISO 3 級 / 1 級無塵室標準",
+    feat_1_tag: "模型 · ISO 4–5 級無塵室",
     feat_1_cta: "探索 3D 無塵廠房 →",
     feat_2_tag: "253 款核心機台 · 24 大製程分類",
     feat_2_cta: "查看立面圖工程數據 →",
@@ -2806,21 +2801,20 @@ const I18N_DICTIONARY = {
     stack_spc_cta: "查看機台 SPC 與 Cpk 分析",
     stack_yms_cta: "啟動晶圓缺陷圖譜分析",
     stack_banner_title: "互動式 300mm 晶圓圖譜與空間缺陷分類器",
-    stack_banner_badge: "實時演練",
+    stack_banner_badge: "模擬示範",
     stack_banner_desc:
-      "演練邊緣環狀、中心斑、刮痕與甜甜圈等典型缺陷指紋，實時計算泊松與墨菲理論良率，並解析標準 STDF 數據日誌。",
+      "演練邊緣環狀、中心斑、刮痕與甜甜圈等典型缺陷指紋，比較泊松與墨菲模型的理論良率，並解析標準 STDF 數據日誌。",
     stack_banner_btn_yms: "啟動 YMS 晶圓圖譜分析",
     stack_banner_btn_arch: "完整架構與六大技術支柱",
     faq_badge: "知識庫與架構技術規範 FAQ",
     faq_title: "常見工程與架構問題 (FAQ)",
     faq_sub:
       "關於 SemiconFab.org 平台的權威技術定義、無塵室工業標準與架構規範指南。",
-    faq_q1: "什麼是 SemiconFab.org？",
-    faq_a1:
-      "SemiconFab.org 是一個面向 300mm（12吋）半導體晶圓製造無塵室的全球開放工程級數位雙生平台。它在瀏覽器內直接建模無塵室物理建築立體構造、Subfab 輔助動力管網系統、253 款半導體核心設備分類工程圖鑑（167 前段 + 86 封測）、即時 SECS/GEM 與 SEMI E10 工業遙測系統，以及前道微觀級聯良率模擬分析。",
+    faq_q1: "SemiconFab 是實際營運的晶圓廠或代工廠嗎？",
+    faq_a1: "不是。SemiconFab 是可免費使用的教學與研究平台。300 毫米晶圓廠模型使用模擬設備訊號，不與實際工廠即時連線。",
     faq_q2: "平台遵循哪些無塵室與半導體工業標準？",
     faq_a2:
-      "平台遵循 SEMI 國際標準與現代 300mm 晶圓廠 SMIF / FOUP 局部微環境架構規範：在 FOUP 晶圓傳送盒內部、設備前端模組 (EFEM) 及工藝反應腔內維持嚴格的 ISO Class 1 級別（對於 ≥ 0.1 µm 的微粒，微粒濃度小於 10 顆/m³）；而在 4.5 米高主無塵室大廳（Ballroom / Bay & Chase）維持 ISO Class 4 至 Class 5，以真實反映現代 Fab 的 HVAC 節能工程實踐。三維模型包含鋁合金穿孔高架防靜電地板、黃光微影曝光核心區、FFU 循環系統，以及 6.0 米高的下層動力 Subfab 地下室（Class 10,000 / ISO 7）。",
+      "教學模型將晶圓傳送盒（FOUP）內部設為 ISO 1 級，主無塵室設為 ISO 4–5 級。3D 視圖也展示高架地板和下方廠務層的幫浦與管線。這些是模型設定，並非所有晶圓廠的統一要求。",
     faq_q3: "平台涵蓋了哪些半導體設備分類與領軍 OEM 機台？",
     faq_a3:
       "工程設備庫覆蓋 24 大半導體製造分類的 253 款核心 OEM 設備（167 前段 + 86 封測）：微影曝光（13.5nm EUV、193nm 浸潤式 ArFi、KrF）、塗膠顯影機（Track）、電漿乾蝕刻（RIE、ICP、ALE）、薄膜沉積（PECVD、LPCVD、ALD、PVD、超充電鍍銅 ECD）、濕法清洗機、化學機械研磨（CMP）、高溫退火氧化與離子植入機，以及量測檢測機台（CD-SEM、缺陷複檢 SEM、橢偏儀）。",
@@ -2828,16 +2822,15 @@ const I18N_DICTIONARY = {
     faq_a4:
       "YMS 模擬引擎在 8 大工序流中實現泊松模型 (Y = exp(-D0 · A)) 與墨菲良率模型。內嵌互動式 WebGL 300mm 晶圓圖譜渲染，支援生成並分類 WM-811K 工業標準空間缺陷指紋（邊緣環狀、中心聚集、機械刮痕、甜甜圈分佈、隨機分佈），並提供 STDF V4 生產測試日誌解析。",
     faq_q5: "平台支援哪些工業通信協議與自動化規範？",
-    faq_a5:
-      "平台支援 SEMI E10 設備可靠性狀態機（運行、待料、計劃停機、非計劃故障停機）、SECS/GEM（SEMI E30 / E37 HSMS 高速消息服務）設備通信協議與參數採集（SVID/CEID），以及標準半導體工廠自動化調度接口。",
-    faq_q6: "SemiconFab.org 是否向高校與科研機構免費開放？",
+    faq_a5: "模型依 SEMI E10 模擬設備狀態，並展示 SECS/GEM 事件和狀態變數範例，不讀取生產設備的資料。",
+    faq_q6: "教學和研究可以使用 SemiconFab 嗎？",
     faq_a6:
-      "是的。SemiconFab.org 致力於半導體製造工程教育、無塵室產業人才培訓以及數位雙生前沿學術研究的全球開放訪問。所有功能均在標準現代網頁瀏覽器中以 WebGL 原生運行，無需安裝專有商業 CAD 軟體或昂貴外掛。",
+      "可直接在瀏覽器中使用。平台原始碼採 PolyForm Noncommercial 1.0.0 非商業授權。MIMAC-2026 模擬器與設備規範採 Apache-2.0 開源，目錄資料與估價另有使用條款。",
     hero_cta_3d: "進入 3D 無塵廠房",
     hero_cta_osat: "進入 OSAT 封測孿生工廠",
     stat_wafer: "12吋先進晶圓標準",
     stat_yield: "前道 8 級級聯良率引擎",
-    stat_secsgem: "SECS/GEM 工業遙測與 FDC",
+    stat_secsgem: "模擬遙測與 FDC",
     level_l1: "L1 工藝層",
     level_b1: "B1 動力層",
     level_dual: "雙層透視",
@@ -2848,15 +2841,14 @@ const I18N_DICTIONARY = {
     btn_xray: "X-Ray 透視",
     btn_xray_title: "全息 MEP 動力管網與系統 X-Ray",
     nav_faq: "常見問答",
-    stack_title: "現代半導體製造開放軟體技術生態",
-    stack_sub:
-      "借鑒工業級開源組件與 SEMI 標準，構建前道製造執行、製程控制與良率分析的數位基底",
+    stack_title: "半導體製造軟體架構",
+    stack_sub: "瞭解軟體與 SEMI 標準如何支援晶圓廠營運、製程控制與良率分析。",
     stack_mes_title: "SEMI MES 製造執行與物料追溯",
     stack_mes_desc:
       "基於 ISA-95 與 SEMI E40/E87/E90/E94 規範，覆蓋 FOUP 晶圓載具跟蹤、工步派工與狀態機閉環。",
     stack_spc_title: "統計過程控制 (SPC) 與 FDC 故障偵測",
     stack_spc_desc:
-      "整合 Shewhart 控制圖、Nelson 8 大判異準則、即時 Cp/Cpk 工藝能力指數與腔體感測器異常識別。",
+      "使用模擬感測器資料查看 Shewhart 管制圖、Nelson 八項判異規則、Cp/Cpk 計算與故障偵測範例。",
     stack_yms_title: "良率管理 (YMS) 與晶圓缺陷圖譜",
     stack_yms_desc:
       "支援 WM-811K 工業空間缺陷形態（環狀、刮痕、中心斑）、STDF V4 測試資料流解析與良率模型。",
@@ -2920,7 +2912,7 @@ const I18N_DICTIONARY = {
     tab_fab_tools: "车间机台",
     tab_oem_catalog: "全球图鉴",
     drawer_header_title: "半导体机台工程档案",
-    drawer_header_telemetry: "SECS/GEM 工业遥测",
+    drawer_header_telemetry: "SECS/GEM 模擬遙測",
     drawer_elevation_title: "SEMI-E72 精密工程立面矢量线图",
     drawer_dim_label: "占地 (宽×长×高):",
     drawer_weight_label: "设备自重:",
@@ -3026,9 +3018,13 @@ const I18N_DICTIONARY = {
     nav_fab_cost: "Fab 建設コスト",
     btn_replace_in_3d: "⚡ 3Dで置換",
     btn_restore_tool: "↩️ 元の装置に戻す",
-    hero_badge: "オープンイニシアチブ · 高精度クリーンルームCAD",
-    home_title: "ウェーハ工場の中へ",
-    home_description: "クリーンルームでウェーハを追い、製造装置と天井搬送システムの連携を見てみましょう。",
+    hero_badge: "オープンイニシアチブ · クリーンルームCAD",
+    home_site_title: "半導体工場を見学する：3D バーチャルツアー | SemiconFab",
+    home_title: "半導体工場の中へ",
+    home_description:
+      "半導体工場ではシリコンウェーハ上に集積回路を作ります。教育・研究用の SemiconFab では、300 mm ウェーハ工場の 3D モデルでウェーハの動きを追えます。",
+    home_fab_guide: "半導体工場とは？",
+    home_language: "言語",
     home_enter: "3D 工場へ",
     home_catalog: "装置を探す",
     home_osat: "後工程・検査 ↗",
@@ -3040,35 +3036,32 @@ const I18N_DICTIONARY = {
     hero_title_1: "次世代 300mm 先端半導体",
     hero_title_2: "Fab デジタルツインプラットフォーム",
     hero_desc:
-      "高精度クリーンルーム空間レイアウト、253 OEM 主要製造装置ライブラリ（24プロセス分類）、前工程8大プロセス連鎖歩留まりモデル、SECS/GEMテレメトリを統合。",
+      "クリーンルーム空間レイアウト、253 OEM 主要製造装置ライブラリ（24プロセス分類）、前工程8大プロセス連鎖歩留まりモデル、SECS/GEM模擬テレメトリを統合。",
     cta_launch: "3D クリーンルームに入る",
     cta_explore: "製造装置カタログを見る",
     stat_tools: "コアOEM装置",
-    stat_cad: "高精度CAD立面図",
+    stat_cad: "CAD立面図",
     stat_processes: "8大前工程カスケード歩留まりモデル",
     stat_amhs: "双方向 AMHS OHT 天井搬送システム",
     feat_title: "デジタルツインのコアエンジニアリング",
     feat_subtitle:
-      "マクロなクリーンルーム空間設計とミクロな半導体物理現象の融合",
+      "この教材では、実際の工場の稼働データではなく、シミュレーションで生成した信号を使います。",
     feat_1_title: "2D CAD / 3D 空間シームレス切り替え",
     feat_1_desc:
-      "2D建築平面図と高精細3Dクリーンルームを瞬時に切替。有孔アルミニウム床や露光イエロールームを忠実に再現。",
-    feat_2_title: "主要OEMメーカーの実機寸法データベース",
-    feat_2_desc:
-      "ASML、Lam、AMAT、TEL、KLA、SCREEN、DISCO等の主要装置の設置面積（W×L×H）および立面図を正確に再現。",
+      "2D 平面図から 3D クリーンルーム模型に切り替え、二重床や露光装置のあるイエロールームを見てみましょう。",
+    feat_2_title: "出典付きの OEM 装置カタログ",
+    feat_2_desc: "装置の寸法と立面図を閲覧できます。出典表示で確認済みの値と推定値を区別できます。",
     feat_3_title: "前工程 8大プロセス連鎖歩留まりエンジン",
     feat_3_desc:
-      "材料純度、装置劣化、工程間キュータイムが総合歩留まりと月間生産能力（WPM）に及ぼす影響をリアルタイム試算。",
-    feat_4_title: "SECS/GEM テレメトリと異常シミュレーション",
-    feat_4_desc:
-      "SEMI E10準拠の装置稼働状態（稼働中/待機/停止/保全）および6大異常シナリオの即時注入に対応。",
+      "材料の純度、装置の劣化、工程間の待ち時間がウェーハの歩留まりと月間生産能力に与える影響をシミュレーションします。",
+    feat_4_title: "SECS/GEM 模擬テレメトリと FDC",
+    feat_4_desc: "障害を模擬して、装置の SEMI E10 状態とセンサー波形の変化を観察できます。",
     footer_copy: "© 2026 SemiconFab.org. All rights reserved.",
     footer_contact: "お問い合わせ:",
     footer_license:
       "Platform: PolyForm Noncommercial 1.0.0 · Licensing and data use",
     twin_header_title: "300mm 先端半導体製造ライン (Fab)",
     twin_header_pilot_line: "先端パイロットライン",
-    twin_header_sub: "半導体中核製造装置 2D配置図 / 3D高精度デジタルツイン",
     mode_3d: "3D",
     scenario_label: "シミュレーションシナリオ",
     scenario_baseline: "🟢 正常稼働ベースライン (93.4% 歩留まり)",
@@ -3105,10 +3098,10 @@ const I18N_DICTIONARY = {
     waterfall_title: "前工程 8大プロセス連鎖歩留まりウォーターフォール",
     waterfall_sub:
       "物理サロゲートモデル駆動 · 累積歩留まり Y_fab = ∏ Y_i · ボトルネック工程特定",
-    telemetry_title: "SECS/GEM チャンバープロセスモニタリング (FDC)",
+    telemetry_title: "SECS/GEM チャンバーの模擬テレメトリ",
     telemetry_soh: "健全度指数",
     telemetry_lot: "処理中ロット",
-    telemetry_wave: "主要センサ波形 (30秒)",
+    telemetry_wave: "模擬センサー波形",
     btn_focus_3d: "この装置を3Dでフォーカス",
     add_eq_page_title:
       "装置仕様の登録 — 半導体製造装置カタログ＆3D置換 | SemiconFab.org",
@@ -3205,7 +3198,7 @@ const I18N_DICTIONARY = {
     nav_capabilities: "機能・特徴",
     hero_wafer_spec: "300mm パターン形成ウェーハ · ステッパー露光グリッド",
     device_models_badge: "FEOLデバイス物理 & 3D微細加工ツイン",
-    feat_1_tag: "ISO 3 / クラス1 クリーンルーム",
+    feat_1_tag: "モデル · ISO 4–5",
     feat_1_cta: "3D空間を探索 →",
     feat_2_tag: "253 OEM 装置 · 24 カテゴリ",
     feat_2_cta: "立面図データを見る →",
@@ -3218,7 +3211,7 @@ const I18N_DICTIONARY = {
     stack_spc_cta: "装置のSPC & Cpkを分析",
     stack_yms_cta: "ウェーハマップ解析を起動",
     stack_banner_title: "インタラクティブ300mmウェーハマップ & 空間欠陥分類",
-    stack_banner_badge: "デモ実演",
+    stack_banner_badge: "シミュレーション",
     stack_banner_desc:
       "エッジリング、センター、スクラッチ、ドーナツ等の欠陥パターンをテストし、ポアソン/マーフィー理論歩留まり計算とSTDFログを検証。",
     stack_banner_btn_yms: "YMSウェーハマップを開く",
@@ -3227,12 +3220,12 @@ const I18N_DICTIONARY = {
     faq_title: "よくある質問 (FAQ)",
     faq_sub:
       "SemiconFab.org プラットフォームの技術的定義、クリーンルーム規格、アーキテクチャ仕様。",
-    faq_q1: "SemiconFab.org とは何ですか？",
+    faq_q1: "SemiconFab は実在の半導体工場やファウンドリですか？",
     faq_a1:
-      "SemiconFab.org は、300mm半導体ウェーハ製造クリーンルームのためのオープンなエンジニアリング・デジタルツインです。クリーンルーム建築立面、サブファブMEP配管設備、253 OEM 装置カタログ、SECS/GEM & SEMI E10産業テレメトリ、微細歩留まり解析をブラウザ上で再現します。",
+      "いいえ。SemiconFab は誰でも利用できる教育・研究用のプラットフォームです。300 mm 工場モデルは装置信号を模擬し、実際の工場には接続していません。",
     faq_q2: "どのようなクリーンルーム規格や建築基準が反映されていますか？",
     faq_a2:
-      "SEMI規格およびISO 14644-1 クラス1規格（0.1µm以上の粒子が10個/m³未満）に準拠。600mm×600mmの有孔アクセスフロアを備えた高さ4.5mのプロセスクリーンルーム、黄色照明のリソグラフィコア、FFU循環系、真空ポンプや除害装置を収容する高さ6.0mのサブファブ（クラス10,000 / ISO 7）をモデル化しています。",
+      "この教育用モデルでは、ウェーハ搬送容器（FOUP）内を ISO クラス 1、主クリーンルームをクラス 4～5 と想定しています。全工場に共通する要件ではありません。床下のポンプや配管も表示できます。",
     faq_q3: "どの半導体製造装置カテゴリとOEM装置が含まれていますか？",
     faq_a3:
       "24主要カテゴリの253 OEM装置を網羅：フォトリソグラフィ（13.5nm EUV、193nm液浸ArFi、KrF）、コータ/デベロッパ（Track）、ドライエッチング（RIE、ICP、ALE）、薄膜成膜（PECVD、LPCVD、ALD、PVD、銅めっきECD）、ウェット洗浄、CMP研磨、熱処理・イオン注入、計測検査（CD-SEM、欠陥レビューSEM、エリプソメトリ）。",
@@ -3241,16 +3234,15 @@ const I18N_DICTIONARY = {
     faq_a4:
       "YMSシミュレータは8段階のカスケード工程フローにおいてポアソンモデル（Y = exp(-D0 · A)）とマーフィー歩留まりモデルを実装。WM-811Kベンチマーク空間欠陥パターン（エッジリング、センター、スクラッチ、ドーナツ、ランダム）を描画するWebGL 300mmウェーハマップとSTDF V4ログ解析を提供します。",
     faq_q5: "どの産業標準規格やテレメトリプロトコルに対応していますか？",
-    faq_a5:
-      "SEMI E10装置信頼性状態（稼働中、待機、計画停止、突発停止）、SECS/GEM（SEMI E30/E37 HSMS）装置通信変数（SVID/CEID）、標準的な半導体ファブ自動化インターフェースに対応しています。",
+    faq_a5: "SEMI E10 に基づく装置状態を模擬し、SECS/GEM のイベントと状態変数の例を示します。実際の製造装置からデータは取得しません。",
     faq_q6: "SemiconFab.org は大学や研究機関に無償公開されていますか？",
     faq_a6:
-      "はい。SemiconFab.org は半導体工学教育、クリーンルーム人材育成、デジタルツイン研究のためのオープンアクセスを提供しています。プロプライエタリなCADソフト不要で、ブラウザ上のWebGLで完全に動作します。",
+      "はい。ブラウザーで利用できます。プラットフォームのソースは PolyForm Noncommercial 1.0.0、MIMAC-2026 シミュレーターと装置スキーマは Apache-2.0 で提供されます。カタログと推定価格には別の条件が適用されます。",
     hero_cta_3d: "3Dクリーンルームに入る",
     hero_cta_osat: "OSAT 3Dパッケージングツイン",
     stat_wafer: "12インチ (300mm) 標準",
     stat_yield: "8工程カスケード歩留まり",
-    stat_secsgem: "SECS/GEM テレメトリ & FDC",
+    stat_secsgem: "模擬テレメトリと FDC",
     level_l1: "L1 プロセス階",
     level_b1: "B1 サブファブ階",
     level_dual: "2層同時表示",
@@ -3261,7 +3253,7 @@ const I18N_DICTIONARY = {
     btn_xray: "X線透視",
     btn_xray_title: "MEP配管およびユーティリティ系のX線透視",
     nav_faq: "よくある質問",
-    stack_title: "オープン半導体製造ソフトウェアスタック",
+    stack_title: "半導体製造ソフトウェア",
     stack_sub:
       "オープンソースツール、SEMI標準、物理モデルを統合した製造エコシステム",
     stack_mes_title: "SEMI MES & AMHS搬送システム",
@@ -3269,7 +3261,7 @@ const I18N_DICTIONARY = {
       "ISA-95 Level 3実行、SEMI E40/E87/E90/E94規格、FOUP追跡、ディスパッチング。",
     stack_spc_title: "統計的プロセス制御 (SPC/FDC)",
     stack_spc_desc:
-      "シューハート管理図、ネルソンの8つのルール、リアルタイムCp/Cpk、チャンバー異常検知。",
+      "模擬センサーデータを使って、シューハート管理図、ネルソンの8つのルール、Cp/Cpk の計算、異常検知を学べます。",
     stack_yms_title: "歩留まり管理 (YMS) & 空間欠陥解析",
     stack_yms_desc:
       "WM-811K欠陥パターン認識、300mmダイマップ、STDF V4ログ解析、ポアソン/マーフィーモデル。",
@@ -3337,7 +3329,7 @@ const I18N_DICTIONARY = {
     tab_fab_tools: "Fab Tools",
     tab_oem_catalog: "OEM Catalog",
     drawer_header_title: "EQUIPMENT SPECIFICATION",
-    drawer_header_telemetry: "SECS/GEM FDC",
+    drawer_header_telemetry: "SECS/GEM 模擬テレメトリ",
     drawer_elevation_title: "SEMI-E72 ELEVATION BLUEPRINT",
     drawer_dim_label: "Footprint (W×L×H):",
     drawer_weight_label: "Gross Weight:",
@@ -3427,9 +3419,13 @@ const I18N_DICTIONARY = {
     nav_fab_cost: "Fab 건설 비용",
     btn_replace_in_3d: "⚡ 3D에서 대체",
     btn_restore_tool: "↩️ 원래 장비 복원",
-    hero_badge: "오픈 이니셔티브 · 팹 디지털 트윈 · 고정밀 CAD",
-    home_title: "웨이퍼 팹 둘러보기",
-    home_description: "클린룸에서 웨이퍼를 따라 공정 장비와 천장 이송 시스템이 어떻게 연동되는지 살펴보세요.",
+    hero_badge: "오픈 이니셔티브 · 팹 디지털 트윈 · CAD",
+    home_site_title: "반도체 팹 내부: 3D 체험 투어 | SemiconFab",
+    home_title: "반도체 팹 둘러보기",
+    home_description:
+      "반도체 팹은 실리콘 웨이퍼 위에 집적 회로를 만드는 공장입니다. 교육·연구용 플랫폼 SemiconFab에서 300 mm 팹의 3D 모델을 따라 웨이퍼가 이동하는 과정을 살펴보세요.",
+    home_fab_guide: "반도체 팹이란?",
+    home_language: "언어",
     home_enter: "3D 팹 입장",
     home_catalog: "장비 검색",
     home_osat: "패키징 및 테스트 ↗",
@@ -3441,34 +3437,31 @@ const I18N_DICTIONARY = {
     hero_title_1: "차세대 300mm 첨단 공정 반도체",
     hero_title_2: "웨이퍼 팹 (Fab) 디지털 트윈 플랫폼",
     hero_desc:
-      "실제 클린룸 건축 레이아웃, 253 OEM 반도체 핵심 장비 라이브러리(24대 공정 범주), 8대 전공정 캐스케이딩 수율 모델 및 SECS/GEM 텔레메트리 시스템을 일괄 통합.",
+      "실제 클린룸 건축 레이아웃, 253 OEM 반도체 핵심 장비 라이브러리(24대 공정 범주), 8대 전공정 캐스케이딩 수율 모델 및 SECS/GEM 모의 텔레메트리 시스템을 일괄 통합.",
     cta_launch: "3D 클린룸 입장",
     cta_explore: "장비 도감 살펴보기",
     stat_tools: "핵심 OEM 장비",
-    stat_cad: "정밀 CAD 입면도",
+    stat_cad: "CAD 입면도",
     stat_processes: "8대 전공정 캐스케이딩 수율 엔진",
     stat_amhs: "이중 루프 AMHS OHT 천장 이송",
     feat_title: "핵심 디지털 트윈 엔지니어링 역량",
-    feat_subtitle: "거시적 클린룸 공간 배치와 미시적 반도체 공정 물리의 융합",
+    feat_subtitle: "이 교육용 모델은 실제 팹의 실시간 데이터 대신 모의 신호를 사용합니다.",
     feat_1_title: "2D CAD / 3D 클린룸 원클릭 전환",
     feat_1_desc:
-      "2D 건축 도면과 고정밀 3D 클린룸을 자유롭게 전환하며, 알루미늄 타공 바닥 및 노광 구역 옐로우룸을 실제 구현.",
-    feat_2_title: "글로벌 선도 OEM 장비 실측 데이터베이스",
-    feat_2_desc:
-      "ASML, Lam, AMAT, TEL, KLA, Screen, DISCO 등 주요 장비의 실제 외형 규격(W×L×H) 및 입면 CAD 구조를 정확히 모사.",
+      "2D 평면도에서 3D 클린룸 모형으로 전환해 이중 바닥과 노란 조명의 노광 구역을 살펴보세요.",
+    feat_2_title: "출처가 표시된 OEM 장비 목록",
+    feat_2_desc: "등록된 장비 치수와 입면도를 살펴보세요. 출처 표시로 확인된 값과 추정치를 구분할 수 있습니다.",
     feat_3_title: "8대 전공정 캐스케이딩 수율 엔진",
     feat_3_desc:
-      "성균관대 연구팀의 물리 기반 서로게이트 모델을 결합하여, 소재 순도·장비 노후도·대기시간이 최종 수율과 월 생산능력(WPM)에 미치는 영향을 정량 산출.",
-    feat_4_title: "SECS/GEM 실시간 모니터링 및 시나리오",
-    feat_4_desc:
-      "SEMI E10 표준 장비 상태 머신(가동/대기/경보/유지보수)을 반영하고 6대 제조 고장 시나리오의 즉각적인 주입을 지원.",
+      "재료 순도, 장비 노후화, 공정 간 대기 시간이 웨이퍼 수율과 월 생산 능력에 미치는 영향을 시뮬레이션합니다.",
+    feat_4_title: "SECS/GEM 모의 원격 측정 및 FDC",
+    feat_4_desc: "모의 고장을 일으켜 SEMI E10 장비 상태와 센서 그래프가 어떻게 바뀌는지 확인하세요.",
     footer_copy: "© 2026 SemiconFab.org. All rights reserved.",
     footer_contact: "문의:",
     footer_license:
       "Platform: PolyForm Noncommercial 1.0.0 · Licensing and data use",
     twin_header_title: "300mm 첨단 반도체 제조 라인 (Fab)",
     twin_header_pilot_line: "첨단 파일럿 라인",
-    twin_header_sub: "반도체 핵심 제조 장비 2D 배치도 / 3D 고정밀 디지털 트윈",
     mode_3d: "3D",
     scenario_label: "시뮬레이션 시나리오",
     scenario_baseline: "🟢 정상 양산 기준 (93.4% 수율)",
@@ -3505,10 +3498,10 @@ const I18N_DICTIONARY = {
     waterfall_title: "8대 전공정 캐스케이딩 수율 워터폴",
     waterfall_sub:
       "물리 서로게이트 모델 · 누적 수율 Y_fab = ∏ Y_i · 병목 공정 사이클 평가",
-    telemetry_title: "SECS/GEM 챔버 공정 텔레메트리 (FDC)",
+    telemetry_title: "SECS/GEM 챔버 모의 텔레메트리",
     telemetry_soh: "장비 건전도",
     telemetry_lot: "처리 로트",
-    telemetry_wave: "핵심 공정 센서 파형 (30초)",
+    telemetry_wave: "모의 센서 파형",
     btn_focus_3d: "3D 카메라로 이 장비 포커스",
     add_eq_page_title:
       "장비 등록 — 개방형 반도체 장비 카탈로그 및 3D 대체 | SemiconFab.org",
@@ -3603,7 +3596,7 @@ const I18N_DICTIONARY = {
     nav_capabilities: "핵심 기능",
     hero_wafer_spec: "300mm 패턴 웨이퍼 · 스테퍼 다이 그리드",
     device_models_badge: "FEOL 소자 물리 및 3D 미세 제조 공정 트윈",
-    feat_1_tag: "ISO 3 / 클래스 1 클린룸 표준",
+    feat_1_tag: "모델 · ISO 4–5",
     feat_1_cta: "3D 클린룸 탐색 →",
     feat_2_tag: "253 OEM 장비 · 24대 공정 범주",
     feat_2_cta: "입면도 데이터 보기 →",
@@ -3616,7 +3609,7 @@ const I18N_DICTIONARY = {
     stack_spc_cta: "장비 SPC 및 Cpk 분석 보기",
     stack_yms_cta: "웨이퍼 맵 결함 분석 실행",
     stack_banner_title: "인터랙티브 300mm 웨이퍼 맵 및 공간 결함 분류기",
-    stack_banner_badge: "라이브 데모",
+    stack_banner_badge: "시뮬레이션",
     stack_banner_desc:
       "에지 링, 센터, 스크래치, 도넛 등 대표 결함 지문을 테스트하고 포아송 및 머피 수율 계산과 STDF 로그를 확인하세요.",
     stack_banner_btn_yms: "YMS 웨이퍼 맵 열기",
@@ -3625,12 +3618,12 @@ const I18N_DICTIONARY = {
     faq_title: "자주 묻는 질문 (FAQ)",
     faq_sub:
       "SemiconFab.org 플랫폼의 기술 정의, 클린룸 산업 표준 및 아키텍처 사양에 대한 안내입니다.",
-    faq_q1: "SemiconFab.org는 무엇인가요?",
+    faq_q1: "SemiconFab은 실제 팹이나 파운드리인가요?",
     faq_a1:
-      "SemiconFab.org는 300mm(12인치) 반도체 웨이퍼 제조 클린룸을 위한 오픈 엔지니어링 디지털 트윈 플랫폼입니다. 건축 클린룸 입면, 서브팹 MEP 배관망, 253 OEM 장비 도감, 실시간 SECS/GEM 및 SEMI E10 원격 측정, 미세 수율 분석을 브라우저에서 직접 모델링합니다.",
+      "아니요. SemiconFab은 누구나 이용할 수 있는 교육·연구용 플랫폼입니다. 300 mm 팹 모델은 장비 신호를 모의하며 실제 공장에 연결되지 않습니다.",
     faq_q2: "어떤 클린룸 및 건축 표준이 모델링되었나요?",
     faq_a2:
-      "플랫폼은 SEMI 표준 및 ISO 14644-1 클래스 1 사양(0.1µm 이상 입자 10개/m³ 미만)을 준수합니다. 600mm×600mm 타공 액세스 플로어가 적용된 4.5m 높이의 공정 클린룸, 황색광 노광 코어, FFU 순환 시스템, 진공 펌프와 스크러버를 위한 6.0m 서브팹 지하층(클래스 10,000 / ISO 7)을 모델링합니다.",
+      "교육용 모델은 웨이퍼 운반 용기(FOUP) 내부를 ISO 1등급, 주 클린룸을 4~5등급으로 가정합니다. 모든 팹에 적용되는 기준은 아닙니다. 바닥 아래 펌프와 배관도 살펴볼 수 있습니다.",
     faq_q3: "어떤 반도체 장비 범주 및 OEM 장비가 포함되어 있나요?",
     faq_a3:
       "24대 핵심 공정 253 OEM 장비 분류를 지원합니다: 포토리소그래피(13.5nm EUV, 193nm ArFi 이머전, KrF), 트랙 코터/디벨로퍼, 건식 식각(RIE, ICP, ALE), 박막 증착(PECVD, LPCVD, ALD, PVD, 구리 도금 ECD), 습식 세정, CMP, 열처리 및 이온 주입, 계측/검사(CD-SEM, 결함 리뷰 SEM, 엘립소미터).",
@@ -3639,15 +3632,15 @@ const I18N_DICTIONARY = {
       "YMS 시뮬레이터는 8단계 캐스케이드 공정 흐름에서 포아송 모델(Y = exp(-D0 · A)) 및 머피 수율 모델을 구현합니다. WM-811K 벤치마크 공간 결함 지문(에지 링, 센터, 스크래치, 도넛, 랜덤)을 렌더링하는 대화형 WebGL 300mm 웨이퍼 맵과 STDF V4 로그 파싱을 포함합니다.",
     faq_q5: "어떤 산업 표준 및 원격 측정 프로토콜이 지원되나요?",
     faq_a5:
-      "SEMI E10 장비 신뢰성 상태(생산 가동, 대기, 계획 정지, 불시 정지), SECS/GEM(SEMI E30/E37 HSMS) 장비 통신 변수(SVID/CEID) 및 표준 반도체 공장 자동화 인터페이스를 지원합니다.",
+      "모델은 SEMI E10 기반 장비 상태를 모의하고 SECS/GEM 이벤트와 상태 변수의 예를 보여 줍니다. 실제 생산 장비의 데이터를 읽지 않습니다.",
     faq_q6: "SemiconFab.org는 대학 및 연구 기관에 무료로 공개되나요?",
     faq_a6:
-      "네. SemiconFab.org는 반도체 공학 교육, 클린룸 인력 교육 및 디지털 트윈 연구를 위해 무료 오픈 액세스를 제공합니다. 독점 CAD 소프트웨어 없이 표준 웹 브라우저의 WebGL에서 완벽하게 구동됩니다.",
+      "네. 브라우저에서 사용할 수 있습니다. 플랫폼 소스에는 PolyForm Noncommercial 1.0.0, MIMAC-2026 시뮬레이터와 장비 스키마에는 Apache-2.0이 적용됩니다. 카탈로그 데이터와 추정 가격에는 별도 조건이 적용됩니다.",
     hero_cta_3d: "3D 클린룸 입장",
     hero_cta_osat: "OSAT 3D 패키징 트윈",
     stat_wafer: "12인치 (300mm) 웨이퍼 표준",
     stat_yield: "8단계 캐스케이드 수율 모델",
-    stat_secsgem: "SECS/GEM 원격측정 및 FDC",
+    stat_secsgem: "모의 텔레메트리 및 FDC",
     level_l1: "L1 공정층",
     level_b1: "B1 서브팹층",
     level_dual: "2개 층 동시 보기",
@@ -3658,7 +3651,7 @@ const I18N_DICTIONARY = {
     btn_xray: "X-Ray 투시",
     btn_xray_title: "MEP 배관 및 유틸리티 시스템 X-Ray",
     nav_faq: "자주 묻는 질문",
-    stack_title: "오픈 반도체 제조 소프트웨어 스택",
+    stack_title: "반도체 제조 소프트웨어",
     stack_sub:
       "오픈 소스 산업용 툴, SEMI 표준 및 물리학 기반 모델을 통합한 디지털 생태계",
     stack_mes_title: "SEMI MES 및 AMHS 물류",
@@ -3666,7 +3659,7 @@ const I18N_DICTIONARY = {
       "ISA-95 레벨 3 실행, SEMI E40/E87/E90/E94 표준, FOUP 추적 및 팹 자동 디스패칭.",
     stack_spc_title: "통계적 공정 제어 (SPC/FDC)",
     stack_spc_desc:
-      "슈하트 관리도, 넬슨 8대 규칙, 실시간 Cp/Cpk 공정능력 및 챔버 센서 이상 감지.",
+      "모의 센서 데이터로 슈하트 관리도, 넬슨의 8가지 규칙, Cp/Cpk 계산 및 이상 감지를 살펴보세요.",
     stack_yms_title: "수율 관리 (YMS) 및 공간 결함 맵",
     stack_yms_desc:
       "WM-811K 벤치마크 결함 패턴, 300mm 다이 빈 맵, STDF V4 로그 파싱, 수율 모델.",
@@ -3734,7 +3727,7 @@ const I18N_DICTIONARY = {
     tab_fab_tools: "Fab Tools",
     tab_oem_catalog: "OEM Catalog",
     drawer_header_title: "EQUIPMENT SPECIFICATION",
-    drawer_header_telemetry: "SECS/GEM FDC",
+    drawer_header_telemetry: "SECS/GEM 모의 텔레메트리",
     drawer_elevation_title: "SEMI-E72 ELEVATION BLUEPRINT",
     drawer_dim_label: "Footprint (W×L×H):",
     drawer_weight_label: "Gross Weight:",
@@ -3826,8 +3819,12 @@ const I18N_DICTIONARY = {
     btn_replace_in_3d: "⚡ In 3D ersetzen",
     btn_restore_tool: "↩️ Original wiederherstellen",
     hero_badge: "OFFENE INITIATIVE · HALBLEITER-DIGITAL-TWIN · CAD",
-    home_title: "Ein Blick in die Wafer-Fab",
-    home_description: "Folgen Sie einem Wafer durch den Reinraum und sehen Sie, wie Prozessanlagen und der Deckentransport zusammenspielen.",
+    home_site_title: "In einer Halbleiterfabrik: Interaktive 3D-Tour | SemiconFab",
+    home_title: "In einer Halbleiterfabrik",
+    home_description:
+      "In einer Halbleiterfabrik entstehen integrierte Schaltungen auf Siliziumwafern. Auf der Lehr- und Forschungsplattform SemiconFab können Sie einen Wafer im 3D-Modell einer 300-mm-Fab begleiten.",
+    home_fab_guide: "Was ist eine Halbleiterfabrik?",
+    home_language: "Sprache",
     home_enter: "3D-Fab öffnen",
     home_catalog: "Anlagen durchsuchen",
     home_osat: "Packaging und Test ↗",
@@ -3839,36 +3836,34 @@ const I18N_DICTIONARY = {
     hero_title_1: "Next-Gen 300mm Halbleiter",
     hero_title_2: "Wafer-Fab Digital-Twin Plattform",
     hero_desc:
-      "Architektonisches Reinraum-Layout, 253 OEM-Halbleiteranlagen in 24 Kategorien, kaskadierendes Prozessausbeute-Modell und SECS/GEM-Telemetrie.",
+      "Architektonisches Reinraum-Layout, 253 OEM-Halbleiteranlagen in 24 Kategorien, kaskadierendes Prozessausbeute-Modell und simulierte SECS/GEM-Telemetrie.",
     cta_launch: "3D Reinraum Betreten",
     cta_explore: "Anlagenkatalog Durchsuchen",
     stat_tools: "Kern-OEM-Anlagen",
-    stat_cad: "Präzisions-CAD-Aufrisse",
+    stat_cad: "CAD-Aufrisse",
     stat_processes: "8-Stufen Kaskadenausbeute-Modell",
     stat_amhs: "AMHS OHT Doppelschleifen-Logistik",
     feat_title: "Kernfunktionen des Digital Twins",
     feat_subtitle:
-      "Brückenschlag zwischen Reinraum-Architektur und Halbleiterphysik",
+      "Das Lehrmodell verwendet simulierte Signale und keine Live-Daten aus einer Chipfabrik.",
     feat_1_title: "2D CAD / 3D Reinraum Nahtloser Wechsel",
     feat_1_desc:
-      "Wechseln Sie zwischen 2D-Bauplan und fotorealistischem 3D-Reinraum mit Doppelboden und Gelblicht-Lithografiezone.",
-    feat_2_title: "Geprüfte OEM-Anlagenabmessungen",
+      "Wechseln Sie vom 2D-Grundriss ins 3D-Modell, um den Doppelboden und den Gelblichtbereich der Lithografie zu erkunden.",
+    feat_2_title: "OEM-Anlagen mit Quellenangaben",
     feat_2_desc:
-      "Exakte reale Maße (B×L×H) und CAD-Aufrisse für Weltmarktführer: ASML, Lam, AMAT, TEL, KLA, Screen und DISCO.",
+      "Sehen Sie sich verfügbare Maße und Ansichten an. Quellenangaben unterscheiden bestätigte Werte von Schätzungen.",
     feat_3_title: "Kaskadierendes Ausbeute-Modell",
     feat_3_desc:
-      "Surrogat-Physikmodell zur Verknüpfung von Reinheit, Alterung und Wartezeiten mit Gesamtausbeute und Monatshub (WPM).",
-    feat_4_title: "SECS/GEM Telemetrie & Fehlersimulation",
+      "Simulieren Sie, wie Materialreinheit, Anlagenalterung und Wartezeiten die Waferausbeute und die monatliche Kapazität beeinflussen.",
+    feat_4_title: "Simulierte SECS/GEM-Telemetrie und FDC",
     feat_4_desc:
-      "SEMI E10 konforme Zustandsmaschine (Running, Idle, Down, PM) mit Echtzeit-Sensorkurven und 6 Störungsszenarien.",
+      "Simulieren Sie eine Störung und beobachten Sie die Sensorkurven beim Wechsel der SEMI-E10-Anlagenzustände.",
     footer_copy: "© 2026 SemiconFab.org. Alle Rechte vorbehalten.",
     footer_contact: "Kontakt:",
     footer_license:
       "Platform: PolyForm Noncommercial 1.0.0 · Licensing and data use",
     twin_header_title: "300mm Halbleiter-Fabrikationsanlage (Fab)",
     twin_header_pilot_line: "Erweiterte Pilotlinie",
-    twin_header_sub:
-      "Kernfertigungsanlagen 2D-Layout / 3D-Hochpräzisions-Reinraum",
     mode_3d: "3D",
     scenario_label: "Szenario",
     scenario_baseline: "🟢 Normalbetrieb (93.4% Ausbeute)",
@@ -3905,10 +3900,10 @@ const I18N_DICTIONARY = {
     waterfall_title: "8-Stufen Kaskadenausbeute-Wasserfall",
     waterfall_sub:
       "Physikbasiertes Surrogatmodell · Gesamtausbeute: Y_fab = ∏ Y_i · Engpasszyklus-Ermittlung",
-    telemetry_title: "SECS/GEM Prozess-Telemetrie (FDC)",
+    telemetry_title: "Simulierte SECS/GEM-Kammertelemetrie",
     telemetry_soh: "Anlagenzustand (SOH)",
     telemetry_lot: "Aktuelles Lot",
-    telemetry_wave: "Hauptsensor Sensorverlauf",
+    telemetry_wave: "Simuliertes Sensorsignal",
     btn_focus_3d: "3D-Kamera auf Anlage ausrichten",
     add_eq_page_title:
       "Ausrüstung Hinzufügen — Offener Halbleiterkatalog & 3D-Ersatz | SemiconFab.org",
@@ -4007,7 +4002,7 @@ const I18N_DICTIONARY = {
     nav_capabilities: "Funktionen",
     hero_wafer_spec: "300mm strukturierter Wafer · Stepper-Die-Gitter",
     device_models_badge: "FEOL-Bauelementephysik & 3D-Fertigungszwillinge",
-    feat_1_tag: "REINRAUM KLASSE 1 / ISO 3",
+    feat_1_tag: "MODELL · ISO 4–5",
     feat_1_cta: "3D erkunden →",
     feat_2_tag: "253 OEM-ANLAGEN · 24 KATEGORIEN",
     feat_2_cta: "Aufrisse ansehen →",
@@ -4021,7 +4016,7 @@ const I18N_DICTIONARY = {
     stack_yms_cta: "Wafer-Map-Analyse starten",
     stack_banner_title:
       "Interaktive 300mm Wafer-Map & Raumdefekt-Klassifikator",
-    stack_banner_badge: "LIVE-DEMO",
+    stack_banner_badge: "SIMULATION",
     stack_banner_desc:
       "Testen Sie Edge-Ring-, Center-, Scratch- und Donut-Defektmuster, beobachten Sie Poisson- vs. Murphy-Ausbeuteberechnungen und prüfen Sie STDF-Logs.",
     stack_banner_btn_yms: "YMS-Wafer-Map öffnen",
@@ -4030,12 +4025,12 @@ const I18N_DICTIONARY = {
     faq_title: "Häufig gestellte Fragen (FAQ)",
     faq_sub:
       "Direkte technische Definitionen, Reinraumstandards und Architekturspezifikationen der Plattform.",
-    faq_q1: "Was ist SemiconFab.org?",
+    faq_q1: "Ist SemiconFab eine echte Fab oder Foundry?",
     faq_a1:
-      "SemiconFab.org ist eine frei zugängliche Digital-Twin-Plattform für 300mm-Halbleiter-Reinräume. Sie modelliert Reinraum-Aufrisse, Subfab-MEP-Netzwerke, eine Taxonomie von 253 OEM-Anlagen (167 Fab + 86 OSAT), SECS/GEM- & SEMI E10-Telemetrie und mikroskopische Ausbeuteanalysen im Browser.",
+      "Nein. SemiconFab ist eine frei zugängliche Plattform für Lehre und Forschung. Das 300-mm-Modell simuliert Anlagensignale und ist mit keiner realen Fab verbunden.",
     faq_q2: "Welche Reinraum- und Architekturstandards werden modelliert?",
     faq_a2:
-      "Die Plattform erfüllt SEMI-Standards und ISO 14644-1 Klasse 1 (< 10 Partikel/m³ für ≥ 0,1 µm). Modelliert werden ein 4,5m Prozessreinraum mit Doppelboden (600×600mm Lochplatten), gelb beleuchteter Lithografie-Kern, FFUs und ein 6,0m Subfab-Geschoss (Klasse 10.000 / ISO 7) für Vakuumpumpen, HF-Generatoren und Wäscher.",
+      "Das Lehrmodell nimmt für die Waferbehälter (FOUPs) ISO-Klasse 1 und für den Reinraum ISO-Klasse 4–5 an. Das sind keine allgemeinen Anforderungen. Im Modell sind auch die Pumpen und Leitungen unter dem Doppelboden sichtbar.",
     faq_q3: "Welche Halbleiteranlagen-Kategorien und OEM-Tools sind enthalten?",
     faq_a3:
       "Die Taxonomie umfasst 253 OEM-Anlagen in 24 Hauptkategorien (167 Fab + 86 OSAT): Photolithografie (EUV 13,5nm, ArFi 193nm Immersion, KrF), Coater/Developer (Track), Trockenätzen (RIE, ICP, ALE), Dünnschichten (PECVD, LPCVD, ALD, PVD, ECD), Nassreinigung, CMP, thermische Prozesse & Ionenimplantation sowie Messtechnik/Inspektion (CD-SEM, DR-SEM, Ellipsometrie).",
@@ -4046,16 +4041,16 @@ const I18N_DICTIONARY = {
     faq_q5:
       "Welche Industriestandards und Telemetrieprotokolle werden unterstützt?",
     faq_a5:
-      "Die Plattform unterstützt SEMI E10 Zuverlässigkeitszustände (Produktiv, Standby, Geplante Ausfallzeit, Ungeplante Ausfallzeit), SECS/GEM (SEMI E30/E37 HSMS) Variablen (SVID/CEID) und Standard-Automatisierungsschnittstellen.",
+      "Das Modell simuliert Anlagenzustände nach SEMI E10 und zeigt Beispiele für SECS/GEM-Ereignisse und Statusvariablen. Es liest keine Daten aus realen Anlagen.",
     faq_q6:
       "Ist SemiconFab.org für Universitäten und Forschungseinrichtungen kostenlos und offen?",
     faq_a6:
-      "Ja. SemiconFab.org engagiert sich für freien Zugang in der Halbleiterausbildung, Reinraumschulung und Digital-Twin-Forschung. Es läuft vollständig in modernen Webbrowsern über WebGL ohne proprietäre CAD-Software.",
+      "Ja, im Browser. Der Quellcode der Plattform ist unter PolyForm Noncommercial 1.0.0 verfügbar. Für den MIMAC-2026-Simulator und das Anlagenschema gilt Apache-2.0, für Katalogdaten und Preisschätzungen gelten eigene Bedingungen.",
     hero_cta_3d: "3D-Reinraum betreten",
     hero_cta_osat: "OSAT 3D-Packaging-Twin",
     stat_wafer: "300mm Wafer-Standard",
     stat_yield: "8-Stufen-Ausbeutemodell",
-    stat_secsgem: "SECS/GEM Telemetrie & FDC",
+    stat_secsgem: "Simulierte Telemetrie & FDC",
     level_l1: "L1 Prozessebene",
     level_b1: "B1 Subfab",
     level_dual: "Beide Ebenen",
@@ -4066,7 +4061,7 @@ const I18N_DICTIONARY = {
     btn_xray: "Röntgen",
     btn_xray_title: "Röntgenansicht der MEP-Rohrleitungen & Versorgung",
     nav_faq: "FAQ",
-    stack_title: "Offener Halbleiterfertigungs-Software-Stack",
+    stack_title: "Software für die Halbleiterfertigung",
     stack_sub:
       "Integration von Open-Source-Tools, SEMI-Standards und physikbasierten Modellen",
     stack_mes_title: "SEMI MES & AMHS-Logistik",
@@ -4074,7 +4069,7 @@ const I18N_DICTIONARY = {
       "ISA-95 Level 3 Ausführung mit SEMI E40/E87/E90/E94, FOUP-Tracking und Fab-Dispatching.",
     stack_spc_title: "Statistische Prozesslenkung (SPC/FDC)",
     stack_spc_desc:
-      "Shewhart-Regelkarten, Nelson-Regeln, Echtzeit-Cp/Cpk und Kammeranomalieerkennung.",
+      "Erkunden Sie mit simulierten Sensordaten Shewhart-Regelkarten, die acht Nelson-Regeln, Cp/Cpk-Berechnungen und die Fehlererkennung.",
     stack_yms_title: "Ausbeutemanagement (YMS) & Defektmuster",
     stack_yms_desc:
       "WM-811K Defektmuster, 300mm Die-Bin-Maps, STDF V4 Datalog-Parsing und Ausbeutemodelle.",
@@ -4142,7 +4137,7 @@ const I18N_DICTIONARY = {
     tab_fab_tools: "Fab Tools",
     tab_oem_catalog: "OEM Catalog",
     drawer_header_title: "EQUIPMENT SPECIFICATION",
-    drawer_header_telemetry: "SECS/GEM FDC",
+    drawer_header_telemetry: "Simulierte SECS/GEM-Telemetrie",
     drawer_elevation_title: "SEMI-E72 ELEVATION BLUEPRINT",
     drawer_dim_label: "Footprint (W×L×H):",
     drawer_weight_label: "Gross Weight:",
@@ -4236,8 +4231,13 @@ const I18N_DICTIONARY = {
     btn_replace_in_3d: "⚡ Remplacer en 3D",
     btn_restore_tool: "↩️ Restaurer l'original",
     hero_badge: "INITIATIVE OUVERTE · JUMEAU NUMÉRIQUE DE SALLE BLANCHE · CAD",
-    home_title: "Au cœur d’une fab de wafers",
-    home_description: "Suivez un wafer dans la salle blanche et voyez comment les équipements et le transport aérien fonctionnent ensemble.",
+    home_site_title:
+      "Au cœur d’une usine de semi-conducteurs : visite 3D | SemiconFab",
+    home_title: "Au cœur d’une fab de semi-conducteurs",
+    home_description:
+      "Une fab produit des circuits intégrés sur des plaquettes de silicium. Sur SemiconFab, plateforme d’enseignement et de recherche, suivez une plaquette de 300 mm dans une usine en 3D.",
+    home_fab_guide: "Qu’est-ce qu’une fab de semi-conducteurs ?",
+    home_language: "Langue",
     home_enter: "Entrer dans la fab 3D",
     home_catalog: "Voir les équipements",
     home_osat: "Assemblage et test ↗",
@@ -4249,36 +4249,34 @@ const I18N_DICTIONARY = {
     hero_title_1: "Semi-Conducteurs 300mm Nouvelle Génération",
     hero_title_2: "Plateforme Jumeau Numérique de Fab",
     hero_desc:
-      "Agencement architectural de salle blanche, taxonomie de 253 équipements OEM majeurs sur 24 catégories, modèle de rendement en cascade et télémétrie SECS/GEM.",
+      "Agencement architectural de salle blanche, taxonomie de 253 équipements OEM majeurs sur 24 catégories, modèle de rendement en cascade et télémétrie SECS/GEM simulée.",
     cta_launch: "Entrer dans la Salle Blanche 3D",
     cta_explore: "Consulter le Catalogue",
     stat_tools: "Équipements OEM Clés",
-    stat_cad: "Élévations CAD Précises Précises",
+    stat_cad: "Élévations CAO",
     stat_processes: "Modèle de Rendement à 8 Étapes",
     stat_amhs: "Logistique OHT Automatisée en Double Boucle",
     feat_title: "Capacités d'Ingénierie du Jumeau Numérique",
     feat_subtitle:
-      "Relier l'espace physique de la salle blanche à la physique microscopique des procédés",
+      "Ce modèle pédagogique utilise des signaux simulés et ne reçoit aucune donnée en direct d’une usine.",
     feat_1_title: "Bascule Fluide 2D CAD / 3D Salle Blanche",
     feat_1_desc:
-      "Basculez instantanément entre le plan d'étage architectural et la salle blanche 3D avec sol surélevé perforé et zone de photolithographie ambrée.",
-    feat_2_title: "Empreintes Réelles des Constructeurs OEM",
+      "Passez du plan 2D à la maquette 3D pour découvrir le plancher surélevé et la zone de lithographie sous lumière jaune.",
+    feat_2_title: "Catalogue OEM avec sources",
     feat_2_desc:
-      "Dimensions réelles (L×l×H) et schémas d'élévation pour les marques leaders : ASML, Lam, AMAT, TEL, KLA, Screen et DISCO.",
+      "Consultez les dimensions et les vues disponibles. Les indications de source distinguent les valeurs confirmées des estimations.",
     feat_3_title: "Moteur de Rendement en Cascade",
     feat_3_desc:
-      "Modèle physique de substitution reliant pureté des matériaux, vieillissement et temps d'attente au rendement global et à la capacité mensuelle (WPM).",
-    feat_4_title: "Télémétrie SECS/GEM et Simulation d'Incidents",
+      "Simulez l’effet de la pureté des matériaux, du vieillissement des équipements et des temps d’attente sur le rendement des plaquettes et la capacité mensuelle.",
+    feat_4_title: "Télémétrie SECS/GEM simulée et FDC",
     feat_4_desc:
-      "Machine à états d'équipement conforme SEMI E10 (En marche, En attente, En panne, Maintenance) avec 6 scénarios d'incidents.",
+      "Simulez une panne et observez les courbes des capteurs lors des changements d’état SEMI E10.",
     footer_copy: "© 2026 SemiconFab.org. Tous droits réservés.",
     footer_contact: "Contact :",
     footer_license:
       "Platform: PolyForm Noncommercial 1.0.0 · Licensing and data use",
     twin_header_title: "Fabrique de Semi-Conducteurs 300mm (Fab)",
     twin_header_pilot_line: "Ligne Pilote Avancée",
-    twin_header_sub:
-      "Équipements de Fabrication Plan 2D / Jumeau Numérique 3D Haute Précision",
     mode_3d: "3D",
     scenario_label: "Scénario",
     scenario_baseline: "🟢 Nominal (93.4% Rendement)",
@@ -4315,10 +4313,10 @@ const I18N_DICTIONARY = {
     waterfall_title: "Cascade de Rendement en 8 Étapes",
     waterfall_sub:
       "Modèle de substitution physique · Rendement cumulé: Y_fab = ∏ Y_i · Évaluation goulet d'étranglement",
-    telemetry_title: "Télémétrie SECS/GEM Chambre (FDC)",
+    telemetry_title: "Télémétrie simulée de chambre SECS/GEM",
     telemetry_soh: "Santé Machine (SOH)",
     telemetry_lot: "Lot en Cours",
-    telemetry_wave: "Onde Temporelle Capteur Principal",
+    telemetry_wave: "Signal de capteur simulé",
     btn_focus_3d: "Cibler cet équipement en 3D",
     add_eq_page_title:
       "Ajouter Votre Équipement — Catalogue Semi-conducteurs & Remplacement 3D | SemiconFab.org",
@@ -4420,7 +4418,7 @@ const I18N_DICTIONARY = {
     hero_wafer_spec: "Plaquette 300 mm gravée · Grille d'exposition stepper",
     device_models_badge:
       "Physique des composants FEOL & jumeaux de fabrication 3D",
-    feat_1_tag: "SALLE BLANCHE CLASSE 1 / ISO 3",
+    feat_1_tag: "MODÈLE · ISO 4–5",
     feat_1_cta: "Explorer en 3D →",
     feat_2_tag: "253 ÉQUIPEMENTS OEM · 24 CATÉGORIES",
     feat_2_cta: "Voir les élévations →",
@@ -4434,7 +4432,7 @@ const I18N_DICTIONARY = {
     stack_yms_cta: "Lancer l'analyse de carte de plaquette",
     stack_banner_title:
       "Carte interactive de plaquettes 300 mm & classificateur de défauts spatiaux",
-    stack_banner_badge: "DÉMO EN DIRECT",
+    stack_banner_badge: "SIMULATION",
     stack_banner_desc:
       "Testez les signatures de défauts (anneau, centre, rayure, donut), comparez les modèles de Poisson et Murphy, et inspectez les journaux STDF.",
     stack_banner_btn_yms: "Ouvrir la carte de plaquette YMS",
@@ -4443,13 +4441,14 @@ const I18N_DICTIONARY = {
     faq_title: "Foire aux questions (FAQ)",
     faq_sub:
       "Définitions techniques, normes de salle blanche et spécifications architecturales de la plateforme.",
-    faq_q1: "Qu'est-ce que SemiconFab.org ?",
+    faq_q1:
+      "SemiconFab est-elle une véritable usine ou fonderie de semi-conducteurs ?",
     faq_a1:
-      "SemiconFab.org est une plateforme ouverte de jumeau numérique pour les salles blanches de fabrication de semi-conducteurs 300 mm. Elle modélise les élévations architecturales, les réseaux subfab, 253 équipements OEM (167 Fab + 86 OSAT), la télémétrie SECS/GEM & SEMI E10 et l'analyse de rendement dans le navigateur.",
+      "Non. SemiconFab est une plateforme d’enseignement et de recherche en libre accès. Le modèle 300 mm simule les signaux des équipements sans connexion à une usine réelle.",
     faq_q2:
       "Quelles normes de salle blanche et d'architecture sont modélisées ?",
     faq_a2:
-      "La plateforme respecte les normes SEMI et ISO 14644-1 Classe 1 (< 10 particules/m³ pour ≥ 0,1 µm). Elle modélise une salle blanche de 4,5 m avec faux-plancher perforé (dalles 600×600 mm), un cœur de lithographie à lumière jaune, des FFU et un sous-sol technique de 6,0 m (Classe 10 000 / ISO 7) pour pompes et laveurs.",
+      "Le modèle pédagogique suppose une classe ISO 1 dans les conteneurs de plaquettes (FOUP) et ISO 4 à 5 dans la salle blanche. Ces hypothèses ne sont pas universelles. La vue 3D montre aussi les pompes et réseaux sous le plancher.",
     faq_q3: "Quelles catégories d'équipements et machines OEM sont incluses ?",
     faq_a3:
       "La taxonomie couvre 253 équipements OEM sur 24 modules majeurs (167 Fab + 86 OSAT) : photolithographie (EUV 13,5 nm, ArFi 193 nm immersion, KrF), pisteuse (track), gravure sèche (RIE, ICP, ALE), couches minces (PECVD, LPCVD, ALD, PVD, ECD), nettoyage humide, CMP, traitement thermique & implantation ionique, et métrologie/inspection (CD-SEM, DR-SEM, ellipsométrie).",
@@ -4460,16 +4459,16 @@ const I18N_DICTIONARY = {
     faq_q5:
       "Quelles normes industrielles et protocoles de télémétrie sont pris en charge ?",
     faq_a5:
-      "La plateforme prend en charge les états de fiabilité SEMI E10 (Productif, Veille, Arrêt planifié, Arrêt imprévu), les variables de communication SECS/GEM (SEMI E30/E37 HSMS, SVID/CEID) et les interfaces d'automatisation de fonderie.",
+      "Le modèle simule les états des équipements selon SEMI E10 et illustre les événements et variables d’état SECS/GEM. Il ne lit aucune donnée d’équipements de production.",
     faq_q6:
       "SemiconFab.org est-il gratuit et accessible aux universités et centres de recherche ?",
     faq_a6:
-      "Oui. SemiconFab.org s'engage en faveur du libre accès pour la formation en ingénierie des semi-conducteurs et la recherche. Il s'exécute nativement dans les navigateurs modernes via WebGL sans logiciel propriétaire.",
+      "Oui, dans votre navigateur. Le code de la plateforme est disponible sous PolyForm Noncommercial 1.0.0. Le simulateur MIMAC-2026 et le schéma des équipements sont sous Apache-2.0. Les données et estimations de prix ont leurs propres conditions.",
     hero_cta_3d: "Entrer dans la salle blanche 3D",
     hero_cta_osat: "Jumeau 3D Packaging OSAT",
     stat_wafer: "Standard de plaquette 300 mm",
     stat_yield: "Modèle de rendement en 8 étapes",
-    stat_secsgem: "Télémétrie SECS/GEM & FDC",
+    stat_secsgem: "Télémétrie simulée et FDC",
     level_l1: "Étage procédé L1",
     level_b1: "Sous-sol Subfab B1",
     level_dual: "Double niveau",
@@ -4480,7 +4479,7 @@ const I18N_DICTIONARY = {
     btn_xray: "Rayons X",
     btn_xray_title: "Vue aux rayons X des réseaux MEP et utilités",
     nav_faq: "FAQ",
-    stack_title: "Stack logiciel ouvert de fabrication de semi-conducteurs",
+    stack_title: "Logiciels de fabrication de semi-conducteurs",
     stack_sub:
       "Intégration d'outils open source, de normes SEMI et de modèles physiques",
     stack_mes_title: "SEMI MES & Logistique AMHS",
@@ -4488,7 +4487,7 @@ const I18N_DICTIONARY = {
       "Exécution ISA-95 niveau 3 avec normes SEMI E40/E87/E90/E94, suivi FOUP et dispatching.",
     stack_spc_title: "Contrôle statistique des procédés (SPC/FDC)",
     stack_spc_desc:
-      "Cartes de contrôle de Shewhart, règles de Nelson, Cp/Cpk en temps réel et détection d'anomalies.",
+      "Explorez les cartes de Shewhart, les huit règles de Nelson, le calcul des indices Cp et Cpk et la détection des anomalies à partir de données de capteurs simulées.",
     stack_yms_title: "Gestion du rendement (YMS) & Cartes de défauts",
     stack_yms_desc:
       "Motifs de défauts WM-811K, cartes de plaquettes 300 mm, analyse STDF V4 et modèles de rendement.",
@@ -4556,7 +4555,7 @@ const I18N_DICTIONARY = {
     tab_fab_tools: "Fab Tools",
     tab_oem_catalog: "OEM Catalog",
     drawer_header_title: "EQUIPMENT SPECIFICATION",
-    drawer_header_telemetry: "SECS/GEM FDC",
+    drawer_header_telemetry: "Télémétrie SECS/GEM simulée",
     drawer_elevation_title: "SEMI-E72 ELEVATION BLUEPRINT",
     drawer_dim_label: "Footprint (W×L×H):",
     drawer_weight_label: "Gross Weight:",
@@ -4648,8 +4647,12 @@ const I18N_DICTIONARY = {
     btn_replace_in_3d: "⚡ Sostituisci in 3D",
     btn_restore_tool: "↩️ Ripristina originale",
     hero_badge: "INIZIATIVA APERTA · DIGITAL TWIN CAMERA BIANCA · CAD",
-    home_title: "Dentro una fab di wafer",
-    home_description: "Segui un wafer nella camera bianca e scopri come collaborano le macchine di processo e il trasporto sopraelevato.",
+    home_site_title: "Dentro una fabbrica di semiconduttori: tour 3D | SemiconFab",
+    home_title: "Dentro una fab di semiconduttori",
+    home_description:
+      "Una fab produce circuiti integrati su wafer di silicio. SemiconFab è una piattaforma per la didattica e la ricerca. Segui il percorso di un wafer in un modello 3D di una fab da 300 mm.",
+    home_fab_guide: "Che cos’è una fab di semiconduttori?",
+    home_language: "Lingua",
     home_enter: "Entra nella fab 3D",
     home_catalog: "Cerca attrezzature",
     home_osat: "Assemblaggio e test ↗",
@@ -4661,36 +4664,34 @@ const I18N_DICTIONARY = {
     hero_title_1: "Semiconduttori 300mm di Nuova Generazione",
     hero_title_2: "Piattaforma Digital Twin per Wafer Fab",
     hero_desc:
-      "Layout architettonico di camera bianca, tassonomia di 253 macchinari OEM avanzati in 24 categorie, modello di resa a cascata e telemetria industriale SECS/GEM.",
+      "Layout architettonico di camera bianca, tassonomia di 253 macchinari OEM avanzati in 24 categorie, modello di resa a cascata e telemetria SECS/GEM simulata.",
     cta_launch: "Entra nella Camera Bianca 3D",
     cta_explore: "Esplora Catalogo Macchinari",
     stat_tools: "Macchinari OEM Principali",
-    stat_cad: "Prospetti CAD di Precisione",
+    stat_cad: "Prospetti CAD",
     stat_processes: "Modello di Resa a Cascata a 8 Fasi",
     stat_amhs: "Logistica Automatizzata OHT a Doppio Anello",
     feat_title: "Funzionalità Chiave del Digital Twin",
     feat_subtitle:
-      "Unire la struttura fisica della camera bianca con la fisica dei processi di fabbricazione",
+      "Il modello didattico usa segnali simulati, non dati in tempo reale di una fabbrica.",
     feat_1_title: "Passaggio Fluido 2D CAD / 3D Spaziale",
     feat_1_desc:
-      "Passa istantaneamente tra planimetria architettonica e camera bianca 3D con pavimento forato e baia di litografia a luce ambrata.",
-    feat_2_title: "Dimensioni e Ingombri Verificati OEM",
+      "Passa dalla planimetria 2D al modello 3D per esplorare il pavimento rialzato e la zona di litografia a luce ambrata.",
+    feat_2_title: "Catalogo OEM con fonti",
     feat_2_desc:
-      "Quote fisiche reali (L×P×A) e prospetti CAD per i leader globali: ASML, Lam, AMAT, TEL, KLA, Screen e DISCO.",
+      "Consulta le dimensioni e i prospetti disponibili. Le indicazioni sulle fonti distinguono i dati confermati dalle stime.",
     feat_3_title: "Modello di Resa a Cascata (Cascading Yield)",
     feat_3_desc:
-      "Modello predittivo che calcola l'impatto della purezza dei materiali, usura e tempi di attesa sulla resa finale e capacità mensile.",
-    feat_4_title: "Telemetria SECS/GEM e Scenari di Guasto",
+      "Simula come la purezza dei materiali, l’usura dei macchinari e i tempi di attesa influiscono sulla resa dei wafer e sulla capacità mensile.",
+    feat_4_title: "Telemetria SECS/GEM simulata e FDC",
     feat_4_desc:
-      "Macchina a stati SEMI E10 (In funzione, Standby, Guasto, Manutenzione) con curve dei sensori e 6 scenari di test.",
+      "Simula un guasto e osserva le curve dei sensori mentre le macchine cambiano stato secondo SEMI E10.",
     footer_copy: "© 2026 SemiconFab.org. Tutti i diritti riservati.",
     footer_contact: "Contatto:",
     footer_license:
       "Platform: PolyForm Noncommercial 1.0.0 · Licensing and data use",
     twin_header_title: "Impianto di Fabbricazione Wafer 300mm (Fab)",
     twin_header_pilot_line: "Linea Pilota Avanzata",
-    twin_header_sub:
-      "Layout 2D Impianti Principali / Digital Twin 3D ad Alta Precisione",
     mode_3d: "3D",
     scenario_label: "Scenario",
     scenario_baseline: "🟢 Nominale (93.4% Resa)",
@@ -4727,10 +4728,10 @@ const I18N_DICTIONARY = {
     waterfall_title: "Cascata di Resa a 8 Fasi (Waterfall)",
     waterfall_sub:
       "Modello di processo fisico · Resa cumulativa: Y_fab = ∏ Y_i · Calcolo colli di bottiglia",
-    telemetry_title: "Telemetria Camera di Processo SECS/GEM (FDC)",
+    telemetry_title: "Telemetria simulata della camera SECS/GEM",
     telemetry_soh: "Salute Macchina (SOH)",
     telemetry_lot: "Lotto Attivo",
-    telemetry_wave: "Andamento Sensore Principale (30s)",
+    telemetry_wave: "Segnale simulato del sensore",
     btn_focus_3d: "Inquadra Macchinario in 3D",
     add_eq_page_title:
       "Aggiungi il Tuo Equipaggiamento — Catalogo Semiconduttori & Sostituzione 3D | SemiconFab.org",
@@ -4833,7 +4834,7 @@ const I18N_DICTIONARY = {
       "Wafer 300 mm con pattern · Griglia di esposizione stepper",
     device_models_badge:
       "Fisica dei dispositivi FEOL e gemelli di fabbricazione 3D",
-    feat_1_tag: "CAMERA BIANCA CLASSE 1 / ISO 3",
+    feat_1_tag: "MODELLO · ISO 4–5",
     feat_1_cta: "Esplora 3D →",
     feat_2_tag: "253 STRUMENTI OEM · 24 CATEGORIE",
     feat_2_cta: "Visualizza prospetti →",
@@ -4847,7 +4848,7 @@ const I18N_DICTIONARY = {
     stack_yms_cta: "Avvia analisi mappa wafer",
     stack_banner_title:
       "Mappa wafer interattiva da 300 mm e classificatore difetti spaziali",
-    stack_banner_badge: "DEMO LIVE",
+    stack_banner_badge: "SIMULAZIONE",
     stack_banner_desc:
       "Testa impronte di difetti ad anello, centro, graffio e ciambella, confronta i calcoli di resa di Poisson e Murphy e ispeziona i log STDF.",
     stack_banner_btn_yms: "Apri mappa wafer YMS",
@@ -4856,12 +4857,12 @@ const I18N_DICTIONARY = {
     faq_title: "Domande frequenti (FAQ)",
     faq_sub:
       "Definizioni tecniche, standard di camera bianca e specifiche architetturali della piattaforma.",
-    faq_q1: "Che cos'è SemiconFab.org?",
+    faq_q1: "SemiconFab è una fab o una fonderia reale?",
     faq_a1:
-      "SemiconFab.org è una piattaforma aperta di gemello digitale per camere bianche di fabbricazione wafer da 300 mm. Modella prospetti architettonici, reti subfab MEP, tassonomia di 253 macchinari OEM (167 Fab + 86 OSAT), telemetria SECS/GEM e SEMI E10 e analisi microscopica della resa nel browser.",
+      "No. SemiconFab è una piattaforma ad accesso libero per la didattica e la ricerca. Il modello da 300 mm simula i segnali delle macchine e non è collegato a una fabbrica reale.",
     faq_q2: "Quali standard di camera bianca e architettura sono modellati?",
     faq_a2:
-      "La piattaforma rispetta gli standard SEMI e ISO 14644-1 Classe 1 (< 10 particelle/m³ per ≥ 0,1 µm). Modella una camera bianca di processo da 4,5 m con pavimento sopraelevato forato (piastrelle 600×600 mm), nucleo fotolitografico a luce ambrata, FFU e un piano subfab da 6,0 m (Classe 10.000 / ISO 7) per pompe a vuoto e scrubber.",
+      "Il modello didattico assume la classe ISO 1 nei contenitori dei wafer (FOUP) e ISO 4–5 nella camera bianca. Non sono requisiti universali. La vista 3D mostra anche le pompe e le tubazioni sotto il pavimento.",
     faq_q3: "Quali categorie di apparecchiature e macchinari OEM sono inclusi?",
     faq_a3:
       "La tassonomia include 253 apparecchiature OEM in 24 categorie (167 Fab + 86 OSAT): fotolitografia (EUV 13,5 nm, ArFi 193 nm immersione, KrF), coater/developer (track), incisione a secco (RIE, ICP, ALE), film sottili (PECVD, LPCVD, ALD, PVD, ECD), pulizia a umido, CMP, trattamenti termici e impiantazione ionica, metrologia e ispezione (CD-SEM, DR-SEM, ellissometria).",
@@ -4872,16 +4873,16 @@ const I18N_DICTIONARY = {
     faq_q5:
       "Quali standard industriali e protocolli di telemetria sono supportati?",
     faq_a5:
-      "La piattaforma supporta gli stati di affidabilità SEMI E10 (Produttivo, Standby, Fermo programmato, Guasto non programmato), variabili di comunicazione SECS/GEM (SEMI E30/E37 HSMS, SVID/CEID) e interfacce di automazione.",
+      "Il modello simula gli stati delle macchine secondo SEMI E10 e mostra esempi di eventi e variabili di stato SECS/GEM. Non legge dati da macchinari di produzione.",
     faq_q6:
       "SemiconFab.org è gratuito e aperto a università e istituti di ricerca?",
     faq_a6:
-      "Sì. SemiconFab.org promuove l'accesso aperto per la formazione ingegneristica, l'addestramento in camera bianca e la ricerca sui gemelli digitali. Funziona nativamente nei browser moderni con WebGL senza software CAD proprietario.",
+      "Sì, dal browser. Il codice della piattaforma è disponibile con licenza PolyForm Noncommercial 1.0.0. Il simulatore MIMAC-2026 e lo schema delle apparecchiature sono sotto licenza Apache-2.0. I dati del catalogo e le stime dei prezzi hanno condizioni distinte.",
     hero_cta_3d: "Entra nella camera bianca 3D",
     hero_cta_osat: "Digital Twin OSAT Packaging 3D",
     stat_wafer: "Standard wafer da 300 mm",
     stat_yield: "Modello di resa a 8 stadi",
-    stat_secsgem: "Telemetria SECS/GEM & FDC",
+    stat_secsgem: "Telemetria simulata e FDC",
     level_l1: "Piano processi L1",
     level_b1: "Piano Subfab B1",
     level_dual: "Doppio livello",
@@ -4892,7 +4893,7 @@ const I18N_DICTIONARY = {
     btn_xray: "Raggi X",
     btn_xray_title: "Raggi X delle tubazioni MEP e utenze",
     nav_faq: "FAQ",
-    stack_title: "Stack software aperto per produzione semiconduttori",
+    stack_title: "Software per la produzione di semiconduttori",
     stack_sub:
       "Integrazione di strumenti open source, standard SEMI e modelli fisici",
     stack_mes_title: "SEMI MES & Logistica AMHS",
@@ -4900,7 +4901,7 @@ const I18N_DICTIONARY = {
       "Esecuzione ISA-95 Livello 3 con standard SEMI E40/E87/E90/E94, tracciamento FOUP e dispacciamento.",
     stack_spc_title: "Controllo statistico di processo (SPC/FDC)",
     stack_spc_desc:
-      "Carte di controllo di Shewhart, regole di Nelson, Cp/Cpk in tempo reale e rilevamento anomalie camera.",
+      "Esplora le carte di Shewhart, le otto regole di Nelson, il calcolo di Cp e Cpk e il rilevamento delle anomalie con dati simulati dei sensori.",
     stack_yms_title: "Gestione della resa (YMS) & Difetti spaziali",
     stack_yms_desc:
       "Pattern di difetti WM-811K, mappe die da 300 mm, parsing datalog STDF V4 e modelli di resa.",
@@ -4968,7 +4969,7 @@ const I18N_DICTIONARY = {
     tab_fab_tools: "Fab Tools",
     tab_oem_catalog: "OEM Catalog",
     drawer_header_title: "EQUIPMENT SPECIFICATION",
-    drawer_header_telemetry: "SECS/GEM FDC",
+    drawer_header_telemetry: "Telemetria SECS/GEM simulata",
     drawer_elevation_title: "SEMI-E72 ELEVATION BLUEPRINT",
     drawer_dim_label: "Footprint (W×L×H):",
     drawer_weight_label: "Gross Weight:",
@@ -5059,8 +5060,13 @@ const I18N_DICTIONARY = {
     btn_replace_in_3d: "⚡ Reemplazar en 3D",
     btn_restore_tool: "↩️ Restaurar original",
     hero_badge: "INICIATIVA ABIERTA · GEMELO DIGITAL DE SALA LIMPIA · CAD",
-    home_title: "Dentro de una fábrica de obleas",
-    home_description: "Sigue una oblea por la sala limpia y observa cómo colaboran los equipos de proceso y el transporte aéreo.",
+    home_site_title:
+      "Dentro de una fábrica de semiconductores: visita 3D | SemiconFab",
+    home_title: "Dentro de una fábrica de semiconductores",
+    home_description:
+      "Una fábrica de semiconductores produce circuitos integrados sobre obleas de silicio. En SemiconFab, una plataforma de enseñanza e investigación, puedes seguir una oblea de 300 mm en una fábrica virtual en 3D.",
+    home_fab_guide: "¿Qué es una fábrica de semiconductores?",
+    home_language: "Idioma",
     home_enter: "Entrar en la fábrica 3D",
     home_catalog: "Buscar equipos",
     home_osat: "Encapsulado y pruebas ↗",
@@ -5072,36 +5078,34 @@ const I18N_DICTIONARY = {
     hero_title_1: "Semiconductores 300mm de Nueva Generación",
     hero_title_2: "Plataforma Gemelo Digital de Fab",
     hero_desc:
-      "Diseño arquitectónico de sala limpia, catálogo de 253 equipos OEM de vanguardia en 24 categorías, modelo de rendimiento en cascada y telemetría SECS/GEM.",
+      "Diseño arquitectónico de sala limpia, catálogo de 253 equipos OEM de vanguardia en 24 categorías, modelo de rendimiento en cascada y telemetría SECS/GEM simulada.",
     cta_launch: "Entrar a la Sala Limpia 3D",
     cta_explore: "Explorar Catálogo de Equipos",
     stat_tools: "Equipos OEM Clave",
-    stat_cad: "Alzados CAD de Precisión",
+    stat_cad: "Alzados CAD",
     stat_processes: "Modelo de Rendimiento en 8 Fases",
     stat_amhs: "Logística OHT Automatizada de Doble Bucle",
     feat_title: "Capacidades Clave del Gemelo Digital",
     feat_subtitle:
-      "Conectando la arquitectura de sala limpia con la física microscópica de fabricación",
+      "El modelo didáctico utiliza señales simuladas, no datos en directo de una fábrica.",
     feat_1_title: "Alternancia Fluida 2D CAD / 3D Espacial",
     feat_1_desc:
-      "Cambie al instante entre el plano arquitectónico y la sala limpia 3D con suelo técnico perforado y bahía de litografía ámbar.",
-    feat_2_title: "Dimensiones Reales Verificadas por Fabricantes OEM",
+      "Pasa del plano 2D al modelo 3D para ver el suelo elevado y la zona de litografía con iluminación ámbar.",
+    feat_2_title: "Catálogo de equipos OEM con fuentes",
     feat_2_desc:
-      "Medidas físicas exactas (An×L×Al) y alzados CAD para los líderes de la industria: ASML, Lam, AMAT, TEL, KLA, Screen y DISCO.",
+      "Consulta las dimensiones y los alzados disponibles. Las etiquetas de origen distinguen los valores confirmados de las estimaciones.",
     feat_3_title: "Motor de Rendimiento en Cascada (Cascading Yield)",
     feat_3_desc:
-      "Modelo sustituto de física que proyecta el impacto de la pureza de materiales, desgaste y tiempos de espera en el rendimiento y capacidad mensual.",
-    feat_4_title: "Telemetría SECS/GEM y Simulación de Fallos",
+      "Simula cómo afectan la pureza de los materiales, el desgaste de los equipos y los tiempos de espera al rendimiento de las obleas y a la capacidad mensual.",
+    feat_4_title: "Telemetría SECS/GEM simulada y FDC",
     feat_4_desc:
-      "Máquina de estados conforme a SEMI E10 (En marcha, Espera, Avería, Mantenimiento) con gráficas de sensores en tiempo real y 6 escenarios de prueba.",
+      "Simula un fallo y observa cómo cambian las señales de los sensores al cambiar el estado SEMI E10 del equipo.",
     footer_copy: "© 2026 SemiconFab.org. \u0054odos los derechos reservados.",
     footer_contact: "Contacto:",
     footer_license:
       "Platform: PolyForm Noncommercial 1.0.0 · Licensing and data use",
     twin_header_title: "Planta de Fabricación de Obleas 300mm (Fab)",
     twin_header_pilot_line: "Línea Piloto Avanzada",
-    twin_header_sub:
-      "Plano 2D de Equipos / Gemelo Digital 3D de Alta Precisión",
     mode_3d: "3D",
     scenario_label: "Escenario",
     scenario_baseline: "🟢 Nominal (93.4% Rendimiento)",
@@ -5138,10 +5142,10 @@ const I18N_DICTIONARY = {
     waterfall_title: "Cascada de Rendimiento en 8 Fases",
     waterfall_sub:
       "Modelo físico sustituto · Rendimiento acumulado: Y_fab = ∏ Y_i · Estimación de cuello de botella",
-    telemetry_title: "Telemetría de Cámara SECS/GEM (FDC)",
+    telemetry_title: "Telemetría simulada de cámara SECS/GEM",
     telemetry_soh: "Salud de Máquina (SOH)",
     telemetry_lot: "Lote en Proceso",
-    telemetry_wave: "Onda del Sensor Principal (30s)",
+    telemetry_wave: "Señal simulada del sensor",
     btn_focus_3d: "Enfocar Equipo en Vista 3D",
     add_eq_page_title:
       "Añadir Su Equipo — Catálogo Abierto de Semiconductores y Reemplazo 3D | SemiconFab.org",
@@ -5242,7 +5246,7 @@ const I18N_DICTIONARY = {
       "Oblea estructurada de 300 mm · Rejilla de exposición stepper",
     device_models_badge:
       "Física de dispositivos FEOL y gemelos de fabricación 3D",
-    feat_1_tag: "SALA LIMPIA CLASE 1 / ISO 3",
+    feat_1_tag: "MODELO · ISO 4–5",
     feat_1_cta: "Explorar en 3D →",
     feat_2_tag: "253 EQUIPOS OEM · 24 CATEGORÍAS",
     feat_2_cta: "Ver elevaciones →",
@@ -5256,7 +5260,7 @@ const I18N_DICTIONARY = {
     stack_yms_cta: "Iniciar análisis de mapa de obleas",
     stack_banner_title:
       "Mapa de obleas interactivo de 300 mm y clasificador de defectos espaciales",
-    stack_banner_badge: "DEMO EN VIVO",
+    stack_banner_badge: "SIMULACIÓN",
     stack_banner_desc:
       "Pruebe patrones de defectos de anillo, centro, rayón y donut, observe cálculos de rendimiento Poisson vs. Murphy e inspeccione registros STDF.",
     stack_banner_btn_yms: "Abrir mapa de obleas YMS",
@@ -5265,12 +5269,12 @@ const I18N_DICTIONARY = {
     faq_title: "Preguntas frecuentes (FAQ)",
     faq_sub:
       "Definiciones técnicas directas, estándares de sala limpia y especificaciones de arquitectura.",
-    faq_q1: "¿Qué es SemiconFab.org?",
+    faq_q1: "¿Es SemiconFab una fábrica o una fundición de semiconductores real?",
     faq_a1:
-      "SemiconFab.org es una plataforma abierta de gemelo digital para salas limpias de fabricación de obleas de 300 mm. Modela elevaciones arquitectónicas, redes MEP de subfab, taxonomía de 253 equipos OEM (167 Fab + 86 OSAT), telemetría SECS/GEM y SEMI E10 y análisis de rendimiento directamente en el navegador.",
+      "No. SemiconFab es una plataforma de acceso libre para la enseñanza y la investigación. El modelo de 300 mm simula las señales de los equipos sin conectarse a una fábrica real.",
     faq_q2: "¿Qué estándares de sala limpia y arquitectura están modelados?",
     faq_a2:
-      "La plataforma sigue normas SEMI e ISO 14644-1 Clase 1 (< 10 partículas/m³ para ≥ 0,1 µm). Modela una sala de procesos de 4,5 m con suelo técnico perforado (losas 600×600 mm), núcleo de fotolitografía con luz ámbar, FFU y un sótano subfab de 6,0 m (Clase 10.000 / ISO 7) para bombas de vacío y lavadores.",
+      "El modelo didáctico supone una clase ISO 1 en los contenedores de obleas (FOUP) e ISO 4–5 en la sala limpia. No son requisitos universales. La vista 3D también muestra las bombas y tuberías bajo el suelo.",
     faq_q3: "¿Qué categorías de equipos y máquinas OEM están incluidas?",
     faq_a3:
       "La taxonomía abarca 253 equipos OEM en 24 categorías principales (167 Fab + 86 OSAT): fotolitografía (EUV 13,5 nm, ArFi 193 nm inmersión, KrF), pista coater/developer (track), grabado en seco (RIE, ICP, ALE), películas delgadas (PECVD, LPCVD, ALD, PVD, ECD), limpieza húmeda, CMP, procesos térmicos e implantación iónica, y metrología/inspección (CD-SEM, DR-SEM, elipsometría).",
@@ -5281,16 +5285,16 @@ const I18N_DICTIONARY = {
     faq_q5:
       "¿Qué estándares industriales y protocolos de telemetría son compatibles?",
     faq_a5:
-      "La plataforma admite estados de confiabilidad SEMI E10 (Productivo, En espera, Parada programada, Parada no programada), variables de comunicación SECS/GEM (SEMI E30/E37 HSMS, SVID/CEID) e interfaces estándar de automatización.",
+      "El modelo simula estados de equipos según SEMI E10 y muestra ejemplos de eventos y variables de estado SECS/GEM. No lee datos de equipos de producción.",
     faq_q6:
       "¿SemiconFab.org es gratuito y abierto para universidades e institutos de investigación?",
     faq_a6:
-      "Sí. SemiconFab.org está comprometido con el acceso abierto para la educación en ingeniería de semiconductores, capacitación en salas limpias e investigación. Se ejecuta de forma nativa en navegadores web con WebGL sin software CAD propietario.",
+      "Sí, desde el navegador. El código de la plataforma está disponible bajo PolyForm Noncommercial 1.0.0. El simulador MIMAC-2026 y el esquema de equipos usan Apache-2.0. Los datos del catálogo y las estimaciones de precios tienen condiciones propias.",
     hero_cta_3d: "Entrar a sala limpia 3D",
     hero_cta_osat: "Gemelo 3D de Empaquetado OSAT",
     stat_wafer: "Estándar de oblea de 300 mm",
     stat_yield: "Modelo de rendimiento de 8 etapas",
-    stat_secsgem: "Telemetría SECS/GEM y FDC",
+    stat_secsgem: "Telemetría simulada y FDC",
     level_l1: "Planta de procesos L1",
     level_b1: "Planta Subfab B1",
     level_dual: "Nivel dual",
@@ -5302,7 +5306,7 @@ const I18N_DICTIONARY = {
     btn_xray: "Rayos X",
     btn_xray_title: "Rayos X de tuberías MEP y servicios",
     nav_faq: "FAQ",
-    stack_title: "Pila de software abierto de fabricación de semiconductores",
+    stack_title: "Software para la fabricación de semiconductores",
     stack_sub:
       "Integrando herramientas de código abierto, normas SEMI y modelos físicos",
     stack_mes_title: "SEMI MES y Logística AMHS",
@@ -5310,7 +5314,7 @@ const I18N_DICTIONARY = {
       "Ejecución ISA-95 Nivel 3 con normas SEMI E40/E87/E90/E94, seguimiento FOUP y despacho automatizado.",
     stack_spc_title: "Control estadístico de procesos (SPC/FDC)",
     stack_spc_desc:
-      "Gráficos de control Shewhart, reglas de Nelson, Cp/Cpk en tiempo real y detección de anomalías de cámara.",
+      "Explora los gráficos de Shewhart, las ocho reglas de Nelson, el cálculo de Cp y Cpk y la detección de anomalías con datos simulados de sensores.",
     stack_yms_title: "Gestión de rendimiento (YMS) y Defectos espaciales",
     stack_yms_desc:
       "Patrones de defectos WM-811K, mapas de chips de 300 mm, análisis STDF V4 y modelos de rendimiento.",
@@ -5378,7 +5382,7 @@ const I18N_DICTIONARY = {
     tab_fab_tools: "Fab Tools",
     tab_oem_catalog: "OEM Catalog",
     drawer_header_title: "EQUIPMENT SPECIFICATION",
-    drawer_header_telemetry: "SECS/GEM FDC",
+    drawer_header_telemetry: "Telemetría SECS/GEM simulada",
     drawer_elevation_title: "SEMI-E72 ELEVATION BLUEPRINT",
     drawer_dim_label: "Footprint (W×L×H):",
     drawer_weight_label: "Gross Weight:",

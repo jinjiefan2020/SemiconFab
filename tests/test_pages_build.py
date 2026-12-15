@@ -1,5 +1,7 @@
 """The static builder may export only reviewed, tracked, regular Git files."""
 from hashlib import sha256
+from html.parser import HTMLParser
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -122,3 +124,142 @@ def test_output_is_fresh_and_never_overlaid(tmp_path):
             pages.build(dict.fromkeys(POLICY.splitlines(), b"ok"), out, archive)
     assert (old / "extra").read_bytes() == b"keep"
     assert not (tmp_path / "new").exists()
+
+
+def test_fab_guide_is_discoverable_in_filtered_build():
+    from xml.etree import ElementTree
+    from check_site import Document, ORIGIN
+
+    files = pages.collect()
+    route = "/semiconductor-fab"
+    canonical = ORIGIN.rstrip("/") + route
+    sitemap = ElementTree.fromstring(files["sitemap.xml"])
+    assert [loc.text for loc in sitemap.findall(".//{*}loc")].count(canonical) == 1
+    guide = files["semiconductor-fab.html"].decode()
+    assert f'<link rel="canonical" href="{canonical}"' in guide
+    assert canonical in files["llms.txt"].decode()
+    assert guide.count("<h1>") == 1
+    assert guide.count("<details>") == 6
+    assert '/twin?modal=wafer' in guide
+    assert b'modalParam === "wafer"' in files["twin.html"]
+
+    doc = Document()
+    doc.feed(guide)
+    for page in ("index", "twin", "catalog-demo", "fab-operations", "fab-cost"):
+        referrer = Document()
+        referrer.feed(files[page + ".html"].decode())
+        assert route in referrer.links, page
+        assert ("/" if page == "index" else "/" + page) in doc.links
+    nav = files["js/site-nav.js"].decode()
+    for css_class in ("sc-dropdown-item", "sc-drawer-link"):
+        assert f'href="{route}" class="{css_class}' in nav
+    assert f'href="{route}"' in nav.split("function renderFooter(")[1].split("</footer>")[0]
+    assert f'href="{route}"' in guide.split("<footer")[1].split("</footer>")[0]
+
+
+def test_fab_guide_cutaway_and_cost_answer():
+    from xml.etree import ElementTree
+
+    guide = pages.collect()["semiconductor-fab.html"].decode()
+    image = ElementTree.fromstring(guide[guide.index("<svg "):guide.index("</svg>") + 6])
+    assert image.get("role") == "img" and image.get("aria-hidden") != "true"
+    title = image.find("{*}title")
+    assert title is not None and title.get("id") and title.get("id") == image.get("aria-labelledby")
+    assert all(term in title.text.lower() for term in ("air filters", "cleanroom", "subfab"))
+    faq = guide.split('<section id="faq"')[1].split("</section>")[0]
+    assert faq.count('href="/fab-cost#node-h"') == 2
+    assert "$375–500M" in faq and "3.75 亿至 5 亿美元" in faq
+
+
+def test_fab_guide_examples_match_current_datasets():
+    catalog = json.loads((ROOT / "catalog.json").read_bytes())
+    osat = sum(item["category"].startswith("osat_") for item in catalog)
+    guide = (ROOT / "semiconductor-fab.html").read_text()
+    catalog_page = (ROOT / "catalog-demo.html").read_text()
+    l1 = sum(item["conformance_level"] == "L1" for item in catalog)
+    drafts = sum(item["conformance_level"] == "draft" for item in catalog)
+    for key, count in (("total", len(catalog)), ("l1", l1), ("draft", drafts)):
+        assert f'id="stat-{key}">{count}</strong>' in catalog_page
+    categories = len({item["category"] for item in catalog})
+    assert f"{len(catalog)} models across {categories} categories" in guide
+    assert f"{len(catalog) - osat} in the FAB collection and {osat} in OSAT" in guide
+    assert f"{l1} meet the " in guide and f"{drafts} are drafts" in guide
+    routes = json.loads((ROOT / "benchmark/routes.json").read_bytes())["products"]
+    a, b, c = (len(routes[product]["route"]) for product in "ABC")
+    assert f"{a}, {b} and {c} steps" in guide
+    visits = [step["step"] for step in routes["A"]["route"] if step["tool_group"] == "TG01_LITHO"]
+    assert visits[:3] == [6, 14, 18] and "6, 14 and 18" in guide
+
+
+class FAQMarkup(HTMLParser):
+    """Read the shipped HTML, excluding UI numbers and the guide's Chinese spans."""
+
+    def __init__(self):
+        super().__init__()
+        self.blocks, self.rows, self.robots, self.canonical = [], [], [], []
+        self.in_faq = self.in_details = False
+        self.capture = None
+        self.hreflang = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "meta" and attrs.get("name") == "robots":
+            self.robots.append(attrs["content"])
+        if tag == "link" and attrs.get("rel") == "canonical":
+            self.canonical.append(attrs["href"])
+        if tag == "link" and "hreflang" in attrs:
+            self.hreflang.append(attrs["hreflang"])
+        if tag == "script" and attrs.get("type") == "application/ld+json":
+            self.capture = tag
+            self.blocks.append([])
+        if tag == "section" and attrs.get("id") == "faq":
+            self.in_faq = True
+        if tag == "details" and self.in_faq:
+            self.in_details = True
+            self.rows.append([])
+        if self.in_details and (attrs.get("lang") == "en" or attrs.get("data-i18n", "").startswith("faq_")):
+            self.capture = tag
+            self.rows[-1].append([])
+
+    def handle_data(self, data):
+        if self.capture == "script":
+            self.blocks[-1].append(data)
+        elif self.capture:
+            self.rows[-1][-1].append(data)  # include links, emphasis and inline code
+
+    def handle_endtag(self, tag):
+        if tag == self.capture:
+            self.capture = None
+        if tag == "details":
+            self.in_details = False
+        if tag == "section":
+            self.in_faq = False
+
+
+@pytest.mark.parametrize("page,slug", [("index.html", ""), ("semiconductor-fab.html", "semiconductor-fab")])
+def test_faq_matches_visible_english_in_filtered_build(page, slug):
+    markup = FAQMarkup()
+    markup.feed(pages.collect()[page].decode())
+    markup.close()
+    canonical = "https://semiconfab.org/" + slug
+    assert markup.canonical == [canonical]
+    assert markup.robots == ["index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"]
+    assert markup.hreflang in ([], ["x-default"])
+    nodes = []
+    for block in markup.blocks:
+        data = json.loads("".join(block))
+        assert data["@context"] == "https://schema.org"
+        nodes.extend(data.get("@graph", [data]))
+    if page == "index.html":
+        website, = (node for node in nodes if node["@type"] == "WebSite")
+        assert website["inLanguage"] == ["en", "zh-CN"]
+
+    faq, = (node for node in nodes if node["@type"] == "FAQPage")
+    assert faq["@id"] == canonical + "#faq" and faq["inLanguage"] == "en"
+    assert len(faq["mainEntity"]) == len(markup.rows) == 6
+    for item, row in zip(faq["mainEntity"], markup.rows):
+        question, answer = (" ".join("".join(parts).split()) for parts in row)
+        assert question and answer
+        assert item["@type"] == "Question" and item["name"] == question
+        assert item["acceptedAnswer"]["@type"] == "Answer"
+        assert item["acceptedAnswer"]["text"] == answer

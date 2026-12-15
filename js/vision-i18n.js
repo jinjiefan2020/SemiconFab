@@ -27,7 +27,7 @@ const VISION_I18N = {
     vision_hl_pillars_title: "6 Technical Pillars",
     vision_hl_pillars_desc:
       "Covering spatial CAD, MES dispatching, GEM300, process physics to big data fabric.",
-    vision_hl_p1_title: "Phase 1 High-Fidelity Pilot",
+    vision_hl_p1_title: "Phase 1 Teaching Model",
     vision_hl_p1_desc:
       "Modular anatomy, realistic kinematics, and physical waveforms with zero backend.",
     vision_hl_semi_title: "Strict SEMI Standards",
@@ -144,7 +144,7 @@ const VISION_I18N = {
       "SEMI E40 (Process Job), E87 (Carrier Management), E90 (Substrate Tracking), and E94 (Control Job Management).",
     vision_p3_c2_title: "High-Frequency EDA / Interface A Channel",
     vision_p3_c2_desc:
-      "High-bandwidth sensor telemetry channel compliant with SEMI E157/E164, decoupled from transactional MES traffic.",
+      "The proposed architecture separates a sensor telemetry channel based on SEMI E157/E164 from transactional MES traffic.",
     vision_p3_c3_title: "Open Virtual Tool Simulator",
     vision_p3_c3_desc:
       "Bidirectional S1F1 handshakes, S2F41 remote commands, S6F11 event reports with SEMI E10 state machines (Run/Idle/Down/PM).",
@@ -197,7 +197,7 @@ const VISION_I18N = {
       "A 300mm fab generates tens of terabytes of telemetry daily. Transcending standalone relational databases with a modern streaming bus, time-series telemetry store, and columnar OLAP analytics fabric.",
     vision_p5_c1_title: "Sub-Second Industrial Message Bus",
     vision_p5_c1_desc:
-      "Apache Kafka and MQTT ingesting tens of thousands of S6F11 events, tool state changes, and OHT telemetry points.",
+      "In the proposed architecture, Apache Kafka and MQTT would carry S6F11 events, tool state changes, and OHT telemetry.",
     vision_p5_c2_title: "Time-Series Telemetry Store",
     vision_p5_c2_desc:
       "TimescaleDB and InfluxDB storing high-frequency RF power, mass flow controller (MFC) curves, chuck temperatures, and chamber pressures.",
@@ -206,7 +206,7 @@ const VISION_I18N = {
       "ClickHouse and DuckDB executing sub-second aggregations and multi-dimensional drill-downs across billions of wafer test points.",
     vision_p5_c4_title: "Streaming SPC & Nelson Rule Engine",
     vision_p5_c4_desc:
-      "Real-time Cp/Cpk process capability calculations and Shewhart charts triggering automated alarms and tool interlocks.",
+      "In the proposed architecture, real-time Cp/Cpk process capability calculations and Shewhart charts would trigger automated alarms and tool interlocks.",
     vision_p5_spec_title: "// Data Architecture Stack",
     vision_p5_spec_l1: "Event Bus:",
     vision_p5_spec_s1: "Apache Kafka / Eclipse Mosquitto",
@@ -249,7 +249,7 @@ const VISION_I18N = {
 
     // Phase 1 Strategy
     vision_p1_strat_badge: "PHASE 1 IMPLEMENTATION STRATEGY",
-    vision_p1_strat_title: "Phase 1 Strategy: Utmost Morphological Realism",
+    vision_p1_strat_title: "Phase 1 Strategy: Interactive 3D Models",
     vision_p1_strat_sub:
       "In Phase 1, our objective is morphological fidelity rather than full closed-loop control: <b>complete visual modularity, authentic industrial proportions, and convincing realism</b>. Achieving professional engineering credibility at minimal compute and infrastructure cost.",
     vision_p1_t1_title: "1. Modular Machine Feature Decomposition",
@@ -292,9 +292,9 @@ const VISION_I18N = {
     vision_p1_t3_tag:
       "Visual Authenticity: Uncompromising · User Experience: Dynamic",
 
-    vision_p1_t4_title: "4. Physics-Consistent Telemetry Sparklines",
+    vision_p1_t4_title: "4. Simulated Telemetry Charts",
     vision_p1_t4_desc:
-      "Generating telemetry curves that adhere strictly to real semiconductor process physics:",
+      "Simulated telemetry curves illustrate selected semiconductor process signals:",
     vision_p1_t4_i1:
       "<b>Etch RF Power Signature</b>: Pumpdown vacuum drop $\\rightarrow$ ignition strike spike $\\rightarrow$ steady etch $\\rightarrow$ EPD step",
     vision_p1_t4_i2:
@@ -302,8 +302,8 @@ const VISION_I18N = {
     vision_p1_t4_i3:
       "<b>Shewhart Control Charts</b>: Statistical UCL/LCL bounds with occasional Nelson rule alert points",
     vision_p1_t4_i4:
-      "<b>SEMI E10 OEE Breakdown</b>: Live dynamic pie allocation across Productive, Standby, Down, and PM",
-    vision_p1_t4_tag: "Domain Inspection: Flawless · Industrial Rigor: Maximal",
+      "<b>SEMI E10 OEE Breakdown</b>: Simulated time allocation across Productive, Standby, Down, and PM",
+    vision_p1_t4_tag: "Teaching example · Simulated signals only",
 
     vision_p1_takeaway_title:
       "Phase 1 Core Value: Winning Trust with High-Velocity Agility",
@@ -316,7 +316,7 @@ const VISION_I18N = {
     vision_roadmap_sub:
       "A pragmatic progression from authentic visual form to fully closed-loop industrial digital twins.",
     vision_rm_completed: "✓ Completed",
-    vision_rm_p1_title: "High-Fidelity Visual Form",
+    vision_rm_p1_title: "Interactive 3D Model",
     vision_rm_p1_desc:
       "Modular tool anatomy (EFEM/Chambers), perforated flooring, amber litho bay, Subfab utility racks, OHT kinematics, and physics-consistent FDC waveforms.",
     vision_rm_p1_tag: "✓ Pure frontend · Low cost · High impact",
@@ -375,7 +375,7 @@ const VISION_I18N = {
       "Bidirectional S1F1 handshakes, S6F11 event streams, and software tool simulators",
     vision_mat_r4_layer: "Statistical Process Control (SPC)",
     vision_mat_r4_val:
-      "Shewhart control charts, Nelson 8 rules, and real-time chamber anomaly detection",
+      "Shewhart control charts, Nelson 8 rules, and real-time chamber anomaly detection (concept architecture; simulated inputs in the current teaching model)",
     vision_mat_r5_layer: "Yield & Wafer Map Management",
     vision_mat_r5_val:
       "ATE binary ingestion, defect spatial clustering, and multi-tool commonality RCA",
@@ -419,9 +419,9 @@ const VISION_I18N = {
     vision_hl_pillars_title: "6 大核心支柱",
     vision_hl_pillars_desc:
       "覆盖空间CAD、MES调度、GEM300、工艺物理到大数据底座",
-    vision_hl_p1_title: "Phase 1 形态高拟真",
+    vision_hl_p1_title: "Phase 1 教学模型",
     vision_hl_p1_desc:
-      "模块解构、动效拟真、物理感波形，零后端实现高逼真工业视觉",
+      "在浏览器中查看模块结构、运动演示和模拟波形，无需后端",
     vision_hl_semi_title: "严格工业标准",
     vision_hl_semi_desc:
       "对齐 SEMI E10, E40, E87, E90, E94, E157 及 STDF V4 规范",
@@ -472,7 +472,7 @@ const VISION_I18N = {
     // Pillar 1
     vision_p1_name: "物理与几何空间孪生",
     vision_p1_desc:
-      "将传统单一的长方体白模，升华为符合 <b>SEMI E72</b> 占地标准与 BIM LOD300 规范的高保真物理模型体系。精细化还原机台内部结构、洁净室微环境与地下 Subfab 动力管廊。",
+      "将传统单一的长方体白模，升华为符合 <b>SEMI E72</b> 占地标准与 BIM LOD300 规范的三维模型体系。精细化还原机台内部结构、洁净室微环境与地下 Subfab 动力管廊。",
     vision_p1_c1_title: "机台内部机构解构",
     vision_p1_c1_desc:
       "细化 EFEM 前端微环境仓、Load Port 晶圆盒装载口、真空传输室(VTC)机械臂、多腔体(Cluster Chambers)法兰与观察视窗。",
@@ -534,7 +534,7 @@ const VISION_I18N = {
       "SEMI E40 (工艺作业)、E87 (载具与LoadPort握手)、E90 (单片基板跟踪)、E94 (控制作业管理)。",
     vision_p3_c2_title: "高频 EDA / Interface A 数据通路",
     vision_p3_c2_desc:
-      "基于 SEMI E157/E164 标准，建立独立于日常 MES 控制链路的数百赫兹传感器采集通道。",
+      "拟议架构将参考 SEMI E157/E164 的传感器遥测通道与 MES 事务流量分开。",
     vision_p3_c3_title: "开放虚拟机台仿真器 (Virtual Tool)",
     vision_p3_c3_desc:
       "支持双向 S1F1 握手、S2F41 远程命令、S6F11 事件上报，内置 SEMI E10 状态机（Run/Idle/Down/PM）。",
@@ -587,7 +587,7 @@ const VISION_I18N = {
       "300mm 晶圆厂每日产生数以 TB 计的高频时序与缺陷数据。必须摆脱单机关系型数据库局限，采用现代“消息流 + 时序库 + 列式分析”的高通量工业混合数仓架构。",
     vision_p5_c1_title: "毫秒级工业消息总线",
     vision_p5_c1_desc:
-      "基于 Apache Kafka 或 MQTT，吞吐全厂数万点位 S6F11 事件、机台状态变更与 OHT 天车站网坐标。",
+      "在拟议架构中，Apache Kafka 和 MQTT 可传输 S6F11 事件、机台状态变化和 OHT 天车遥测数据。",
     vision_p5_c2_title: "时序数据存储",
     vision_p5_c2_desc:
       "TimescaleDB / InfluxDB 存储腔体高频射频功率、气体流量(MFC)、静电吸盘温度与真空度工步曲线。",
@@ -596,7 +596,7 @@ const VISION_I18N = {
       "ClickHouse / DuckDB 实现亿级晶圆芯片参数测试点跨批次秒级聚合与多维钻取。",
     vision_p5_c4_title: "实时 SPC 与 Nelson 规则引擎",
     vision_p5_c4_desc:
-      "流式计算 Cp/Cpk 能力指数与休哈特控制图，毫秒级触发异常报警并推送机台联锁。",
+      "在拟议架构中，实时计算的 Cp/Cpk 过程能力指数与休哈特控制图可用于触发自动报警和机台联锁。",
     vision_p5_spec_title: "// 工业数据中枢架构栈",
     vision_p5_spec_l1: "消息流总线:",
     vision_p5_spec_s1: "Apache Kafka / Eclipse Mosquitto",
@@ -639,7 +639,7 @@ const VISION_I18N = {
 
     // Phase 1 Strategy
     vision_p1_strat_badge: "PHASE 1 IMPLEMENTATION STRATEGY",
-    vision_p1_strat_title: "Phase 1 实施策略：极致的“形态高拟真”",
+    vision_p1_strat_title: "Phase 1 实施策略：交互式三维模型",
     vision_p1_strat_sub:
       "在第一阶段，我们不求真正的复杂离散调度和真实网络协议通信，而是聚焦于<b>“外表模块完整、细节严谨逼真、第一眼无可挑剔”</b>。如何以最低的算力与研发成本，达成顶级半导体专家一眼认可的专业级工业质感？",
     vision_p1_t1_title: "1. 机台工业特征模块解构",
@@ -675,9 +675,9 @@ const VISION_I18N = {
       "<b>塔灯呼吸</b>：绿色工作恒亮，蓝色等待闪烁，黄色换批呼吸",
     vision_p1_t3_tag: "视觉信服力：顶级 · 观看体验：生动",
 
-    vision_p1_t4_title: "4. “物理自洽”的伪遥测面板",
+    vision_p1_t4_title: "4. 模拟遥测图表",
     vision_p1_t4_desc:
-      "不接真实机台，但面板上的波形完全符合半导体制造物理特性：",
+      "模拟遥测曲线展示以下半导体工艺信号示例，不接入真实机台：",
     vision_p1_t4_i1:
       "<b>刻蚀 RF 曲线</b>：抽真空陡降 $\\rightarrow$ 辉光点火峰值 $\\rightarrow$ 终点(EPD)阶跃",
     vision_p1_t4_i2:
@@ -685,8 +685,8 @@ const VISION_I18N = {
     vision_p1_t4_i3:
       "<b>休哈特控制图</b>：严格呈现 UCL/LCL 边界与偶尔触发的 Nelson 准则点",
     vision_p1_t4_i4:
-      "<b>SEMI E10 OEE</b>：按运行比率实时滚动的 PR / Standby / Down 百分比",
-    vision_p1_t4_tag: "专家审视：无破绽 · 工业严谨感：拉满",
+      "<b>SEMI E10 OEE</b>：模拟运行、待机、停机和预防性维护的时间占比",
+    vision_p1_t4_tag: "教学示例 · 仅使用模拟信号",
 
     vision_p1_takeaway_title: "Phase 1 的核心价值：以轻资产打动产业与学术界",
     vision_p1_takeaway_desc:
@@ -697,7 +697,7 @@ const VISION_I18N = {
     vision_roadmap_title: "四阶段演进路线图",
     vision_roadmap_sub: "从“外观模块形似”到“全闭环工业孪生”的务实演进路径。",
     vision_rm_completed: "✓ 已完成",
-    vision_rm_p1_title: "形态与视觉高拟真",
+    vision_rm_p1_title: "交互式三维模型",
     vision_rm_p1_desc:
       "模块看起来极其完整逼真。机台解构(EFEM/Chamber)、微孔地板、黄光区、Subfab管廊、OHT天车取放动作、拟真FDC波形。",
     vision_rm_p1_tag: "✓ 纯前端低成本高感知",
@@ -747,8 +747,8 @@ const VISION_I18N = {
     vision_mat_r2_val: "重入式 Routing、FOUP 调度优化与防死锁天车网络流",
     vision_mat_r3_layer: "机台通讯与遥测",
     vision_mat_r3_val: "双向 S1F1 握手、S6F11 遥测事件及虚拟机台仿真器",
-    vision_mat_r4_layer: "实时过程质量控制",
-    vision_mat_r4_val: "休哈特控制图、Nelson 8 准则与腔体传感器异常检测",
+    vision_mat_r4_layer: "统计过程控制（SPC）",
+    vision_mat_r4_val: "休哈特控制图、Nelson 8 准则与实时腔体异常检测（概念架构；当前教学模型使用模拟输入）",
     vision_mat_r5_layer: "良率与晶圆图管理",
     vision_mat_r5_val: "ATE 数据流解析、缺陷空间聚类与多工位共性溯源(RCA)",
     vision_mat_r6_layer: "工业数据中枢",
@@ -804,7 +804,7 @@ const VISION_I18N = {
   ja["vision_hero_title_1"] = "オープンな半導体ファブ";
   ja["vision_hero_title_2"] = "デジタルツイン・ビジョン";
   ja["vision_hero_cta_pillars"] = "6大ピラーを詳しく見る";
-  ja["vision_hero_cta_phase1"] = "Phase 1 高忠実度戦略";
+  ja["vision_hero_cta_phase1"] = "Phase 1 3Dモデル戦略";
   ja["vision_hero_cta_twin"] = "3D クリーンルームを体験";
   ja["vision_why_title"] = "なぜ半導体製造にオープン構想が必要なのか？";
   ja["vision_pillars_title"] = "フルスタック・デジタルツイン 6大コアピラー";

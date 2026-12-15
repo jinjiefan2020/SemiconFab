@@ -59,9 +59,9 @@
 
     <!-- Subtitle / Value Proposition Description -->
     <text x="0" y="175" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="400" fill="#94a3b8" width="580">
-      <tspan x="0" dy="0">High-fidelity 3D Cleanroom &amp; Subfab digital twin platform,</tspan>
+      <tspan x="0" dy="0">Interactive 3D cleanroom and subfab teaching model,</tspan>
       <tspan x="0" dy="24">92+ equipment taxonomy, cascading yield simulator,</tspan>
-      <tspan x="0" dy="24">and real-time SECS/GEM industrial telemetry.</tspan>
+      <tspan x="0" dy="24">with simulated SECS/GEM telemetry.</tspan>
     </text>
 
     <!-- Key Metrics Cards -->

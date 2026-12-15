@@ -35,6 +35,7 @@ INTERNAL = {
 }
 REQUIRED = {
     "index.html", "404.html", "benchmark.html", "data-standard.html", "licensing.html",
+    "semiconductor-fab.html", "sitemap.xml",
     "twin.html", "twin-osat.html", "twin/layout-schema.json", "twin/layout-default.json",
     "schema.json", "schema/equipment/1.0/schema.json", "vendor/schema/schema.json",
     "benchmark/pyodide-worker.js", "benchmark/pyodide-demo.js", "benchmark/routes.json",
