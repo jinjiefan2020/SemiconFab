@@ -793,7 +793,7 @@
             </p>
           </div>
 
-          <!-- Live telemetry & specs table -->
+          <!-- Simulated telemetry & specs table -->
           <div
             class="border border-[var(--line)] rounded-lg overflow-hidden text-[11px]"
           >
@@ -801,7 +801,7 @@
               class="grid grid-cols-2 bg-[var(--surface-2)] px-2.5 py-1.5 border-b border-[var(--line)] font-semibold"
             >
               <span id="lbl-param">Parameter</span>
-              <span id="lbl-live-val">Live Telemetry</span>
+              <span id="lbl-live-val">Simulated Telemetry</span>
             </div>
             <div class="divide-y divide-[var(--line)]">
               <div class="grid grid-cols-2 px-2.5 py-1 text-[var(--ink-2)]">
@@ -994,7 +994,7 @@
       const BAY_TEMPLATES = [
         {
           bayNum: "01",
-          zhName: "EUV 超高精度光刻与纳米涂胶显影湾 (3nm Fin 与 M0/M1 关键层)",
+          zhName: "EUV 0.33NA 光刻与涂胶显影湾 (3nm Fin 与 M0/M1 关键层)",
           enName:
             "EUV 0.33NA Critical Patterning & Track Bay (3nm Fin Pitch ~24nm & M0/M1)",
           category: "litho",
@@ -1227,7 +1227,7 @@
       ];
 
       // =========================================================================
-      // 1. DATA GENERATION: Synthesize 3,000 High-Fidelity Production Tools
+      // 1. DATA GENERATION: Synthesize 3,000 Model Tools
       // =========================================================================
       function generateMegaFabDataset() {
         toolsDatabase = [];
@@ -1731,7 +1731,7 @@
           const count = toolList.length;
           if (count === 0) return;
 
-          // Build High-Fidelity Compound Tool Geometry for this Archetype
+          // Build Compound Tool Geometry for this Archetype
           const compoundGeo = createArchetypeGeometry(archKey, archDef);
           const toolMaterial = new THREE.MeshStandardMaterial({
             roughness: 0.35,
@@ -3036,8 +3036,8 @@
           ? "运行参数"
           : "Parameter";
         document.getElementById("lbl-live-val").textContent = isZh
-          ? "实时遥测"
-          : "Live Telemetry";
+          ? "模拟遥测"
+          : "Simulated Telemetry";
         document.getElementById("btn-focus-cam").textContent = isZh
           ? "镜头聚焦 Focus"
           : "Focus Tool";

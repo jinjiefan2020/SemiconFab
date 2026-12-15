@@ -38,7 +38,7 @@ SemiconFab.org models a 300 mm cleanroom and subfab in the browser, with 253 equ
 
 - [Platform Homepage](https://semiconfab.org/): Interactive 300mm silicon wafer 3D view, core capabilities breakdown, technology stack, and platform FAQ.
 - [What Is a Semiconductor Fab?](https://semiconfab.org/semiconductor-fab): Front-end vs. back-end manufacturing, re-entrant wafer flow, cleanroom and subfab layers, tools, operations, construction cost and the difference between a fab, foundry, IDM, fabless company and OSAT. Includes a 3D teaching example.
-- [3D Cleanroom Digital Twin System](https://semiconfab.org/twin): Full interactive WebGL 3D cleanroom with real-time equipment inspection, exploded view, dynamic section clipping, MEP X-ray piping visualization, simulated SECS/GEM telemetry, and WM-811K wafer map defect analyzer.
+- [3D Cleanroom Digital Twin System](https://semiconfab.org/twin): Interactive WebGL 3D cleanroom teaching model: inspect simulated equipment states, exploded view, dynamic section clipping, MEP X-ray piping visualization, simulated SECS/GEM telemetry. No live production data.
 - [Open Initiative Vision & 6 Pillars](https://semiconfab.org/vision): Technical whitepaper detailing the open architectural vision across 6 pillars: Open CAD Specs, Standard Process Recipes, SECS/GEM Telemetry, AI Yield Engine, Immersive Education, and Global Fab Benchmarking.
 
 ## 3D Advanced Semiconductor Device Fabrication Digital Twins

@@ -14,7 +14,7 @@
     />
     <meta
       name="description"
-      content="Technical vision and 6 architectural pillars of SemiconFab.org: Open CAD equipment standards, standard process flow recipes, SECS/GEM IoT telemetry, AI yield engines, immersive cleanroom education, and global fab benchmarking."
+      content="Technical vision and 6 architectural pillars of SemiconFab.org: Open CAD equipment standards, standard process flow recipes, proposed SECS/GEM IoT telemetry architecture, AI yield engines, immersive cleanroom education, and global fab benchmarking."
     />
     <meta
       name="keywords"
@@ -51,7 +51,7 @@
     />
     <meta
       property="og:description"
-      content="Technical vision and 6 architectural pillars of SemiconFab.org: open equipment models, SECS/GEM IoT telemetry, AI yield modeling, and cleanroom education."
+      content="Technical vision and 6 architectural pillars of SemiconFab.org: open equipment models, proposed SECS/GEM IoT telemetry architecture, AI yield modeling, and cleanroom education."
     />
     <meta property="og:image" content="https://semiconfab.org/og-image.png" />
     <meta
@@ -791,7 +791,7 @@
                 class="text-xs font-semibold text-slate-900 dark:text-white mb-0.5"
                 data-i18n="vision_hl_p1_title"
               >
-                Phase 1 High-Fidelity Pilot
+                Phase 1 Teaching Model
               </div>
               <p
                 class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight"
@@ -1475,8 +1475,8 @@
                     <span
                       class="text-slate-500 dark:text-slate-400"
                       data-i18n="vision_p3_c2_desc"
-                      >High-bandwidth sensor telemetry channel compliant with
-                      SEMI E157/E164, decoupled from transactional MES
+                      >The proposed architecture separates a sensor telemetry channel
+                      based on SEMI E157/E164 from transactional MES
                       traffic.</span
                     >
                   </div>
@@ -1746,9 +1746,9 @@
                     <span
                       class="text-slate-500 dark:text-slate-400"
                       data-i18n="vision_p5_c1_desc"
-                      >Apache Kafka and MQTT ingesting tens of thousands of
-                      S6F11 events, tool state changes, and OHT telemetry
-                      points.</span
+                      >In the proposed architecture, Apache Kafka and MQTT would
+                      carry S6F11 events, tool state changes, and OHT
+                      telemetry.</span
                     >
                   </div>
                   <div
@@ -1794,8 +1794,8 @@
                     <span
                       class="text-slate-500 dark:text-slate-400"
                       data-i18n="vision_p5_c4_desc"
-                      >Real-time Cp/Cpk process capability calculations and
-                      Shewhart charts triggering automated alarms and tool
+                      >In the proposed architecture, real-time Cp/Cpk process capability calculations and
+                      Shewhart charts would trigger automated alarms and tool
                       interlocks.</span
                     >
                   </div>
@@ -2013,7 +2013,7 @@
             class="text-2xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4"
             data-i18n="vision_p1_strat_title"
           >
-            Phase 1 Strategy: Utmost Morphological Realism
+            Phase 1 Strategy: Interactive 3D Models
           </h2>
           <p
             class="text-xs md:text-sm text-slate-600 dark:text-slate-400 leading-relaxed"
@@ -2200,14 +2200,14 @@
                 class="text-base font-bold text-slate-900 dark:text-white mb-2"
                 data-i18n="vision_p1_t4_title"
               >
-                4. Physics-Consistent Telemetry Sparklines
+                4. Simulated Telemetry Charts
               </h3>
               <p
                 class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4"
                 data-i18n="vision_p1_t4_desc"
               >
-                Generating telemetry curves that adhere strictly to real
-                semiconductor process physics:
+                Simulated telemetry curves illustrate selected
+                semiconductor process signals:
               </p>
               <ul
                 class="text-[11px] text-slate-500 dark:text-slate-400 space-y-1.5 list-disc list-inside"
@@ -2226,7 +2226,7 @@
                   with occasional Nelson rule alert points
                 </li>
                 <li data-i18n-html="vision_p1_t4_i4">
-                  <b>SEMI E10 OEE Breakdown</b>: Live dynamic pie allocation
+                  <b>SEMI E10 OEE Breakdown</b>: Simulated time allocation
                   across Productive, Standby, Down, and PM
                 </li>
               </ul>
@@ -2235,7 +2235,7 @@
               class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[10px] font-mono text-amber-600 dark:text-amber-400"
               data-i18n="vision_p1_t4_tag"
             >
-              Domain Inspection: Flawless · Industrial Rigor: Maximal
+              Teaching example · Simulated signals only
             </div>
           </div>
         </div>
@@ -2316,7 +2316,7 @@
               class="text-base font-bold text-slate-900 dark:text-white mb-2 flex items-center justify-between"
             >
               <span data-i18n="vision_rm_p1_title"
-                >High-Fidelity Visual Form</span
+                >Interactive 3D Model</span
               >
               <span
                 class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
@@ -2848,7 +2848,7 @@
                 </td>
                 <td class="p-3.5 text-[11px]" data-i18n="vision_mat_r4_val">
                   Shewhart control charts, Nelson 8 rules, and real-time chamber
-                  anomaly detection
+                  anomaly detection (concept architecture; simulated inputs in the current teaching model)
                 </td>
               </tr>
               <tr>

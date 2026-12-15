@@ -1547,7 +1547,7 @@ html_content = f'''<!DOCTYPE html>
 
         // Specs
         const cap = item.record?.process_capability?.capabilities?.[0]?.detail?.value;
-        document.getElementById("inspect-specs").textContent = cap || item.key_specs || (isZh ? "高精度集成电路后道封装与测试工序机台。" : "High-precision back-end semiconductor packaging and testing tool.");
+        document.getElementById("inspect-specs").textContent = cap || item.key_specs || (isZh ? "未提供该设备的规格。" : "Specifications not provided for this tool.");
 
         // Notes & Link
         document.getElementById("inspect-notes").textContent = item.record?.notes || item.notes || "";
