@@ -25,9 +25,9 @@ The 167 published estimates remain accessible under their existing terms. Visibi
 │ 1. 3D Digital Twin             │ Cleanroom ballroom, subfab MEP loops, │
 │    (/twin, twin.html)          │ SEMI E10 stack lights, AMHS monorail  │
 ├────────────────────────────────┼───────────────────────────────────────┤
-│ 2. Equipment Catalog           │ 253 equipment records, │
-│    (/catalog-demo.html,        │ 5 data provenance tiers, 13 process   │
-│     catalog.json, schema.json) │ categories, Schema v1.0 standard     │
+│ 2. Equipment Catalog           │ 253 equipment records,                │
+│    (/catalog-demo.html,        │ 5 provenance tiers, 24 process        │
+│     catalog.json, schema.json) │ categories, Schema v1.0 standard      │
 ├────────────────────────────────┼───────────────────────────────────────┤
 │ 3. MIMAC-2026 Benchmark        │ 18 tool groups, 217 machines, 3 logic │
 │    (/benchmark, benchmark.html,│ products (A/B/C), Gym API (FabEnv),   │
